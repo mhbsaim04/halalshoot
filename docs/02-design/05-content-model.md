@@ -47,6 +47,8 @@ export interface Service {
   description: string
   image?: string
   price?: string
+  details?: readonly string[]
+  process?: readonly string[]
   packageDetails?: readonly string[]
   icon:
     | "studio"

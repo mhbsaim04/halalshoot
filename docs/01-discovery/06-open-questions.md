@@ -5,16 +5,16 @@
 | Question                                                                                                                    | Default if unanswered                                                                                            |
 | --------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
 | Confirm which provided logo file is primary, secondary, and suitable for dark/light backgrounds.                            | Use `halal shoot logo main.png` as the primary logo and the remaining files only after visual inspection.        |
-| Confirm whether the brand-color reference images or extracted values are authoritative.                                     | Derive a restrained palette from them during implementation; do not claim the values are final until approved.   |
+| ~~Confirm whether the brand-color reference images or extracted values are authoritative.~~                                 | Resolved: the client confirms the supplied references/extracted values are authoritative.                        |
 | The client will receive proposed copy for "What we stand for: three things we never compromise." Confirm preferred wording. | Proposed defaults: **Shariah-compliant integrity**, **Creative quality**, and **Results that help brands grow**. |
 
 ## Team and credibility
 
-| Question                                                                                                           | Default if unanswered                                                                 |
-| ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------- |
-| Provide the team member list, role names, approved photos, and short bios.                                         | Omit individual profiles or show only a general team section with no names or photos. |
-| What is the source and date for 500M+ views, 200+ brands/clients, 200+ content produced, and 400+ edited services? | Keep stats out of launch UI until sources and permission are confirmed.               |
-| Are client names, logos, quotes, or testimonials approved for publication?                                         | Do not publish any client attribution or testimonial.                                 |
+| Question                                                                                                           | Default if unanswered                                                                                                                      |
+| ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| Provide the team member list, role names, approved photos, and short bios.                                         | Client will provide these later if approved; omit individual profiles until supplied and approved.                                         |
+| What is the source and date for 500M+ views, 200+ brands/clients, 200+ content produced, and 400+ edited services? | Keep stats out of launch UI until sources and permission are confirmed.                                                                    |
+| ~~Are client names, logos, quotes, or testimonials approved for publication?~~                                     | Resolved: publication is approved. Use only actual names, logos, quotes, and testimonials supplied by the client; none are to be invented. |
 
 ## Portfolio
 
@@ -26,12 +26,12 @@
 
 ## Services and pricing
 
-| Question                                                                                                  | Default if unanswered                                                                                                                                               |
-| --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Should each service include a detailed description, deliverables, process, or starting-price information? | Publish concise approved summaries only.                                                                                                                            |
-| Is pricing visible on the website?                                                                        | Keep pricing hidden and use WhatsApp for tailored quotes.                                                                                                           |
-| Are rates or package names available for Studio Rental or any other service?                              | Do not invent packages or prices.                                                                                                                                   |
-| ~~Studio basic package rate~~                                                                             | Resolved for the supplied photocard: ৳1,999 for a 1-hour basic package. Additional editing and gears cost extra; confirm before other packages or prices are added. |
+| Question                                                                                                      | Default if unanswered                                                                                                                                                 |
+| ------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ~~Should each service include a detailed description, deliverables, process, or starting-price information?~~ | Resolved: include detailed service information where the client has supplied it. Ask for missing deliverables, process steps, and starting prices; do not infer them. |
+| ~~Is pricing visible on the website?~~                                                                        | Resolved: show supplied starting prices; do not imply unprovided rates or packages.                                                                                   |
+| Are rates or package names available for services beyond the supplied Studio Rental package?                  | Show only rates and package names supplied by the client; leave other pricing to WhatsApp inquiry.                                                                    |
+| ~~Studio basic package rate~~                                                                                 | Resolved for the supplied photocard: ৳1,999 for a 1-hour basic package. Additional editing and gears cost extra; confirm before other packages or prices are added.   |
 
 ## Language and regional use
 

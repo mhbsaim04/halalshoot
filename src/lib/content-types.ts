@@ -17,6 +17,8 @@ export interface Service {
   description: string
   image?: string
   price?: string
+  details?: readonly string[]
+  process?: readonly string[]
   packageDetails?: readonly string[]
   icon:
     | "studio"
@@ -42,7 +44,7 @@ export interface PortfolioItem {
   thumbnail: string
   client?: string
   year?: number
-  description: string
+  description?: string
   featured?: boolean
 }
 
@@ -52,6 +54,7 @@ export interface TeamMember {
   role: string
   photo: string
   bio: string
+  visible: boolean
 }
 
 export interface Stat {
@@ -59,7 +62,7 @@ export interface Stat {
   value: string
   label: string
   source?: string
-  show: boolean
+  visible: boolean
 }
 
 export interface Value {
@@ -67,6 +70,7 @@ export interface Value {
   title: string
   description: string
   icon?: string
+  visible: boolean
 }
 
 export interface Location {

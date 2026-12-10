@@ -1,29 +1,29 @@
 import type { Stat } from "@/lib/content-types"
 
-// PLACEHOLDER: Stats are hidden until approved values and sources are supplied.
+// TODO(content): Confirm values and source before making any statistic visible.
 export const stats: readonly Stat[] = [
   {
     id: "views",
     value: "500M+",
     label: "Views generated",
-    show: false,
+    visible: false,
   },
   {
     id: "brands",
     value: "200+",
     label: "Brands and clients",
-    show: false,
+    visible: false,
   },
   {
     id: "content",
     value: "200+",
     label: "Content produced",
-    show: false,
+    visible: false,
   },
   {
     id: "edited",
     value: "400+",
     label: "Edited services",
-    show: false,
+    visible: false,
   },
 ]

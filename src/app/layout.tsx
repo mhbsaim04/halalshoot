@@ -1,19 +1,23 @@
 import type { Metadata } from "next"
-import { Geist, Geist_Mono, Noto_Sans_Bengali } from "next/font/google"
+import { Geist_Mono, Noto_Sans_Bengali, Space_Grotesk } from "next/font/google"
 
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import { cn } from "@/lib/utils"
 
-const geist = Geist({ subsets: ["latin"], variable: "--font-sans" })
+const display = Space_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-space-grotesk",
+})
 const notoSansBengali = Noto_Sans_Bengali({
   subsets: ["bengali"],
-  variable: "--font-bengali",
+  preload: false,
+  variable: "--font-noto-sans-bengali",
 })
 const fontMono = Geist_Mono({
   subsets: ["latin"],
-  variable: "--font-mono",
+  variable: "--font-geist-mono",
 })
 
 export const metadata: Metadata = {
@@ -26,6 +30,20 @@ export const metadata: Metadata = {
   },
   description:
     "Shariah-compliant video production, studio rental, editing, podcast, and event coverage.",
+  openGraph: {
+    type: "website",
+    locale: "en_BD",
+    siteName: "Halal Shoot",
+    title: "Halal Shoot — Where Creativity Meets Halal",
+    description:
+      "Creative, Shariah-compliant video solutions in Feni and Dhaka.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Halal Shoot — Where Creativity Meets Halal",
+    description:
+      "Creative, Shariah-compliant video solutions in Feni and Dhaka.",
+  },
 }
 
 export default function RootLayout({
@@ -41,8 +59,7 @@ export default function RootLayout({
         "antialiased",
         fontMono.variable,
         notoSansBengali.variable,
-        "font-sans",
-        geist.variable
+        display.variable
       )}
     >
       <body>

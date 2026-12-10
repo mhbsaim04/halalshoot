@@ -11,6 +11,10 @@ npm run dev
 
 Open `http://localhost:3000`.
 
+Copy `.env.example` to `.env.local` for local configuration. Before deployment,
+set `NEXT_PUBLIC_SITE_URL` to the verified public site origin; sitemap output is
+omitted for localhost or an unset URL.
+
 ## Validation
 
 ```bash

@@ -1,0 +1,40 @@
+# Implementation Decisions
+
+## 2026-12-10 - Creative direction overrides light-mode default
+
+- **Conflict:** `docs/02-design/03-design-system.md` specifies light mode as the marketing-site default; Phase C creative direction specifies studio-black/dark as the hero experience.
+- **Decision:** Use dark studio styling as the default site experience, with warm ivory text and the supplied lime/teal palette.
+- **Reason:** The Phase C agreement explicitly makes creative direction authoritative for visual expression.
+- **Trade-off:** Brand palette is used against dark surfaces rather than the design doc's initial light surface; test all text and lime pairings for WCAG AA contrast.
+
+## 2026-12-10 - Motion package and scope
+
+- **Decision:** Use the current `motion` package (imported from `motion/react`) only for the three signature moments: aperture opening, service hover, and portfolio hover/modal.
+- **Reason:** Phase C creative direction requests one animation library and identifies Motion; official Motion docs use `npm install motion` and `motion/react`.
+- **Trade-off:** Restrict animation to small client leaves; static content remains visible when JavaScript is unavailable.
+
+## 2026-12-10 - English-first content and pending Bangla review
+
+- **Decision:** Render English as the default language. Keep Bengali font support configured; do not publish translated copy until it is supplied or reviewed.
+- **Reason:** Discovery identifies English-first bilingual intent but requires reviewed Bangla copy.
+- **Trade-off:** A working language switch is deferred until approved Bengali content exists.
+
+## 2026-12-10 - Unverified About content stays hidden
+
+- **Decision:** Do not render stats or team cards until client-provided values, sources, names, photos, and bios are available. Show only the three values the client requested us to draft.
+- **Reason:** Phase C forbids invented team members or stats; the client explicitly delegated the "three things" copy.
+- **Trade-off:** The About section will be visually lighter until approved About assets arrive.
+
+## 2026-12-10 - Supplied portfolio categorization and local SEO URLs
+
+- **Decision:** Classify the supplied portfolio entries using their provided titles and the discovery defaults; keep categories with no supplied entries as honest empty states. Use YouTube thumbnails with a video iframe created only after the visitor opens a project.
+- **Reason:** The client supplied project titles and IDs but no category mapping. No portfolio item is added or renamed.
+- **Trade-off:** Category assignments should be reviewed by the client; thumbnails require a network request to YouTube.
+- **Decision:** Do not publish a canonical site URL or sitemap entry for localhost; derive public sitemap and robots URLs only from the configured `NEXT_PUBLIC_SITE_URL`.
+- **Reason:** The production domain has not been confirmed.
+
+## 2026-12-10 - Client content permissions and service detail
+
+- **Decision:** Treat the supplied brand-color references and extracted values as authoritative. Client attribution, logos, quotes, and testimonials are permitted only when the corresponding source material is supplied. Continue to omit team profiles until names, photos, and bios are provided and approved.
+- **Reason:** The client confirmed color authority and publication permission, while team content is explicitly deferred.
+- **Trade-off:** Permission does not supply or verify missing assets, testimonials, service deliverables, process steps, or prices. Show only exact service details already provided; request additional details rather than inventing them.

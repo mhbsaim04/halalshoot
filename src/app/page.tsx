@@ -1,10 +1,30 @@
+import { About } from "@/components/sections/about"
+import { Contact } from "@/components/sections/contact"
+import { Hero } from "@/components/sections/hero"
+import { PortfolioGrid } from "@/components/sections/portfolio-grid"
+import { Services } from "@/components/sections/services"
+import { Footer } from "@/components/layout/footer"
+import { Navbar } from "@/components/layout/navbar"
+import { FloatingWhatsApp } from "@/components/integrations/floating-whatsapp"
+import { BusinessJsonLd } from "@/components/seo/business-json-ld"
+import { portfolioItems, portfolioPlaylists } from "@/content/portfolio"
+
 export default function Page() {
   return (
-    <main id="main-content" className="mx-auto min-h-svh max-w-6xl p-6">
-      <h1 className="text-2xl font-semibold">Halal Shoot</h1>
-      <p className="mt-2 text-muted-foreground">
-        Project foundation is ready for Phase C.
-      </p>
-    </main>
+    <>
+      <Navbar />
+      <main id="main-content">
+        <Hero />
+        <Services />
+        <PortfolioGrid items={portfolioItems} playlists={portfolioPlaylists} />
+        <About />
+        <Contact />
+      </main>
+      <Footer />
+      <FloatingWhatsApp />
+      <div aria-hidden="true" className="film-grain" />
+      <div aria-hidden="true" className="studio-vignette" />
+      <BusinessJsonLd />
+    </>
   )
 }
