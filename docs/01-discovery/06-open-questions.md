@@ -10,11 +10,11 @@
 
 ## Team and credibility
 
-| Question                                                                                                           | Default if unanswered                                                                                                                      |
-| ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| Provide the team member list, role names, approved photos, and short bios.                                         | Client will provide these later if approved; omit individual profiles until supplied and approved.                                         |
-| What is the source and date for 500M+ views, 200+ brands/clients, 200+ content produced, and 400+ edited services? | Keep stats out of launch UI until sources and permission are confirmed.                                                                    |
-| ~~Are client names, logos, quotes, or testimonials approved for publication?~~                                     | Resolved: publication is approved. Use only actual names, logos, quotes, and testimonials supplied by the client; none are to be invented. |
+| Question                                                                                                                                                     | Default if unanswered                                                                                                                      |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| Provide the team member list, role names, approved photos, and short bios.                                                                                   | Client will provide these later if approved; omit individual profiles until supplied and approved.                                         |
+| What is the source and date for 100M+ overall views and the other discovery-pack figures (200+ brands/clients, 200+ content produced, 400+ edited services)? | Keep stats out of launch UI until sources, dates, and publication approval are confirmed.                                                  |
+| ~~Are client names, logos, quotes, or testimonials approved for publication?~~                                                                               | Resolved: publication is approved. Use only actual names, logos, quotes, and testimonials supplied by the client; none are to be invented. |
 
 ## Portfolio
 

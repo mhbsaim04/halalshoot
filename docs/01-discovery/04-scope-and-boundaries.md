@@ -23,23 +23,23 @@
 
 ## MoSCoW
 
-| Priority   | Section or feature                                                                                       |
-| ---------- | -------------------------------------------------------------------------------------------------------- |
-| Must       | Hero with clear value proposition and WhatsApp CTA                                                       |
-| Must       | Services covering all nine supplied services                                                             |
-| Must       | At least the required portfolio categories and an operable All filter                                    |
-| Must       | Feni and Dhaka addresses and outdoor-shoot availability                                                  |
-| Must       | Contact methods: WhatsApp, email, phone, and approved social links                                       |
-| Must       | Mobile responsiveness, keyboard access, and strong text/asset contrast                                   |
-| Must       | SEO title, description, semantic structure, and fast media loading                                       |
-| Should     | About team area, subject to verified member and asset availability                                       |
-| Should     | Highlighted verified stats: 500M+ views, 200+ brands, 200+ content produced, 400+ edited services        |
-| Should     | Portfolio item detail behavior and additional categories                                                 |
-| Won't (v1) | Branch-specific WhatsApp routing; Feni and Dhaka share the confirmed single number                       |
-| Could      | Client names, logos, case studies, quotes, or testimonials once the approved source material is supplied |
-| Could      | Light portfolio search or category enhancements beyond the core filters                                  |
-| Could      | Bangla localized content if complete source copy is provided                                             |
-| Won't (v1) | Booking, account, payment, CMS, blog, CRM, or API-backed forms                                           |
+| Priority   | Section or feature                                                                                                                                  |
+| ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Must       | Hero with clear value proposition and WhatsApp CTA                                                                                                  |
+| Must       | Services covering all nine supplied services                                                                                                        |
+| Must       | At least the required portfolio categories and an operable All filter                                                                               |
+| Must       | Feni and Dhaka addresses and outdoor-shoot availability                                                                                             |
+| Must       | Contact methods: WhatsApp, email, phone, and approved social links                                                                                  |
+| Must       | Mobile responsiveness, keyboard access, and strong text/asset contrast                                                                              |
+| Must       | SEO title, description, semantic structure, and fast media loading                                                                                  |
+| Should     | About team area, subject to verified member and asset availability                                                                                  |
+| Should     | Highlighted stats after source and publication approval: 100M+ overall views (client-provided); other discovery figures remain pending verification |
+| Should     | Portfolio item detail behavior and additional categories                                                                                            |
+| Won't (v1) | Branch-specific WhatsApp routing; Feni and Dhaka share the confirmed single number                                                                  |
+| Could      | Client names, logos, case studies, quotes, or testimonials once the approved source material is supplied                                            |
+| Could      | Light portfolio search or category enhancements beyond the core filters                                                                             |
+| Could      | Bangla localized content if complete source copy is provided                                                                                        |
+| Won't (v1) | Booking, account, payment, CMS, blog, CRM, or API-backed forms                                                                                      |
 
 ## Language scope
 

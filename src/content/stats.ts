@@ -4,7 +4,7 @@ import type { Stat } from "@/lib/content-types"
 export const stats: readonly Stat[] = [
   {
     id: "views",
-    value: "500M+",
+    value: "100M+",
     label: "Views generated",
     visible: false,
   },

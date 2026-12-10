@@ -38,3 +38,9 @@
 - **Decision:** Treat the supplied brand-color references and extracted values as authoritative. Client attribution, logos, quotes, and testimonials are permitted only when the corresponding source material is supplied. Continue to omit team profiles until names, photos, and bios are provided and approved.
 - **Reason:** The client confirmed color authority and publication permission, while team content is explicitly deferred.
 - **Trade-off:** Permission does not supply or verify missing assets, testimonials, service deliverables, process steps, or prices. Show only exact service details already provided; request additional details rather than inventing them.
+
+## 2026-12-10 - Corrected overall views statistic
+
+- **Decision:** Replace the discovery-pack 500M+ views value with the client's corrected figure of 100M+ overall views. Keep every statistic hidden pending source/date and publication approval.
+- **Reason:** The client corrected the previously supplied views figure and reaffirmed that the discovery pack's deferred-statistics decision applies.
+- **Trade-off:** The displayed About section remains without stats until verification and publication details are resolved.
