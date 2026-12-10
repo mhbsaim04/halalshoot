@@ -1,21 +1,34 @@
-# Next.js template
+# Halal Shoot
 
-This is a Next.js template with shadcn/ui.
+Static-first Next.js website for Halal Shoot.
 
-## Adding components
-
-To add components to your app, run the following command:
+## Development
 
 ```bash
-npx shadcn@latest add button
+npm install
+npm run dev
 ```
 
-This will place the ui components in the `components` directory.
+Open `http://localhost:3000`.
 
-## Using components
+## Validation
 
-To use the components in your app, import them as follows:
-
-```tsx
-import { Button } from "@/components/ui/button";
+```bash
+npm run lint
+npm run typecheck
+npm run build
+npm run format
 ```
+
+## Add a portfolio video
+
+Edit `src/content/portfolio.ts` and add one `PortfolioItem` object with the
+YouTube ID, category, title, thumbnail, and approved description. Reuse the
+existing portfolio components in Phase C; no route or component edit should be
+needed for a standard YouTube item.
+
+## Change the WhatsApp number
+
+Update `NEXT_PUBLIC_WHATSAPP_NUMBER` in `.env.local` and the verified number in
+`src/content/site.ts`. The public format is `01605958636`; the utility converts
+Bangladesh local numbers to the international `8801605958636` format.
