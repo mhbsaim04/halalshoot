@@ -23,8 +23,8 @@ export function WhatsAppButton({
     <a
       className={`inline-flex min-h-12 items-center justify-center gap-3 rounded-sm px-5 font-mono text-xs tracking-[0.08em] uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-lime ${
         variant === "primary"
-          ? "hover:bg-ivory bg-brand-lime text-brand-teal"
-          : "border-ivory/35 text-ivory border hover:border-brand-lime hover:text-brand-lime"
+          ? "bg-brand-lime text-brand-teal hover:bg-ivory"
+          : "border border-ivory/35 text-ivory hover:border-brand-lime hover:text-brand-lime"
       } ${className}`}
       href={buildWhatsAppUrl(message, number)}
       rel="noopener noreferrer"

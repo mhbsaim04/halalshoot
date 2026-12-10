@@ -1,9 +1,25 @@
-export function ApertureMark({ className }: { className?: string }) {
+import type { CSSProperties } from "react"
+
+interface ApertureMarkProps {
+  className?: string
+  openness?: number
+}
+
+/** Renders a decorative eight-blade aperture mark with adjustable openness. */
+export function ApertureMark({ className, openness }: ApertureMarkProps) {
+  const clampedOpenness =
+    openness === undefined ? undefined : Math.min(1, Math.max(0, openness))
+  const style: CSSProperties & { "--aperture-openness"?: number } =
+    clampedOpenness === undefined
+      ? {}
+      : { "--aperture-openness": clampedOpenness }
+
   return (
     <svg
       aria-hidden="true"
       className={className}
       fill="none"
+      style={style}
       viewBox="0 0 200 200"
     >
       <circle
@@ -20,7 +36,7 @@ export function ApertureMark({ className }: { className?: string }) {
         stroke="currentColor"
         strokeOpacity=".34"
       />
-      <g fill="currentColor" fillOpacity=".16">
+      <g className="aperture-blades" fill="currentColor" fillOpacity=".16">
         {Array.from({ length: 8 }, (_, index) => (
           <path
             key={index}
@@ -29,7 +45,7 @@ export function ApertureMark({ className }: { className?: string }) {
           />
         ))}
       </g>
-      <circle cx="100" cy="100" r="28" fill="#050807" />
+      <circle cx="100" cy="100" r="28" fill="var(--ink)" />
       <circle
         cx="100"
         cy="100"

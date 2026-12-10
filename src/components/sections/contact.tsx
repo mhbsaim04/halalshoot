@@ -12,17 +12,17 @@ function LocationCard({ location }: { location: (typeof locations)[number] }) {
   )}`
 
   return (
-    <article className="border-ivory/15 flex flex-col border bg-card/60 p-5 sm:p-6">
+    <article className="flex flex-col border border-ivory/15 bg-card/60 p-5 sm:p-6">
       <div className="flex items-center justify-between">
-        <h3 className="text-ivory font-display text-2xl tracking-tight">
+        <h3 className="font-display text-2xl tracking-tight text-ivory">
           {location.city}
         </h3>
         <MapPin aria-hidden="true" className="text-brand-lime" size={18} />
       </div>
-      <p className="text-ivory/60 mt-4 min-h-12 text-sm leading-6">
+      <p className="mt-4 min-h-12 text-sm leading-6 text-ivory/60">
         {location.address}
       </p>
-      <div className="border-ivory/10 mt-6 flex flex-wrap gap-x-5 gap-y-2 border-t pt-4">
+      <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 border-t border-ivory/10 pt-4">
         <WhatsAppButton
           className="min-h-10 px-3 text-[9px]"
           label="WhatsApp"
@@ -30,7 +30,7 @@ function LocationCard({ location }: { location: (typeof locations)[number] }) {
           variant="outline"
         />
         <a
-          className="text-ivory/70 inline-flex min-h-10 items-center gap-2 font-mono text-[10px] tracking-[0.08em] uppercase hover:text-brand-lime focus-visible:outline-2 focus-visible:outline-brand-lime"
+          className="inline-flex min-h-10 items-center gap-2 font-mono text-[10px] tracking-[0.08em] text-ivory/70 uppercase hover:text-brand-lime focus-visible:outline-2 focus-visible:outline-brand-lime"
           href={mapUrl}
           rel="noopener noreferrer"
           target="_blank"
@@ -38,7 +38,7 @@ function LocationCard({ location }: { location: (typeof locations)[number] }) {
           Directions <ArrowUpRight aria-hidden="true" size={14} />
         </a>
         <a
-          className="text-ivory/70 inline-flex min-h-10 items-center gap-2 font-mono text-[10px] tracking-[0.08em] uppercase hover:text-brand-lime focus-visible:outline-2 focus-visible:outline-brand-lime"
+          className="inline-flex min-h-10 items-center gap-2 font-mono text-[10px] tracking-[0.08em] text-ivory/70 uppercase hover:text-brand-lime focus-visible:outline-2 focus-visible:outline-brand-lime"
           href={buildTelUrl(location.phone)}
         >
           <Phone aria-hidden="true" size={13} /> Call studio
@@ -57,7 +57,7 @@ export function Contact() {
   return (
     <section
       aria-labelledby="contact-title"
-      className="border-ivory/10 border-b bg-[#080d0b] px-6 py-24 sm:px-10 sm:py-32 lg:px-16"
+      className="border-b border-ivory/10 bg-[#080d0b] px-6 py-24 sm:px-10 sm:py-32 lg:px-16"
       id="contact"
     >
       <div className="mx-auto max-w-[1320px]">
@@ -65,14 +65,14 @@ export function Contact() {
         <div className="grid gap-12 lg:grid-cols-[.9fr_1.1fr] lg:gap-20">
           <div>
             <h2
-              className="text-ivory max-w-2xl font-display text-5xl leading-[0.98] tracking-[-0.06em] sm:text-7xl"
+              className="max-w-2xl font-display text-5xl leading-[0.98] tracking-[-0.06em] text-ivory sm:text-7xl"
               id="contact-title"
             >
               Have a story
               <br />
               to tell?
             </h2>
-            <p className="text-ivory/65 mt-6 max-w-lg text-sm leading-7">
+            <p className="mt-6 max-w-lg text-sm leading-7 text-ivory/65">
               Tell us what you&apos;re working on. We&apos;ll help you find the
               right frame.
             </p>
@@ -82,15 +82,15 @@ export function Contact() {
                 message="Hello Halal Shoot, I would like to discuss a project."
               />
             </div>
-            <div className="border-ivory/15 mt-10 grid gap-3 border-t pt-5 text-sm">
+            <div className="mt-10 grid gap-3 border-t border-ivory/15 pt-5 text-sm">
               <a
-                className="text-ivory/70 w-fit hover:text-brand-lime focus-visible:outline-2 focus-visible:outline-brand-lime"
+                className="w-fit text-ivory/70 hover:text-brand-lime focus-visible:outline-2 focus-visible:outline-brand-lime"
                 href={`mailto:${siteConfig.email}`}
               >
                 {siteConfig.email}
               </a>
               <a
-                className="text-ivory/70 inline-flex w-fit items-center gap-2 hover:text-brand-lime focus-visible:outline-2 focus-visible:outline-brand-lime"
+                className="inline-flex w-fit items-center gap-2 text-ivory/70 hover:text-brand-lime focus-visible:outline-2 focus-visible:outline-brand-lime"
                 href={buildTelUrl(siteConfig.phone)}
               >
                 <Phone aria-hidden="true" size={14} />

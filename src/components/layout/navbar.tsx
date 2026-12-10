@@ -22,7 +22,7 @@ const links = [
 
 export function Navbar() {
   return (
-    <header className="border-ivory/10 sticky top-0 z-50 border-b bg-background/90 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-ivory/10 bg-background/90 backdrop-blur-md">
       <div className="mx-auto flex h-[4.5rem] max-w-[1440px] items-center justify-between px-4 sm:px-6 lg:px-10">
         <a
           aria-label="Halal Shoot home"
@@ -36,7 +36,7 @@ export function Navbar() {
             src="/assets/halal shoot logo main.png"
             width={48}
           />
-          <span className="text-ivory font-mono text-xs tracking-[0.18em] uppercase">
+          <span className="font-mono text-xs tracking-[0.18em] text-ivory uppercase">
             Halal Shoot
           </span>
         </a>
@@ -47,7 +47,7 @@ export function Navbar() {
         >
           {links.map((link, index) => (
             <a
-              className="text-ivory/65 font-mono text-[11px] tracking-[0.12em] uppercase transition-colors hover:text-brand-lime focus-visible:text-brand-lime"
+              className="font-mono text-[11px] tracking-[0.12em] text-ivory/65 uppercase transition-colors hover:text-brand-lime focus-visible:text-brand-lime"
               href={link.href}
               key={link.href}
             >
@@ -67,15 +67,15 @@ export function Navbar() {
         <Sheet>
           <SheetTrigger
             aria-label="Open navigation menu"
-            className="border-ivory/20 text-ivory grid size-11 place-items-center rounded-sm border hover:border-brand-lime lg:hidden"
+            className="grid size-11 place-items-center rounded-sm border border-ivory/20 text-ivory hover:border-brand-lime lg:hidden"
           >
             <Menu aria-hidden="true" size={20} />
           </SheetTrigger>
           <SheetContent
-            className="border-ivory/15 text-ivory bg-[#050807]"
+            className="border-ivory/15 bg-[#050807] text-ivory"
             side="right"
           >
-            <SheetHeader className="border-ivory/10 border-b py-6">
+            <SheetHeader className="border-b border-ivory/10 py-6">
               <SheetTitle className="font-mono text-xs tracking-[0.2em] text-brand-lime uppercase">
                 Halal Shoot / Menu
               </SheetTitle>
@@ -83,7 +83,7 @@ export function Navbar() {
             <nav aria-label="Mobile navigation" className="grid gap-2 px-4">
               {links.map((link, index) => (
                 <SheetClose
-                  className="border-ivory/10 text-ivory flex min-h-14 items-center border-b font-display text-2xl hover:text-brand-lime"
+                  className="flex min-h-14 items-center border-b border-ivory/10 font-display text-2xl text-ivory hover:text-brand-lime"
                   key={link.href}
                   nativeButton={false}
                   render={<a href={link.href} />}

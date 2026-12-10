@@ -13,7 +13,7 @@ export function About() {
   return (
     <section
       aria-labelledby="about-title"
-      className="border-ivory/10 border-b px-6 py-24 sm:px-10 sm:py-32 lg:px-16"
+      className="border-b border-ivory/10 px-6 py-24 sm:px-10 sm:py-32 lg:px-16"
       id="about"
     >
       <div className="mx-auto max-w-[1320px]">
@@ -21,24 +21,24 @@ export function About() {
         <div className="grid gap-10 lg:grid-cols-[.9fr_1.1fr] lg:gap-20">
           <div>
             <h2
-              className="text-ivory font-display text-4xl leading-[1.04] tracking-[-0.05em] sm:text-6xl"
+              className="font-display text-4xl leading-[1.04] tracking-[-0.05em] text-ivory sm:text-6xl"
               id="about-title"
             >
               A clear vision.
               <br />A considered frame.
             </h2>
-            <p className="text-ivory/65 mt-6 max-w-xl text-sm leading-7">
+            <p className="mt-6 max-w-xl text-sm leading-7 text-ivory/65">
               Halal Shoot creates Shariah-compliant video solutions to help
               brands grow and connect with their audiences through storytelling.
             </p>
             {visibleStats.length > 0 && (
-              <dl className="border-ivory/15 mt-10 grid grid-cols-2 gap-6 border-t pt-6 sm:grid-cols-4">
+              <dl className="mt-10 grid grid-cols-2 gap-6 border-t border-ivory/15 pt-6 sm:grid-cols-4">
                 {visibleStats.map((stat) => (
                   <div key={stat.id}>
                     <dt className="font-display text-3xl tracking-tight text-brand-lime">
                       {stat.value}
                     </dt>
-                    <dd className="text-ivory/55 mt-2 text-xs leading-5">
+                    <dd className="mt-2 text-xs leading-5 text-ivory/55">
                       {stat.label}
                     </dd>
                   </div>
@@ -51,7 +51,7 @@ export function About() {
             <p className="mb-5 font-mono text-[10px] tracking-[0.18em] text-brand-lime uppercase">
               What we stand for
             </p>
-            <h3 className="text-ivory mb-7 font-display text-2xl tracking-tight sm:text-3xl">
+            <h3 className="mb-7 font-display text-2xl tracking-tight text-ivory sm:text-3xl">
               Three things we never compromise.
             </h3>
             <div className="grid gap-3 sm:grid-cols-3">
@@ -60,7 +60,7 @@ export function About() {
 
                 return (
                   <article
-                    className="border-ivory/12 border bg-card/60 p-5"
+                    className="border border-ivory/12 bg-card/60 p-5"
                     key={value.id}
                   >
                     <Icon
@@ -69,10 +69,10 @@ export function About() {
                       size={19}
                       strokeWidth={1.5}
                     />
-                    <h4 className="text-ivory font-display text-lg leading-5">
+                    <h4 className="font-display text-lg leading-5 text-ivory">
                       {value.title}
                     </h4>
-                    <p className="text-ivory/55 mt-3 text-xs leading-5">
+                    <p className="mt-3 text-xs leading-5 text-ivory/55">
                       {value.description}
                     </p>
                   </article>

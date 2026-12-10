@@ -8,11 +8,11 @@ export function Footer() {
       <ApertureMark className="pointer-events-none absolute -right-20 -bottom-36 size-80 text-brand-lime opacity-[0.07]" />
       <div className="relative mx-auto flex max-w-[1320px] flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-ivory font-mono text-xs tracking-[0.16em] uppercase">
+          <p className="font-mono text-xs tracking-[0.16em] text-ivory uppercase">
             {siteConfig.brandName}
           </p>
-          <p className="text-ivory/50 mt-2 text-xs">{siteConfig.tagline}</p>
-          <p className="text-ivory/35 mt-5 font-mono text-[9px] tracking-[0.1em] uppercase">
+          <p className="mt-2 text-xs text-ivory/50">{siteConfig.tagline}</p>
+          <p className="mt-5 font-mono text-[9px] tracking-[0.1em] text-ivory/35 uppercase">
             Creative <span className="px-1 text-brand-lime">/</span> Halal{" "}
             <span className="px-1 text-brand-lime">/</span> Growth
           </p>
@@ -22,7 +22,7 @@ export function Footer() {
             {socialLinks.map((social) => (
               <a
                 aria-label={social.label}
-                className="border-ivory/15 text-ivory/65 inline-flex min-h-10 items-center justify-center border px-3 font-mono text-[9px] tracking-[0.08em] uppercase transition-colors hover:border-brand-lime hover:text-brand-lime focus-visible:outline-2 focus-visible:outline-brand-lime"
+                className="inline-flex min-h-10 items-center justify-center border border-ivory/15 px-3 font-mono text-[9px] tracking-[0.08em] text-ivory/65 uppercase transition-colors hover:border-brand-lime hover:text-brand-lime focus-visible:outline-2 focus-visible:outline-brand-lime"
                 href={social.href}
                 key={social.id}
                 rel="noopener noreferrer"
@@ -32,7 +32,7 @@ export function Footer() {
               </a>
             ))}
           </nav>
-          <p className="text-ivory/35 font-mono text-[9px] tracking-[0.08em] uppercase">
+          <p className="font-mono text-[9px] tracking-[0.08em] text-ivory/35 uppercase">
             © {new Date().getFullYear()} Halal Shoot
           </p>
         </div>

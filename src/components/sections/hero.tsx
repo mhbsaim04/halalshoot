@@ -10,7 +10,7 @@ export function Hero() {
   return (
     <section
       aria-labelledby="hero-title"
-      className="border-ivory/10 relative isolate flex min-h-[calc(100svh-4.5rem)] overflow-hidden border-b"
+      className="relative isolate flex min-h-[calc(100svh-4.5rem)] overflow-hidden border-b border-ivory/10"
       id="hero"
     >
       <div className="light-leak absolute inset-0 -z-10" />
@@ -20,9 +20,9 @@ export function Hero() {
         <HeroIris />
       </div>
       <div className="camera-frame relative mx-auto flex w-full max-w-[1440px] flex-col justify-between px-6 py-8 sm:px-10 sm:py-12 lg:px-16 lg:py-14">
-        <div className="text-ivory/55 flex items-center justify-between font-mono text-[10px] tracking-[0.16em] uppercase">
+        <div className="flex items-center justify-between font-mono text-[10px] tracking-[0.16em] text-ivory/55 uppercase">
           <span aria-hidden="true">HS / Feni — Dhaka</span>
-          <span className="text-ivory/75 flex items-center gap-2">
+          <span className="flex items-center gap-2 text-ivory/75">
             <span className="rec-dot size-2 rounded-full bg-red-500" />
             <span>Rec</span>
             <span aria-hidden="true">/</span>
@@ -42,14 +42,14 @@ export function Hero() {
           </div>
           <SceneLabel number="01">Opening Frame</SceneLabel>
           <h1
-            className="hero-headline text-ivory font-display text-[clamp(3.2rem,10vw,8.5rem)] leading-[0.88] font-medium tracking-[-0.065em]"
+            className="hero-headline font-display text-[clamp(3.2rem,10vw,8.5rem)] leading-[0.88] font-medium tracking-[-0.065em] text-ivory"
             id="hero-title"
           >
             Where creativity
             <br />
             meets <span className="text-brand-lime">Halal.</span>
           </h1>
-          <p className="text-ivory/75 mx-auto mt-8 max-w-2xl text-base leading-7 sm:text-lg sm:leading-8">
+          <p className="mx-auto mt-8 max-w-2xl text-base leading-7 text-ivory/75 sm:text-lg sm:leading-8">
             Creative, Shariah-compliant video solutions that help your brand
             grow and connect through impactful storytelling.
           </p>
@@ -59,13 +59,13 @@ export function Hero() {
               message="Hello Halal Shoot, I would like to discuss a video production service."
             />
             <a
-              className="text-ivory/75 inline-flex min-h-12 items-center gap-2 px-5 font-mono text-xs tracking-[0.08em] uppercase transition-colors hover:text-brand-lime focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-lime"
+              className="inline-flex min-h-12 items-center gap-2 px-5 font-mono text-xs tracking-[0.08em] text-ivory/75 uppercase transition-colors hover:text-brand-lime focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-lime"
               href="#portfolio"
             >
               View selected work <ArrowUpRight aria-hidden="true" size={15} />
             </a>
           </div>
-          <p className="text-ivory/55 mt-10 font-mono text-[10px] tracking-[0.14em] uppercase">
+          <p className="mt-10 font-mono text-[10px] tracking-[0.14em] text-ivory/55 uppercase">
             Feni Studio <span className="px-2 text-brand-lime">/</span> Dhaka
             Studio <span className="px-2 text-brand-lime">/</span> Outdoor
             Shoots
@@ -74,7 +74,7 @@ export function Hero() {
 
         <a
           aria-label="Scroll to services"
-          className="border-ivory/20 text-ivory/60 mx-auto flex size-11 items-center justify-center rounded-full border transition-colors hover:border-brand-lime hover:text-brand-lime"
+          className="mx-auto flex size-11 items-center justify-center rounded-full border border-ivory/20 text-ivory/60 transition-colors hover:border-brand-lime hover:text-brand-lime"
           href="#services"
         >
           <ArrowDown aria-hidden="true" size={16} />

@@ -7,6 +7,13 @@
 - **Reason:** The Phase C agreement explicitly makes creative direction authoritative for visual expression.
 - **Trade-off:** Brand palette is used against dark surfaces rather than the design doc's initial light surface; test all text and lime pairings for WCAG AA contrast.
 
+## 2026-12-10 - Display and mono fonts follow The Frame
+
+- **Conflict:** `docs/02-design/03-design-system.md` proposes Geist Sans for English; the Phase C creative direction calls for an expressive display face and a technical mono face.
+- **Decision:** Use Space Grotesk for display, Geist Mono for technical labels, and the already configured Noto Sans Bengali for Bengali text.
+- **Reason:** This preserves a distinctive cinematic headline while keeping labels crisp and Bengali shaping intact.
+- **Trade-off:** Space Grotesk has a more expressive voice than the original neutral-font proposal; use it for display and retain readable body sizing.
+
 ## 2026-12-10 - Motion package and scope
 
 - **Decision:** Use the current `motion` package (imported from `motion/react`) only for the three signature moments: aperture opening, service hover, and portfolio hover/modal.

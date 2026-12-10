@@ -50,7 +50,7 @@ export function PortfolioGrid({
   return (
     <section
       aria-labelledby="portfolio-title"
-      className="border-ivory/10 border-b bg-[#080d0b] px-6 py-24 sm:px-10 sm:py-32 lg:px-16"
+      className="border-b border-ivory/10 bg-[#080d0b] px-6 py-24 sm:px-10 sm:py-32 lg:px-16"
       id="portfolio"
     >
       <div className="mx-auto max-w-[1320px]">
@@ -58,12 +58,12 @@ export function PortfolioGrid({
         <div className="mb-10 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
           <div>
             <h2
-              className="text-ivory font-display text-4xl leading-none tracking-[-0.05em] sm:text-6xl"
+              className="font-display text-4xl leading-none tracking-[-0.05em] text-ivory sm:text-6xl"
               id="portfolio-title"
             >
               Work in motion.
             </h2>
-            <p className="text-ivory/60 mt-4 max-w-xl text-sm leading-6">
+            <p className="mt-4 max-w-xl text-sm leading-6 text-ivory/60">
               A selection of video projects from the Halal Shoot team.
             </p>
           </div>
@@ -75,7 +75,7 @@ export function PortfolioGrid({
                 className={`min-h-10 rounded-full border px-4 font-mono text-[10px] tracking-[0.08em] uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-lime ${
                   category === itemCategory
                     ? "border-brand-lime bg-brand-lime text-brand-teal"
-                    : "border-ivory/20 text-ivory/60 hover:text-ivory hover:border-brand-lime/60"
+                    : "border-ivory/20 text-ivory/60 hover:border-brand-lime/60 hover:text-ivory"
                 }`}
                 key={itemCategory}
                 onClick={() => setCategory(itemCategory)}
@@ -93,7 +93,7 @@ export function PortfolioGrid({
               <li key={item.id}>
                 <button
                   aria-label={`Open video: ${item.title}`}
-                  className="portfolio-card group border-ivory/10 relative block aspect-video w-full overflow-hidden border bg-card text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-lime"
+                  className="portfolio-card group relative block aspect-video w-full overflow-hidden border border-ivory/10 bg-card text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-lime"
                   onClick={(event) => {
                     portfolioButtonRef.current = event.currentTarget
                     setSelectedItem(item)
@@ -109,13 +109,13 @@ export function PortfolioGrid({
                   />
                   <span className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent" />
                   <span className="absolute inset-0 grid place-items-center">
-                    <span className="border-ivory/70 text-ivory grid size-12 place-items-center rounded-full border bg-black/30 backdrop-blur-sm transition-colors group-hover:border-brand-lime group-hover:bg-brand-lime group-hover:text-brand-teal">
+                    <span className="grid size-12 place-items-center rounded-full border border-ivory/70 bg-black/30 text-ivory backdrop-blur-sm transition-colors group-hover:border-brand-lime group-hover:bg-brand-lime group-hover:text-brand-teal">
                       <Play aria-hidden="true" fill="currentColor" size={16} />
                     </span>
                   </span>
                   <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4">
                     <span>
-                      <span className="text-ivory block font-display text-base">
+                      <span className="block font-display text-base text-ivory">
                         {item.title}
                       </span>
                       <span className="mt-1 block font-mono text-[9px] tracking-[0.12em] text-brand-lime uppercase">
@@ -124,7 +124,7 @@ export function PortfolioGrid({
                     </span>
                     <ArrowUpRight
                       aria-hidden="true"
-                      className="text-ivory/60 mb-1 shrink-0"
+                      className="mb-1 shrink-0 text-ivory/60"
                       size={16}
                     />
                   </span>
@@ -135,7 +135,7 @@ export function PortfolioGrid({
         ) : (
           <p
             aria-live="polite"
-            className="border-ivory/20 text-ivory/60 border border-dashed px-6 py-12 text-center text-sm"
+            className="border border-dashed border-ivory/20 px-6 py-12 text-center text-sm text-ivory/60"
           >
             No projects are listed in this category yet.
           </p>
@@ -143,7 +143,7 @@ export function PortfolioGrid({
 
         <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3">
           <a
-            className="text-ivory/65 inline-flex min-h-11 items-center gap-2 font-mono text-[10px] tracking-[0.1em] uppercase hover:text-brand-lime focus-visible:outline-2 focus-visible:outline-brand-lime"
+            className="inline-flex min-h-11 items-center gap-2 font-mono text-[10px] tracking-[0.1em] text-ivory/65 uppercase hover:text-brand-lime focus-visible:outline-2 focus-visible:outline-brand-lime"
             href={playlists.production}
             rel="noopener noreferrer"
             target="_blank"
@@ -151,7 +151,7 @@ export function PortfolioGrid({
             More production work <ArrowUpRight aria-hidden="true" size={14} />
           </a>
           <a
-            className="text-ivory/65 inline-flex min-h-11 items-center gap-2 font-mono text-[10px] tracking-[0.1em] uppercase hover:text-brand-lime focus-visible:outline-2 focus-visible:outline-brand-lime"
+            className="inline-flex min-h-11 items-center gap-2 font-mono text-[10px] tracking-[0.1em] text-ivory/65 uppercase hover:text-brand-lime focus-visible:outline-2 focus-visible:outline-brand-lime"
             href={playlists.editing}
             rel="noopener noreferrer"
             target="_blank"
@@ -167,13 +167,13 @@ export function PortfolioGrid({
           open={selectedItem !== null}
         >
           <DialogContent
-            className="border-ivory/15 text-ivory w-[calc(100%-1rem)] max-w-5xl border bg-[#050807] p-3 sm:p-5"
+            className="w-[calc(100%-1rem)] max-w-5xl border border-ivory/15 bg-[#050807] p-3 text-ivory sm:p-5"
             finalFocus={portfolioButtonRef}
             initialFocus={closeButtonRef}
             showCloseButton={false}
           >
             <DialogClose
-              className="text-ivory absolute top-3 right-3 z-10 grid size-8 place-items-center rounded-sm bg-background/80 hover:text-brand-lime focus-visible:outline-2 focus-visible:outline-brand-lime"
+              className="absolute top-3 right-3 z-10 grid size-8 place-items-center rounded-sm bg-background/80 text-ivory hover:text-brand-lime focus-visible:outline-2 focus-visible:outline-brand-lime"
               render={
                 <button
                   aria-label="Close video"
@@ -186,7 +186,7 @@ export function PortfolioGrid({
             </DialogClose>
             {selectedItem && (
               <>
-                <DialogTitle className="text-ivory pr-10 font-display text-lg leading-6 sm:text-xl">
+                <DialogTitle className="pr-10 font-display text-lg leading-6 text-ivory sm:text-xl">
                   {selectedItem.title}
                 </DialogTitle>
                 <DialogDescription className="sr-only">
