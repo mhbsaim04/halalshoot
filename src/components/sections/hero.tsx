@@ -10,7 +10,7 @@ export function Hero() {
   return (
     <section
       aria-labelledby="hero-title"
-      className="relative isolate flex min-h-[calc(100svh-4.5rem)] overflow-hidden border-b border-ivory/10"
+      className="relative isolate flex min-h-[100svh] overflow-hidden border-b border-ivory/10"
       id="hero"
     >
       <div className="light-leak absolute inset-0 -z-10" />
@@ -19,7 +19,7 @@ export function Hero() {
       <div className="absolute inset-0 -z-10 overflow-hidden">
         <HeroIris />
       </div>
-      <div className="camera-frame relative mx-auto flex w-full max-w-[1440px] flex-col justify-between px-6 py-8 sm:px-10 sm:py-12 lg:px-16 lg:py-14">
+      <div className="camera-frame relative mx-auto flex w-full max-w-[1440px] flex-col justify-between px-6 pt-[calc(4.5rem+2rem)] pb-8 sm:px-10 sm:pt-[calc(4.5rem+3rem)] sm:pb-12 lg:px-16 lg:pt-[calc(4.5rem+3.5rem)] lg:pb-14">
         <div className="flex items-center justify-between font-mono text-[10px] tracking-[0.16em] text-ivory/55 uppercase">
           <span aria-hidden="true">HS / Feni — Dhaka</span>
           <span className="flex items-center gap-2 text-ivory/75">

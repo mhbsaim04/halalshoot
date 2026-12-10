@@ -2,6 +2,8 @@ import type { Metadata } from "next"
 import { Geist_Mono, Noto_Sans_Bengali, Space_Grotesk } from "next/font/google"
 
 import "./globals.css"
+import { FilmGrain } from "@/components/creative/film-grain"
+import { ScrollProgress } from "@/components/layout/scroll-progress"
 import { ThemeProvider } from "@/components/theme-provider"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import { cn } from "@/lib/utils"
@@ -65,12 +67,17 @@ export default function RootLayout({
       <body>
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-background focus:px-4 focus:py-2 focus:text-foreground"
+          className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-[100] focus:rounded-md focus:bg-background focus:px-4 focus:py-2 focus:text-foreground"
         >
           Skip to main content
         </a>
         <ThemeProvider>
-          <TooltipProvider>{children}</TooltipProvider>
+          <TooltipProvider>
+            <ScrollProgress />
+            <div aria-hidden="true" className="studio-vignette" />
+            <FilmGrain />
+            {children}
+          </TooltipProvider>
         </ThemeProvider>
       </body>
     </html>
