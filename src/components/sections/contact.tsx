@@ -5,18 +5,11 @@ import { WhatsAppButton } from "@/components/integrations/whatsapp-button"
 import { locations } from "@/content/locations"
 import { siteConfig } from "@/content/site"
 import { buildTelUrl } from "@/lib/integrations"
-import { copy, type Locale } from "@/content/locales"
+import { copy } from "@/content/copy"
 
-function LocationCard({
-  location,
-  locale,
-}: {
-  location: (typeof locations)[number]
-  locale: Locale
-}) {
-  const text = copy[locale].contact
-  const city =
-    locale === "bn" ? (location.id === "feni" ? "ফেনী" : "ঢাকা") : location.city
+function LocationCard({ location }: { location: (typeof locations)[number] }) {
+  const text = copy.contact
+  const city = location.city
   const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
     location.address
   )}`
@@ -36,12 +29,7 @@ function LocationCard({
         <WhatsAppButton
           className="min-h-10 px-3 text-[9px]"
           label="WhatsApp"
-          locale={locale}
-          message={
-            locale === "bn"
-              ? `${copy.bn.whatsapp.studio} ${city} স্টুডিও সম্পর্কে।`
-              : `Hello Halal Shoot, I would like to inquire about the ${location.city} studio.`
-          }
+          message={`Hello Halal Shoot, I would like to inquire about the ${location.city} studio.`}
           variant="outline"
         />
         <a
@@ -68,8 +56,8 @@ function LocationCard({
   )
 }
 
-export function Contact({ locale }: { locale: Locale }) {
-  const text = copy[locale].contact
+export function Contact() {
+  const text = copy.contact
 
   return (
     <section
@@ -78,9 +66,7 @@ export function Contact({ locale }: { locale: Locale }) {
       id="contact"
     >
       <div className="mx-auto max-w-[1320px]">
-        <SceneLabel number="05" sceneWord={locale === "bn" ? "দৃশ্য" : "Scene"}>
-          {text.scene}
-        </SceneLabel>
+        <SceneLabel number="05">{text.scene}</SceneLabel>
         <div className="grid gap-12 lg:grid-cols-[.9fr_1.1fr] lg:gap-20">
           <div>
             <h1
@@ -97,8 +83,7 @@ export function Contact({ locale }: { locale: Locale }) {
             <div className="mt-8">
               <WhatsAppButton
                 label={text.whatsappLabel}
-                locale={locale}
-                message={copy[locale].whatsapp.generic}
+                message={copy.whatsapp.generic}
               />
             </div>
             <div className="mt-10 grid gap-3 border-t border-ivory/15 pt-5 text-sm">
@@ -121,11 +106,7 @@ export function Contact({ locale }: { locale: Locale }) {
           </div>
           <div className="grid gap-3 sm:grid-cols-2">
             {locations.map((location) => (
-              <LocationCard
-                key={location.id}
-                locale={locale}
-                location={location}
-              />
+              <LocationCard key={location.id} location={location} />
             ))}
           </div>
         </div>

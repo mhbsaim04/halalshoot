@@ -4,6 +4,7 @@ import { useEffect, useState, type CSSProperties } from "react"
 
 export function ScrollProgress() {
   const [progress, setProgress] = useState(0)
+  const [footerVisible, setFooterVisible] = useState(false)
   const seconds = Math.round(progress * 99)
   const minutes = Math.floor(seconds / 60)
   const remainder = seconds % 60
@@ -19,12 +20,21 @@ export function ScrollProgress() {
       frame = requestAnimationFrame(() => {
         const scrollableHeight =
           document.documentElement.scrollHeight - window.innerHeight
+        const footer = document.querySelector(".end-credits")
+        const footerBounds = footer?.getBoundingClientRect()
         const nextProgress =
           scrollableHeight > 0
             ? Math.min(1, Math.max(0, window.scrollY / scrollableHeight))
             : 0
 
         setProgress(nextProgress)
+        setFooterVisible(
+          Boolean(
+            footerBounds &&
+            footerBounds.top < window.innerHeight &&
+            footerBounds.bottom > 0
+          )
+        )
       })
     }
 
@@ -44,10 +54,12 @@ export function ScrollProgress() {
       <div className="scroll-progress__track">
         <div className="scroll-progress__fill" />
       </div>
-      <span className="scroll-progress__timecode mono-label">
-        00:{String(minutes).padStart(2, "0")}:
-        {String(remainder).padStart(2, "0")}
-      </span>
+      {!footerVisible && (
+        <span className="scroll-progress__timecode mono-label">
+          00:{String(minutes).padStart(2, "0")}:
+          {String(remainder).padStart(2, "0")}
+        </span>
+      )}
     </div>
   )
 }

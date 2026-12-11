@@ -90,11 +90,11 @@
 - **Dependencies:** C06, C08
 - **Acceptance:** Local image sizes, explicit dimensions, lazy loading, no player in initial viewport, and tested LCP budget.
 
-### C15 Implement language/bilingual behavior
+### C15 Keep English-only routes and language behavior
 
 - **Estimate:** M
-- **Dependencies:** Reviewed Bangla copy
-- **Acceptance:** Default is English; `<html lang>`/section language attributes are correct; no untranslated route state or mixed navigation labels.
+- **Dependencies:** None
+- **Acceptance:** English is the only rendered language, no language switch or locale persistence remains, and legacy `/bn` URLs redirect to matching English routes.
 
 ### C16 Accessibility QA
 

@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils"
 interface ViewfinderFrameProps {
   children: ReactNode
   className?: string
+  contentClassName?: string
   topLeft?: ReactNode
   topRight?: ReactNode
   bottomLeft?: ReactNode
@@ -16,6 +17,7 @@ interface ViewfinderFrameProps {
 export function ViewfinderFrame({
   children,
   className,
+  contentClassName,
   topLeft,
   topRight,
   bottomLeft,
@@ -38,7 +40,7 @@ export function ViewfinderFrame({
         )}
         <span>{topRight}</span>
       </div>
-      <div className="relative py-8">{children}</div>
+      <div className={cn("relative py-8", contentClassName)}>{children}</div>
       <div className="viewfinder-meta mono-label text-ivory/50">
         <span>{bottomLeft}</span>
         <span>{bottomRight}</span>

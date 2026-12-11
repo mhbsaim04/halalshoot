@@ -24,7 +24,7 @@ ASSUMPTION: source text is useful for attribution only if analytics is later app
 | Dhaka location             | `Hello Halal Shoot, I would like to inquire about the Dhaka studio.`                  |
 | Floating WhatsApp          | `Hello Halal Shoot, I would like to discuss a project.`                               |
 
-All strings must be `encodeURIComponent`-safe. Use new Bangla messages only from reviewed content.
+All English strings must be `encodeURIComponent`-safe.
 
 ## Floating WhatsApp
 

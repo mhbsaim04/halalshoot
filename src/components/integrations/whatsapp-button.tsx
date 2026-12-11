@@ -1,7 +1,6 @@
 import { ArrowUpRight } from "lucide-react"
 
 import { siteConfig } from "@/content/site"
-import type { Locale } from "@/content/locales"
 import { buildWhatsAppUrl } from "@/lib/integrations"
 
 interface WhatsAppButtonProps {
@@ -9,7 +8,6 @@ interface WhatsAppButtonProps {
   label: string
   className?: string
   variant?: "primary" | "outline"
-  locale?: Locale
 }
 
 export function WhatsAppButton({
@@ -17,7 +15,6 @@ export function WhatsAppButton({
   label,
   className = "",
   variant = "primary",
-  locale = "en",
 }: WhatsAppButtonProps) {
   const number =
     process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? siteConfig.whatsappNumber
@@ -35,11 +32,7 @@ export function WhatsAppButton({
     >
       <span>{label}</span>
       <ArrowUpRight aria-hidden="true" size={15} />
-      <span className="sr-only">
-        {locale === "bn"
-          ? "নতুন ট্যাবে WhatsApp খুলবে"
-          : "Opens WhatsApp in a new tab"}
-      </span>
+      <span className="sr-only">Opens WhatsApp in a new tab</span>
     </a>
   )
 }

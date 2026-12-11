@@ -4,17 +4,11 @@ import { useEffect, useState } from "react"
 import { MessageCircle } from "lucide-react"
 
 import { siteConfig } from "@/content/site"
-import { copy, type Locale } from "@/content/locales"
+import { copy } from "@/content/copy"
 import { buildWhatsAppUrl } from "@/lib/integrations"
 import { cn } from "@/lib/utils"
 
-export function FloatingWhatsApp({
-  locale,
-  hasHero,
-}: {
-  locale: Locale
-  hasHero: boolean
-}) {
+export function FloatingWhatsApp({ hasHero }: { hasHero: boolean }) {
   const [hasPassedHero, setHasPassedHero] = useState(!hasHero)
   const [isNearContact, setIsNearContact] = useState(false)
   const number =
@@ -67,26 +61,21 @@ export function FloatingWhatsApp({
   return (
     <a
       aria-hidden={!isVisible}
-      aria-label={
-        locale === "bn"
-          ? "হোয়াটসঅ্যাপে হালাল শুটের সঙ্গে যোগাযোগ করুন"
-          : "Contact Halal Shoot on WhatsApp"
-      }
-      lang={locale}
+      aria-label="Contact Halal Shoot on WhatsApp"
       className={cn(
         "floating-whatsapp",
         isVisible &&
           "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-lime",
         !isVisible && "floating-whatsapp--hidden"
       )}
-      href={buildWhatsAppUrl(copy[locale].whatsapp.generic, number)}
+      href={buildWhatsAppUrl(copy.whatsapp.generic, number)}
       rel="noopener noreferrer"
       tabIndex={isVisible ? undefined : -1}
       target="_blank"
     >
       <MessageCircle aria-hidden="true" size={22} />
       <span aria-hidden="true" className="floating-whatsapp__label">
-        {locale === "bn" ? "হোয়াটসঅ্যাপ" : "WhatsApp"}
+        WhatsApp
       </span>
     </a>
   )

@@ -22,11 +22,19 @@
 
 ## 2026-12-11 - Approved Bengali translation and multipage routes
 
+- **Status:** Superseded by the 2026-12-11 English-only decision below.
 - **Conflict:** Discovery originally deferred a language control until complete Bengali copy was provided.
 - **Decision:** At the client's request, provide Bengali UI and service translations and add paired static routes for Home, Services, Portfolio, About, and Contact. English remains the default; the language control switches equivalent pages and persists the selected locale.
 - **Reason:** The client explicitly asked for Bangla translation, a language switch, and a multipage site.
 - **Trade-off:** Bengali copy is an assistant-produced translation and should receive client review. Every new page/content change must keep both locale versions and metadata in sync. Two route-group root layouts ensure each static document receives the correct `lang` attribute without client-side correction.
 - **Motion:** Use the existing Motion page-template transition; reduced-motion users receive the no-transition fallback.
+
+## 2026-12-11 - English-only site
+
+- **Conflict:** The previous implementation added Bengali routes, translated copy, a Bengali font, and a language switch.
+- **Decision:** Keep English as the only rendered site language. Remove Bengali copy, routes, font loading, locale persistence, and the language control; set the document language to English and permanently redirect legacy `/bn` URLs to matching English routes.
+- **Reason:** The client requested an English-only site as the complete default.
+- **Trade-off:** Bengali visitors use the English experience; old Bengali URLs continue to resolve through redirects.
 
 ## 2026-12-10 - Unverified About content stays hidden
 

@@ -1,5 +1,5 @@
 import type { ReactNode } from "react"
-import { Geist_Mono, Noto_Sans_Bengali, Space_Grotesk } from "next/font/google"
+import { Geist_Mono, Space_Grotesk } from "next/font/google"
 
 import { FilmGrain } from "@/components/creative/film-grain"
 import { ScrollProgress } from "@/components/layout/scroll-progress"
@@ -11,34 +11,18 @@ const display = Space_Grotesk({
   subsets: ["latin"],
   variable: "--font-space-grotesk",
 })
-const notoSansBengali = Noto_Sans_Bengali({
-  subsets: ["bengali"],
-  preload: false,
-  variable: "--font-noto-sans-bengali",
-})
 const fontMono = Geist_Mono({
   subsets: ["latin"],
   variable: "--font-geist-mono",
 })
 
-export function RootDocument({
-  children,
-  locale,
-}: {
-  children: ReactNode
-  locale: "en" | "bn"
-}) {
+export function RootDocument({ children }: { children: ReactNode }) {
   return (
     <html
-      lang={locale}
+      lang="en"
       data-scroll-behavior="smooth"
       suppressHydrationWarning
-      className={cn(
-        "antialiased",
-        fontMono.variable,
-        notoSansBengali.variable,
-        display.variable
-      )}
+      className={cn("antialiased", fontMono.variable, display.variable)}
     >
       <body>
         <a

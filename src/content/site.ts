@@ -7,6 +7,7 @@ export const siteConfig: SiteConfig = {
   whatsappNumber: "01605958636",
   email: "shoothalal@gmail.com",
   phone: "01816271003",
-  defaultLocale: "en",
-  locales: ["en", "bn"],
+  showreel: {
+    enabled: false,
+  },
 }

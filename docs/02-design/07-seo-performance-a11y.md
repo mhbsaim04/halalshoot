@@ -123,7 +123,7 @@ ASSUMPTION: targets are acceptance budgets; mobile field data may differ.
 
 ## Language/i18n
 
-- Single default document: `<html lang="en">`.
-- If approved Bangla copy is added, use `<html lang="bn">` only on a complete Bangla route; use `lang="bn"` on mixed Bangla fragments otherwise.
+- English-only v1: render every route with `<html lang="en">` and English metadata/copy.
+- Do not render a language switch or locale persistence.
+- Legacy `/bn` URLs permanently redirect to the corresponding English route.
 - ASSUMPTION: no RTL is required. Arabic text, if later supplied, gets `dir="rtl"` on a specific element only.
-- Keep Bangla font fallback and language switching as implementation considerations, not a route split until content is complete.

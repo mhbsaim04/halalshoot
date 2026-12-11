@@ -2,23 +2,21 @@
 
 ## Approved direction
 
-Use five static, multipage routes in English and Bengali:
+Use five static, multipage routes in English:
 
-- English: `/`, `/services`, `/portfolio`, `/about`, `/contact`
-- Bengali: `/bn`, `/bn/services`, `/bn/portfolio`, `/bn/about`, `/bn/contact`
+- `/`, `/services`, `/portfolio`, `/about`, `/contact`
 
 Each route has a focused page heading and relevant section content. The shared navigation, footer, and WhatsApp conversion paths remain consistent across pages.
 
 ### Rationale
 
 - Dedicated pages make services and portfolio easier to navigate, share, and expand while remaining static-generated.
-- Route pairs provide equivalent English and Bengali content, metadata, and document language.
+- Dedicated routes provide focused English content and metadata.
 - Visitors can explore focused content before using the persistent WhatsApp conversion.
 
 ### Trade-offs
 
-- More routes require translated copy and metadata to stay aligned.
-- Language preference is persisted locally and may redirect a visitor to the matching language route.
+- More routes require English copy and metadata to stay aligned.
 
 ## Section order and purpose
 
@@ -46,9 +44,8 @@ Mobile:
 - Full-width sheet/menu with page links
 - Header and menu WhatsApp CTA
 
-## URL and i18n behavior
+## URL and language behavior
 
-- English is the default experience; Bengali routes are available at `/bn` and their matching subpaths.
-- The language control switches to the equivalent page and persists the chosen locale.
-- Set the document language on the server-rendered root document to `en` or `bn` according to the route group.
-- No RTL layout is needed for Bengali.
+- English is the only supported site language; the root document uses `<html lang="en">`.
+- The language switch and locale persistence are removed.
+- Legacy `/bn` paths permanently redirect to the matching English route.

@@ -32,5 +32,5 @@ export const metadata: Metadata = {
 export default function EnglishRootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
-  return <RootDocument locale="en">{children}</RootDocument>
+  return <RootDocument>{children}</RootDocument>
 }

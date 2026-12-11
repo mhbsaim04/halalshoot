@@ -40,6 +40,7 @@ components/
     location-card.tsx
 
 content/
+  copy.ts
   site.ts
   services.ts
   portfolio.ts

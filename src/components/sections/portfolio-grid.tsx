@@ -13,7 +13,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog"
 import { portfolioCategories, portfolioWorkTypes } from "@/lib/content-types"
-import { copy, type Locale } from "@/content/locales"
+import { copy } from "@/content/copy"
 import type {
   PortfolioCategoryFilter,
   PortfolioItem,
@@ -23,13 +23,11 @@ import type {
 export function PortfolioGrid({
   items,
   playlists,
-  locale,
 }: {
   items: readonly PortfolioItem[]
   playlists: { production: string; editing: string }
-  locale: Locale
 }) {
-  const text = copy[locale].portfolio
+  const text = copy.portfolio
   const [workType, setWorkType] = useState<PortfolioWorkType>("production")
   const [category, setCategory] = useState<PortfolioCategoryFilter>("All")
   const [selectedItem, setSelectedItem] = useState<PortfolioItem | null>(null)
@@ -61,9 +59,7 @@ export function PortfolioGrid({
       id="portfolio"
     >
       <div className="mx-auto max-w-[1320px]">
-        <SceneLabel number="03" sceneWord={locale === "bn" ? "দৃশ্য" : "Scene"}>
-          {text.scene}
-        </SceneLabel>
+        <SceneLabel number="03">{text.scene}</SceneLabel>
         <div className="mb-10 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
           <div>
             <h1

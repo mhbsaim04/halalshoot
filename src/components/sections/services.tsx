@@ -14,7 +14,7 @@ import {
 import { SceneLabel } from "@/components/brand/scene-label"
 import { WhatsAppButton } from "@/components/integrations/whatsapp-button"
 import { services } from "@/content/services"
-import { copy, type Locale } from "@/content/locales"
+import { copy } from "@/content/copy"
 import type { Service } from "@/lib/content-types"
 
 const serviceIcons: Record<Service["icon"], typeof Aperture> = {
@@ -29,23 +29,12 @@ const serviceIcons: Record<Service["icon"], typeof Aperture> = {
   social: Share2,
 }
 
-function ServiceCard({
-  service,
-  index,
-  locale,
-}: {
-  service: Service
-  index: number
-  locale: Locale
-}) {
+function ServiceCard({ service, index }: { service: Service; index: number }) {
   const Icon = serviceIcons[service.icon]
-  const text = copy[locale].services
+  const text = copy.services
   const serviceCopy = text.items[service.id]
-  const details = locale === "bn" ? serviceCopy.details : service.details
-  const packageDetails =
-    locale === "bn" && serviceCopy.packageDetails.length
-      ? serviceCopy.packageDetails
-      : service.packageDetails
+  const details = service.details
+  const packageDetails = service.packageDetails
 
   return (
     <article className="service-row group border-t border-ivory/15 py-6 sm:py-7">
@@ -68,9 +57,7 @@ function ServiceCard({
               </p>
               {service.price && (
                 <p className="mt-4 font-mono text-sm text-brand-lime">
-                  {locale === "bn" && service.id === "studio-rental"
-                    ? "৳১,৯৯৯ / ১ ঘণ্টা"
-                    : service.price}
+                  {service.price}
                 </p>
               )}
               {(service.packageDetails ||
@@ -120,12 +107,7 @@ function ServiceCard({
         <WhatsAppButton
           className="min-h-10 justify-self-start md:mt-1"
           label={text.inquire}
-          locale={locale}
-          message={
-            locale === "bn"
-              ? `${copy.bn.whatsapp.service} ${serviceCopy.title}. ${text.whatsapp}`
-              : `${service.whatsappMessage} ${text.whatsapp}`
-          }
+          message={`${service.whatsappMessage} ${text.whatsapp}`}
           variant="outline"
         />
       </div>
@@ -133,8 +115,8 @@ function ServiceCard({
   )
 }
 
-export function Services({ locale }: { locale: Locale }) {
-  const text = copy[locale].services
+export function Services() {
+  const text = copy.services
 
   return (
     <section
@@ -143,9 +125,7 @@ export function Services({ locale }: { locale: Locale }) {
       id="services"
     >
       <div className="mx-auto max-w-[1320px]">
-        <SceneLabel number="02" sceneWord={locale === "bn" ? "দৃশ্য" : "Scene"}>
-          {text.scene}
-        </SceneLabel>
+        <SceneLabel number="02">{text.scene}</SceneLabel>
         <div className="mb-12 grid gap-5 md:grid-cols-[1.1fr_.9fr] md:items-end">
           <h1
             className="max-w-3xl font-display text-4xl leading-[1.02] tracking-[-0.05em] text-ivory sm:text-6xl"
@@ -159,12 +139,7 @@ export function Services({ locale }: { locale: Locale }) {
         </div>
         <div className="border-b border-ivory/15">
           {services.map((service, index) => (
-            <ServiceCard
-              index={index}
-              key={service.id}
-              locale={locale}
-              service={service}
-            />
+            <ServiceCard index={index} key={service.id} service={service} />
           ))}
         </div>
         <div className="mt-8 flex items-center gap-3 text-xs text-ivory/50">

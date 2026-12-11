@@ -126,8 +126,11 @@ export interface SiteConfig {
   whatsappNumber: string
   email: string
   phone: string
-  defaultLocale: "en"
-  locales: readonly ["en", "bn"]
+  showreel: {
+    enabled: boolean
+    src?: string
+    poster?: string
+  }
 }
 ```
 
@@ -181,3 +184,5 @@ export const portfolioCategoryOptions = portfolioCategories.filter(
 3. Reuse the existing `PortfolioGrid`, `VideoCard`, and `VideoModal`.
 
 No component or route edit is required for a standard YouTube item.
+
+The optional hero showreel remains disabled until an approved video and poster are supplied. When enabled, it loads only when visible and plays only when reduced-motion and Save-Data settings allow it.

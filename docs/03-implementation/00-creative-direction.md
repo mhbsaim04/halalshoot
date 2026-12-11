@@ -21,7 +21,7 @@ These are grounded in the authoritative supplied lime and teal swatches; ink and
 
 - **Display:** Space Grotesk via `next/font/google` for compact, confident Latin headlines.
 - **Technical labels:** Geist Mono via `next/font/google`, uppercase and small, with generous tracking.
-- **Bengali:** Noto Sans Bengali via `next/font/google`; `:lang(bn)` resets letter spacing to `0` and uses a `1.9` line height to protect conjunct shaping.
+- **Language:** English-only site copy and `lang="en"` document language.
 - Keep headlines as real text and the LCP element. Do not turn text into images.
 
 ## Motion

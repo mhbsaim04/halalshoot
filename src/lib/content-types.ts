@@ -112,6 +112,9 @@ export interface SiteConfig {
   whatsappNumber: string
   email: string
   phone: string
-  defaultLocale: "en"
-  locales: readonly ["en", "bn"]
+  showreel: {
+    enabled: boolean
+    src?: string
+    poster?: string
+  }
 }

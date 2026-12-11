@@ -11,7 +11,7 @@ function getTimecode() {
   }).format(new Date())
 }
 
-export function Timecode({ label = "Current time" }: { label?: string }) {
+export function Timecode() {
   const [timecode, setTimecode] = useState("00:00:00")
 
   useEffect(() => {
@@ -20,7 +20,7 @@ export function Timecode({ label = "Current time" }: { label?: string }) {
   }, [])
 
   return (
-    <span aria-label={label} className="font-mono tabular-nums">
+    <span aria-hidden="true" className="font-mono tabular-nums">
       {timecode}
     </span>
   )

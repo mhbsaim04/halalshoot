@@ -20,46 +20,39 @@ export function SplitText({
     mode === "words" ? (children.match(/\S+|\s+/g) ?? []) : children.split("\n")
 
   return (
-    <span
-      {...props}
-      aria-label={children}
-      className={cn("split-text", className)}
-    >
-      {mode === "words"
-        ? parts.map((part, index) =>
-            /^\s+$/.test(part) ? (
-              <span aria-hidden="true" key={`space-${index}`}>
-                {part}
-              </span>
-            ) : (
-              <span
-                aria-hidden="true"
-                className="split-word-mask"
-                key={`${part}-${index}`}
-              >
+    <span {...props} className={cn("split-text", className)}>
+      <span className="sr-only">{children}</span>
+      <span aria-hidden="true">
+        {mode === "words"
+          ? parts.map((part, index) =>
+              /^\s+$/.test(part) ? (
+                <span key={`space-${index}`}>{part}</span>
+              ) : (
+                <span className="split-word-mask" key={`${part}-${index}`}>
+                  <span
+                    className="split-word"
+                    style={{
+                      animationDelay: `${Math.min(index, 12) * 45}ms`,
+                    }}
+                  >
+                    {part}
+                  </span>
+                </span>
+              )
+            )
+          : parts.map((part, index) => (
+              <span className="split-line-mask" key={`line-${index}`}>
                 <span
-                  className="split-word"
-                  style={{ animationDelay: `${Math.min(index, 12) * 45}ms` }}
+                  className="split-line"
+                  style={{
+                    animationDelay: `${Math.min(index, 12) * 90}ms`,
+                  }}
                 >
                   {part}
                 </span>
               </span>
-            )
-          )
-        : parts.map((part, index) => (
-            <span
-              aria-hidden="true"
-              className="split-line-mask"
-              key={`line-${index}`}
-            >
-              <span
-                className="split-line"
-                style={{ animationDelay: `${Math.min(index, 12) * 90}ms` }}
-              >
-                {part}
-              </span>
-            </span>
-          ))}
+            ))}
+      </span>
     </span>
   )
 }

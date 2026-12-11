@@ -3,12 +3,12 @@ import { Aperture, HeartHandshake, TrendingUp } from "lucide-react"
 import { SceneLabel } from "@/components/brand/scene-label"
 import { stats } from "@/content/stats"
 import { values } from "@/content/values"
-import { copy, type Locale } from "@/content/locales"
+import { copy } from "@/content/copy"
 
 const valueIcons = [HeartHandshake, Aperture, TrendingUp]
 
-export function About({ locale }: { locale: Locale }) {
-  const text = copy[locale].about
+export function About() {
+  const text = copy.about
   const visibleStats = stats.filter((stat) => stat.visible)
   const visibleValues = values.filter((value) => value.visible)
 
@@ -19,9 +19,7 @@ export function About({ locale }: { locale: Locale }) {
       id="about"
     >
       <div className="mx-auto max-w-[1320px]">
-        <SceneLabel number="04" sceneWord={locale === "bn" ? "দৃশ্য" : "Scene"}>
-          {text.scene}
-        </SceneLabel>
+        <SceneLabel number="04">{text.scene}</SceneLabel>
         <div className="grid gap-10 lg:grid-cols-[.9fr_1.1fr] lg:gap-20">
           <div>
             <h1

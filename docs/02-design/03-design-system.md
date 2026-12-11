@@ -47,9 +47,7 @@ ASSUMPTION: exact OKLCH values for neutrals must be contrast-tested, not copied 
 
 - English: use the existing Geist Sans stack for a modern, local weight.
 - Headings: Geist Sans semibold/medium.
-- Bangla fallback: add a verified Unicode-capable Bangla webfont if translated copy is supplied. Examples are implementation candidates, not selected assets:
-  `Inter`/Geist for Latin plus `Noto Sans Bengali` or `Noto Serif Bengali` for Bangla.
-- Display Bengali copy should never rely on browser-only fallback in production.
+- Current v1 copy is English-only. If reviewed Bangla content is approved later, choose and test a Unicode-capable webfont before publishing translations.
 - Monospace remains Geist Mono only for technical labels if needed.
 
 ## Spacing and layout

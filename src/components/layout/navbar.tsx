@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { usePathname, useRouter } from "next/navigation"
+import { usePathname } from "next/navigation"
 import Link from "next/link"
 import Image from "next/image"
 import { Menu } from "lucide-react"
@@ -15,61 +15,22 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet"
-import { copy, type Locale } from "@/content/locales"
+import { copy } from "@/content/copy"
 import { cn } from "@/lib/utils"
 
 const paths = ["/services", "/portfolio", "/about", "/contact"] as const
-const generalMessages = {
-  en: "Hello Halal Shoot, I would like to discuss a video production service.",
-  bn: "আসসালামু আলাইকুম হালাল শুট, আমি ভিডিও প্রোডাকশন সেবা নিয়ে কথা বলতে চাই।",
-}
+const generalMessage =
+  "Hello Halal Shoot, I would like to discuss a video production service."
 
-function LanguageControl({ locale }: { locale: Locale }) {
+export function Navbar() {
   const pathname = usePathname()
-  const router = useRouter()
-  const text = copy[locale]
-  const targetPath =
-    locale === "en"
-      ? `/bn${pathname === "/" ? "" : pathname}`
-      : pathname.replace(/^\/bn(?=\/|$)/, "") || "/"
-
-  function switchLanguage() {
-    const targetLocale = locale === "en" ? "bn" : "en"
-    window.localStorage.setItem("halal-shoot-locale", targetLocale)
-    router.push(`${targetPath}${window.location.hash}`)
-  }
-
-  return (
-    <button
-      aria-label={`Switch language to ${text.languageSwitch}`}
-      className="site-nav-link font-mono text-[11px] text-ivory/75 hover:text-brand-lime focus-visible:text-brand-lime"
-      lang={locale === "en" ? "bn" : "en"}
-      onClick={switchLanguage}
-      type="button"
-    >
-      {text.languageSwitch}
-    </button>
-  )
+  return <NavbarContent key={pathname} pathname={pathname} />
 }
 
-export function Navbar({ locale }: { locale: Locale }) {
-  const pathname = usePathname()
-  return <NavbarContent key={pathname} locale={locale} pathname={pathname} />
-}
-
-function NavbarContent({
-  locale,
-  pathname,
-}: {
-  locale: Locale
-  pathname: string
-}) {
-  const text = copy[locale]
+function NavbarContent({ pathname }: { pathname: string }) {
+  const text = copy
   const [isScrolled, setIsScrolled] = useState(false)
   const [menuIsOpen, setMenuIsOpen] = useState(false)
-  const sectionPath = (path: (typeof paths)[number]) =>
-    locale === "bn" ? `/bn${path}` : path
-
   useEffect(() => {
     function updateScrollState() {
       setIsScrolled(window.scrollY > 24)
@@ -98,7 +59,7 @@ function NavbarContent({
         <Link
           aria-label="Halal Shoot home"
           className="inline-flex items-center gap-3 focus-visible:outline-2 focus-visible:outline-brand-lime"
-          href={locale === "bn" ? "/bn" : "/"}
+          href="/"
         >
           <Image
             alt=""
@@ -113,11 +74,11 @@ function NavbarContent({
         </Link>
 
         <nav
-          aria-label={locale === "bn" ? "প্রধান নেভিগেশন" : "Main navigation"}
+          aria-label="Main navigation"
           className="hidden items-center gap-7 lg:flex"
         >
           {text.navigation.map((label, index) => {
-            const href = sectionPath(paths[index])
+            const href = paths[index]
             const isCurrent = pathname === href
 
             return (
@@ -140,10 +101,8 @@ function NavbarContent({
           <WhatsAppButton
             className="min-h-10 px-4"
             label="WhatsApp"
-            locale={locale}
-            message={generalMessages[locale]}
+            message={generalMessage}
           />
-          <LanguageControl locale={locale} />
         </nav>
 
         <Sheet onOpenChange={setMenuIsOpen} open={menuIsOpen}>
@@ -162,14 +121,9 @@ function NavbarContent({
                 {text.menuTitle}
               </SheetTitle>
             </SheetHeader>
-            <nav
-              aria-label={
-                locale === "bn" ? "মোবাইল নেভিগেশন" : "Mobile navigation"
-              }
-              className="grid gap-2 pt-8"
-            >
+            <nav aria-label="Mobile navigation" className="grid gap-2 pt-8">
               {text.navigation.map((label, index) => {
-                const href = sectionPath(paths[index])
+                const href = paths[index]
 
                 return (
                   <SheetClose
@@ -201,10 +155,8 @@ function NavbarContent({
               <WhatsAppButton
                 className="w-full"
                 label="WhatsApp"
-                locale={locale}
-                message={generalMessages[locale]}
+                message={generalMessage}
               />
-              <LanguageControl locale={locale} />
             </div>
           </SheetContent>
         </Sheet>
