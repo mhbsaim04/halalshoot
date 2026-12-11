@@ -111,11 +111,31 @@ const catalog = [
   ],
 ] as const satisfies readonly [string, string, PortfolioCategory][]
 
+const editingVideoIds = new Set([
+  "kJYv9CpzkZU",
+  "mntp_yF56ww",
+  "gzSUs4Kl1L4",
+  "p9EeBPaGmSY",
+  "smprINAuvNY",
+  "MZckyRrc11A",
+  "GnqfETWULIw",
+  "yhvAW0RXUzM",
+  "VjP4oMJua4U",
+  "ocKq8ZwOdis",
+  "4RObdczE2CM",
+  "BygMQvyVcEk",
+  "8flScl0Zrck",
+  "UB5hKuGIPCU",
+  "dNHEHojbkEs",
+  "_6btQBGI5nE",
+])
+
 export const portfolioItems: readonly PortfolioItem[] = catalog.map(
   ([videoId, title, category]) => ({
     id: videoId,
     title,
     category,
+    workType: editingVideoIds.has(videoId) ? "editing" : "production",
     videoSource: "youtube",
     videoId,
     thumbnail: `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`,

@@ -64,11 +64,13 @@ export interface Service {
 }
 
 export type VideoSource = "youtube"
+export type PortfolioWorkType = "production" | "editing"
 
 export interface PortfolioItem {
   id: string
   title: string
   category: PortfolioCategory
+  workType: PortfolioWorkType
   videoSource: VideoSource
   videoId: string
   thumbnail: string
@@ -164,6 +166,7 @@ export const portfolioCategoryOptions = portfolioCategories.filter(
 
 - `All` is a UI filter, not stored on an item.
 - Item category is explicit and validated by `PortfolioCategory`.
+- `workType` explicitly separates full production projects from editing-only projects.
 - The category filter derives its labels and values from `portfolioCategories`.
 - For supplied work, category assignment remains an implementation review task:
   - product/brand promos: `Commercial`

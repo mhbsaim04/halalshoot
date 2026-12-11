@@ -104,8 +104,19 @@ export const copy = {
     portfolio: {
       scene: "Selected Frames",
       title: "Work in motion.",
-      description: "A selection of video projects from the Halal Shoot team.",
+      description:
+        "Browse videos produced by our team separately from editing projects made with client footage.",
       filter: "Filter portfolio projects",
+      workTypeFilter: "Filter by work type",
+      workTypes: {
+        production: "Production Work",
+        editing: "Editing Work",
+      },
+      workDescriptions: {
+        production:
+          "Videos filmed and produced by Halal Shoot, from shoots to finished edits.",
+        editing: "Videos edited by Halal Shoot using client-provided footage.",
+      },
       categories: {
         All: "All",
         Events: "Events",
@@ -281,8 +292,18 @@ export const copy = {
     portfolio: {
       scene: "নির্বাচিত কাজ",
       title: "চলমান গল্প।",
-      description: "হালাল শুট টিমের কিছু ভিডিও প্রজেক্ট।",
+      description:
+        "আমাদের তৈরি ভিডিও এবং ক্লায়েন্টের ফুটেজ দিয়ে সম্পাদিত কাজ আলাদাভাবে দেখুন।",
       filter: "কাজের ধরন অনুযায়ী বাছাই করুন",
+      workTypeFilter: "কাজের বিভাগ বাছাই করুন",
+      workTypes: {
+        production: "আমাদের প্রোডাকশন কাজ",
+        editing: "আমাদের এডিটিং কাজ",
+      },
+      workDescriptions: {
+        production: "হালাল শুটের শুটিং ও প্রোডাকশন থেকে সম্পাদনা পর্যন্ত তৈরি ভিডিও।",
+        editing: "ক্লায়েন্টের দেওয়া ফুটেজ ব্যবহার করে হালাল শুটের সম্পাদিত ভিডিও।",
+      },
       categories: {
         All: "সব",
         Events: "ইভেন্ট",

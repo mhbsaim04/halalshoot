@@ -79,8 +79,10 @@ Cards use one consistent service-specific WhatsApp message.
 
 ```text
 [Heading]
+[Production Work] [Editing Work]
 [All][Events][Commercial][Real Estate][Podcast]
  horizontal, wrapping, or scrollable filter row
+[Production Work heading and description]
 +------------------------------+
 | [16:9 thumbnail]             |
 | Title                        |
@@ -96,7 +98,9 @@ Cards use one consistent service-specific WhatsApp message.
 
 ```text
 [Heading]
+[Production Work] [Editing Work]
 [All] [Events] [Commercial] [Real Estate] [Podcast]
+[Production Work heading and description]
 +----------------+ +----------------+ +----------------+
 | thumbnail      | | thumbnail      | | thumbnail      |
 | title          | | title          | | title          |

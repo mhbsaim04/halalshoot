@@ -45,11 +45,14 @@ export interface Service {
 }
 
 export type VideoSource = "youtube"
+export const portfolioWorkTypes = ["production", "editing"] as const
+export type PortfolioWorkType = (typeof portfolioWorkTypes)[number]
 
 export interface PortfolioItem {
   id: string
   title: string
   category: PortfolioCategory
+  workType: PortfolioWorkType
   videoSource: VideoSource
   videoId: string
   thumbnail: string

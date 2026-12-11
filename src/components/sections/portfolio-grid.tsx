@@ -12,11 +12,12 @@ import {
   DialogDescription,
   DialogTitle,
 } from "@/components/ui/dialog"
-import { portfolioCategories } from "@/lib/content-types"
+import { portfolioCategories, portfolioWorkTypes } from "@/lib/content-types"
 import { copy, type Locale } from "@/content/locales"
 import type {
   PortfolioCategoryFilter,
   PortfolioItem,
+  PortfolioWorkType,
 } from "@/lib/content-types"
 
 export function PortfolioGrid({
@@ -29,14 +30,16 @@ export function PortfolioGrid({
   locale: Locale
 }) {
   const text = copy[locale].portfolio
+  const [workType, setWorkType] = useState<PortfolioWorkType>("production")
   const [category, setCategory] = useState<PortfolioCategoryFilter>("All")
   const [selectedItem, setSelectedItem] = useState<PortfolioItem | null>(null)
   const closeButtonRef = useRef<HTMLButtonElement>(null)
   const portfolioButtonRef = useRef<HTMLButtonElement>(null)
-  const visibleItems =
-    category === "All"
-      ? items
-      : items.filter((item) => item.category === category)
+  const visibleItems = items.filter(
+    (item) =>
+      item.workType === workType &&
+      (category === "All" || item.category === category)
+  )
 
   useEffect(() => {
     if (!selectedItem) return
@@ -73,24 +76,53 @@ export function PortfolioGrid({
               {text.description}
             </p>
           </div>
-          <fieldset className="m-0 flex flex-wrap gap-2 border-0 p-0">
-            <legend className="sr-only">{text.filter}</legend>
-            {portfolioCategories.map((itemCategory) => (
-              <button
-                aria-pressed={category === itemCategory}
-                className={`min-h-10 rounded-full border px-4 font-mono text-[10px] tracking-[0.08em] uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-lime ${
-                  category === itemCategory
-                    ? "border-brand-lime bg-brand-lime text-brand-teal"
-                    : "border-ivory/20 text-ivory/60 hover:border-brand-lime/60 hover:text-ivory"
-                }`}
-                key={itemCategory}
-                onClick={() => setCategory(itemCategory)}
-                type="button"
-              >
-                {text.categories[itemCategory]}
-              </button>
-            ))}
-          </fieldset>
+          <div className="grid gap-4 md:justify-items-end">
+            <fieldset className="m-0 flex flex-wrap gap-2 border-0 p-0">
+              <legend className="sr-only">{text.workTypeFilter}</legend>
+              {portfolioWorkTypes.map((itemWorkType) => (
+                <button
+                  aria-pressed={workType === itemWorkType}
+                  className={`min-h-11 rounded-sm border px-4 font-mono text-[10px] tracking-[0.08em] uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-lime ${
+                    workType === itemWorkType
+                      ? "border-brand-lime bg-brand-lime text-brand-teal"
+                      : "border-ivory/20 text-ivory/60 hover:border-brand-lime/60 hover:text-ivory"
+                  }`}
+                  key={itemWorkType}
+                  onClick={() => setWorkType(itemWorkType)}
+                  type="button"
+                >
+                  {text.workTypes[itemWorkType]}
+                </button>
+              ))}
+            </fieldset>
+            <fieldset className="m-0 flex flex-wrap gap-2 border-0 p-0">
+              <legend className="sr-only">{text.filter}</legend>
+              {portfolioCategories.map((itemCategory) => (
+                <button
+                  aria-pressed={category === itemCategory}
+                  className={`min-h-10 rounded-full border px-4 font-mono text-[10px] tracking-[0.08em] uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-lime ${
+                    category === itemCategory
+                      ? "border-brand-lime bg-brand-lime text-brand-teal"
+                      : "border-ivory/20 text-ivory/60 hover:border-brand-lime/60 hover:text-ivory"
+                  }`}
+                  key={itemCategory}
+                  onClick={() => setCategory(itemCategory)}
+                  type="button"
+                >
+                  {text.categories[itemCategory]}
+                </button>
+              ))}
+            </fieldset>
+          </div>
+        </div>
+
+        <div className="mb-5">
+          <h2 className="font-display text-xl tracking-[-0.03em] text-ivory">
+            {text.workTypes[workType]}
+          </h2>
+          <p className="mt-1 text-sm leading-6 text-ivory/55">
+            {text.workDescriptions[workType]}
+          </p>
         </div>
 
         {visibleItems.length ? (
@@ -128,7 +160,7 @@ export function PortfolioGrid({
                         {item.title}
                       </span>
                       <span className="mt-1 block font-mono text-[9px] tracking-[0.12em] text-brand-lime uppercase">
-                        {item.category}
+                        {text.categories[item.category]}
                       </span>
                     </span>
                     <ArrowUpRight
