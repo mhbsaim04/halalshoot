@@ -1,56 +1,54 @@
 # Information Architecture
 
-## Recommendation
+## Approved direction
 
-Use a **single-page `/` experience** for v1 with anchored sections:
+Use five static, multipage routes in English and Bengali:
 
-1. Hero
-2. Services
-3. Portfolio
-4. About
-5. Contact
-6. Footer
+- English: `/`, `/services`, `/portfolio`, `/about`, `/contact`
+- Bengali: `/bn`, `/bn/services`, `/bn/portfolio`, `/bn/about`, `/bn/contact`
+
+Each route has a focused page heading and relevant section content. The shared navigation, footer, and WhatsApp conversion paths remain consistent across pages.
 
 ### Rationale
 
-- The primary conversion is one WhatsApp inquiry, and the approved scope has no search or deep editorial need.
-- Anchored sections keep implementation static, fast, and shareable without route infrastructure.
-- Visitors can compare services and portfolio work before reaching one persistent conversion.
+- Dedicated pages make services and portfolio easier to navigate, share, and expand while remaining static-generated.
+- Route pairs provide equivalent English and Bengali content, metadata, and document language.
+- Visitors can explore focused content before using the persistent WhatsApp conversion.
 
 ### Trade-offs
 
-- A dedicated `/portfolio` would offer stronger filtering and deep-linkable work but adds complexity and slower discovery for a single-page lead-generation site.
-- Revisit dedicated routes only if the portfolio becomes large, SEO landing pages are approved, or portfolio categories need indexable URLs.
+- More routes require translated copy and metadata to stay aligned.
+- Language preference is persisted locally and may redirect a visitor to the matching language route.
 
 ## Section order and purpose
 
-| Section     | Purpose                                                                               | Primary CTA                              |
-| ----------- | ------------------------------------------------------------------------------------- | ---------------------------------------- |
-| Header/Hero | State the brand promise and immediate trust; identify two studios and outdoor shoots. | “Talk on WhatsApp”                       |
-| Services    | Help visitors select a production need quickly.                                       | Service-specific WhatsApp message        |
-| Portfolio   | Demonstrate credibility through approved YouTube work and categories.                 | “Watch project” / “Request similar work” |
-| About       | Explain trust, team, values, and later-supplied stats.                                | “Meet Halal Shoot” / WhatsApp            |
-| Contact     | Make Feni, Dhaka, phone, email, social, and WhatsApp paths clear.                     | WhatsApp                                 |
-| Footer      | Reinforce navigation and provide legal/social details.                                | WhatsApp or email                        |
+| Section       | Purpose                                                                               | Primary CTA                              |
+| ------------- | ------------------------------------------------------------------------------------- | ---------------------------------------- |
+| Page/section  | Purpose                                                                               | Primary CTA                              |
+| ------------- | ------------------------------------------------------------------------------------- | ---------------------------------------- |
+| Home/Hero     | State the brand promise and immediate trust; identify two studios and outdoor shoots. | “Talk on WhatsApp”                       |
+| Services      | Help visitors select a production need quickly.                                       | Service-specific WhatsApp message        |
+| Portfolio     | Demonstrate credibility through approved YouTube work and categories.                 | “Watch project” / “Request similar work” |
+| About         | Explain trust, team, values, and later-supplied stats.                                | “Meet Halal Shoot” / WhatsApp            |
+| Contact       | Make Feni, Dhaka, phone, email, social, and WhatsApp paths clear.                     | WhatsApp                                 |
+| Shared footer | Reinforce navigation and provide contact/social details.                              | WhatsApp or email                        |
 
 ## Navigation
 
 Desktop:
 
-- Brand logo + `Services`, `Portfolio`, `About`, `Contact`
+- Brand logo + links to `Home`, `Services`, `Portfolio`, `About`, `Contact`
 - Persistent WhatsApp button in the header
 
 Mobile:
 
 - Brand logo + menu icon
-- Full-width sheet/menu with section anchors
+- Full-width sheet/menu with page links
 - Header and menu WhatsApp CTA
-
-All anchors use stable IDs: `#hero`, `#services`, `#portfolio`, `#about`, `#contact`.
 
 ## URL and i18n behavior
 
-- English is the default and canonical experience.
-- ASSUMPTION: add a language control only after complete Bangla content is supplied.
-- If dual-language copy is implemented, keep a single route and switch visible text client-side or render `/<lang>` routes only with complete translated content.
-- No RTL layout is planned; set `<html lang="en">` unless a complete Bangla/English language implementation changes it to `en`/`bn` as appropriate.
+- English is the default experience; Bengali routes are available at `/bn` and their matching subpaths.
+- The language control switches to the equivalent page and persists the chosen locale.
+- Set the document language on the server-rendered root document to `en` or `bn` according to the route group.
+- No RTL layout is needed for Bengali.

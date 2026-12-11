@@ -20,11 +20,13 @@
 - **Reason:** Phase C creative direction requests one animation library and identifies Motion; official Motion docs use `npm install motion` and `motion/react`.
 - **Trade-off:** Restrict animation to small client leaves; static content remains visible when JavaScript is unavailable.
 
-## 2026-12-10 - English-first content and pending Bangla review
+## 2026-12-11 - Approved Bengali translation and multipage routes
 
-- **Decision:** Render English as the default language. Keep Bengali font support configured; do not publish translated copy until it is supplied or reviewed.
-- **Reason:** Discovery identifies English-first bilingual intent but requires reviewed Bangla copy.
-- **Trade-off:** A working language switch is deferred until approved Bengali content exists.
+- **Conflict:** Discovery originally deferred a language control until complete Bengali copy was provided.
+- **Decision:** At the client's request, provide Bengali UI and service translations and add paired static routes for Home, Services, Portfolio, About, and Contact. English remains the default; the language control switches equivalent pages and persists the selected locale.
+- **Reason:** The client explicitly asked for Bangla translation, a language switch, and a multipage site.
+- **Trade-off:** Bengali copy is an assistant-produced translation and should receive client review. Every new page/content change must keep both locale versions and metadata in sync. Two route-group root layouts ensure each static document receives the correct `lang` attribute without client-side correction.
+- **Motion:** Use the existing Motion page-template transition; reduced-motion users receive the no-transition fallback.
 
 ## 2026-12-10 - Unverified About content stays hidden
 

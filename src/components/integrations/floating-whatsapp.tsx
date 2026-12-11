@@ -4,13 +4,18 @@ import { useEffect, useState } from "react"
 import { MessageCircle } from "lucide-react"
 
 import { siteConfig } from "@/content/site"
+import { copy, type Locale } from "@/content/locales"
 import { buildWhatsAppUrl } from "@/lib/integrations"
 import { cn } from "@/lib/utils"
 
-const generalMessage = "Hello Halal Shoot, I would like to discuss a project."
-
-export function FloatingWhatsApp() {
-  const [hasPassedHero, setHasPassedHero] = useState(false)
+export function FloatingWhatsApp({
+  locale,
+  hasHero,
+}: {
+  locale: Locale
+  hasHero: boolean
+}) {
+  const [hasPassedHero, setHasPassedHero] = useState(!hasHero)
   const [isNearContact, setIsNearContact] = useState(false)
   const number =
     process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? siteConfig.whatsappNumber
@@ -21,17 +26,19 @@ export function FloatingWhatsApp() {
     const contact = document.getElementById("contact")
     const footer = document.querySelector("footer")
 
-    if (!hero || !contact || !footer) return
+    if (!footer) return
 
-    const heroObserver = new IntersectionObserver(
-      ([entry]) => {
-        setHasPassedHero(
-          !entry.isIntersecting && entry.boundingClientRect.top < 0
+    const heroObserver = hero
+      ? new IntersectionObserver(
+          ([entry]) => {
+            setHasPassedHero(
+              !entry.isIntersecting && entry.boundingClientRect.top < 0
+            )
+          },
+          { threshold: 0 }
         )
-      },
-      { threshold: 0 }
-    )
-    heroObserver.observe(hero)
+      : null
+    if (hero) heroObserver?.observe(hero)
 
     const endSections = new Set<Element>()
     const endObserver = new IntersectionObserver(
@@ -48,11 +55,11 @@ export function FloatingWhatsApp() {
       },
       { threshold: 0 }
     )
-    endObserver.observe(contact)
+    if (contact) endObserver.observe(contact)
     endObserver.observe(footer)
 
     return () => {
-      heroObserver.disconnect()
+      heroObserver?.disconnect()
       endObserver.disconnect()
     }
   }, [])
@@ -60,21 +67,26 @@ export function FloatingWhatsApp() {
   return (
     <a
       aria-hidden={!isVisible}
-      aria-label="Contact Halal Shoot on WhatsApp"
+      aria-label={
+        locale === "bn"
+          ? "হোয়াটসঅ্যাপে হালাল শুটের সঙ্গে যোগাযোগ করুন"
+          : "Contact Halal Shoot on WhatsApp"
+      }
+      lang={locale}
       className={cn(
         "floating-whatsapp",
         isVisible &&
           "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-lime",
         !isVisible && "floating-whatsapp--hidden"
       )}
-      href={buildWhatsAppUrl(generalMessage, number)}
+      href={buildWhatsAppUrl(copy[locale].whatsapp.generic, number)}
       rel="noopener noreferrer"
       tabIndex={isVisible ? undefined : -1}
       target="_blank"
     >
       <MessageCircle aria-hidden="true" size={22} />
       <span aria-hidden="true" className="floating-whatsapp__label">
-        WhatsApp
+        {locale === "bn" ? "হোয়াটসঅ্যাপ" : "WhatsApp"}
       </span>
     </a>
   )

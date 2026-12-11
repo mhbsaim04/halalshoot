@@ -3,10 +3,12 @@ import { Aperture, HeartHandshake, TrendingUp } from "lucide-react"
 import { SceneLabel } from "@/components/brand/scene-label"
 import { stats } from "@/content/stats"
 import { values } from "@/content/values"
+import { copy, type Locale } from "@/content/locales"
 
 const valueIcons = [HeartHandshake, Aperture, TrendingUp]
 
-export function About() {
+export function About({ locale }: { locale: Locale }) {
+  const text = copy[locale].about
   const visibleStats = stats.filter((stat) => stat.visible)
   const visibleValues = values.filter((value) => value.visible)
 
@@ -17,19 +19,21 @@ export function About() {
       id="about"
     >
       <div className="mx-auto max-w-[1320px]">
-        <SceneLabel number="04">The Studio</SceneLabel>
+        <SceneLabel number="04" sceneWord={locale === "bn" ? "দৃশ্য" : "Scene"}>
+          {text.scene}
+        </SceneLabel>
         <div className="grid gap-10 lg:grid-cols-[.9fr_1.1fr] lg:gap-20">
           <div>
-            <h2
+            <h1
               className="font-display text-4xl leading-[1.04] tracking-[-0.05em] text-ivory sm:text-6xl"
               id="about-title"
             >
-              A clear vision.
-              <br />A considered frame.
-            </h2>
+              {text.headlineFirst}
+              <br />
+              {text.headlineSecond}
+            </h1>
             <p className="mt-6 max-w-xl text-sm leading-7 text-ivory/65">
-              Halal Shoot creates Shariah-compliant video solutions to help
-              brands grow and connect with their audiences through storytelling.
+              {text.description}
             </p>
             {visibleStats.length > 0 && (
               <dl className="mt-10 grid grid-cols-2 gap-6 border-t border-ivory/15 pt-6 sm:grid-cols-4">
@@ -49,10 +53,10 @@ export function About() {
 
           <div>
             <p className="mb-5 font-mono text-[10px] tracking-[0.18em] text-brand-lime uppercase">
-              What we stand for
+              {text.valuesEyebrow}
             </p>
             <h3 className="mb-7 font-display text-2xl tracking-tight text-ivory sm:text-3xl">
-              Three things we never compromise.
+              {text.valuesTitle}
             </h3>
             <div className="grid gap-3 sm:grid-cols-3">
               {visibleValues.map((value, index) => {
@@ -70,10 +74,10 @@ export function About() {
                       strokeWidth={1.5}
                     />
                     <h4 className="font-display text-lg leading-5 text-ivory">
-                      {value.title}
+                      {text.values[value.id].title}
                     </h4>
                     <p className="mt-3 text-xs leading-5 text-ivory/55">
-                      {value.description}
+                      {text.values[value.id].description}
                     </p>
                   </article>
                 )

@@ -193,6 +193,10 @@ body {
     backdrop-filter 240ms ease;
 }
 
+.page-transition {
+  animation: page-arrive 360ms var(--ease-cine) both;
+}
+
 .site-navbar--scrolled {
   border-color: #f2f1e91a;
   background: #050807d9;
@@ -535,6 +539,10 @@ body {
     animation: none;
   }
 
+  .page-transition {
+    animation: none;
+  }
+
   .floating-whatsapp::before {
     animation: none;
   }
@@ -626,6 +634,17 @@ body {
   from {
     opacity: 0;
     transform: translateY(0.6rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes page-arrive {
+  from {
+    opacity: 0.7;
+    transform: translateY(0.35rem);
   }
   to {
     opacity: 1;

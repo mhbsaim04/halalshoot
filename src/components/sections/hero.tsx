@@ -1,12 +1,16 @@
 import Image from "next/image"
+import Link from "next/link"
 import { ArrowDown, ArrowUpRight } from "lucide-react"
 
 import { HeroIris } from "@/components/brand/hero-iris"
 import { Timecode } from "@/components/brand/timecode"
 import { WhatsAppButton } from "@/components/integrations/whatsapp-button"
 import { SceneLabel } from "@/components/brand/scene-label"
+import { copy, type Locale } from "@/content/locales"
 
-export function Hero() {
+export function Hero({ locale }: { locale: Locale }) {
+  const text = copy[locale].hero
+
   return (
     <section
       aria-labelledby="hero-title"
@@ -24,9 +28,9 @@ export function Hero() {
           <span aria-hidden="true">HS / Feni — Dhaka</span>
           <span className="flex items-center gap-2 text-ivory/75">
             <span className="rec-dot size-2 rounded-full bg-red-500" />
-            <span>Rec</span>
+            <span>{locale === "bn" ? "রেকর্ড" : "REC"}</span>
             <span aria-hidden="true">/</span>
-            <Timecode />
+            <Timecode label={locale === "bn" ? "বর্তমান সময়" : "Current time"} />
           </span>
         </div>
 
@@ -40,45 +44,46 @@ export function Hero() {
               width={64}
             />
           </div>
-          <SceneLabel number="01">Opening Frame</SceneLabel>
+          <SceneLabel number="01" sceneWord={locale === "bn" ? "দৃশ্য" : "Scene"}>
+            {text.scene}
+          </SceneLabel>
           <h1
             className="hero-headline font-display text-[clamp(3.2rem,10vw,8.5rem)] leading-[0.88] font-medium tracking-[-0.065em] text-ivory"
             id="hero-title"
           >
-            Where creativity
+            {text.headlineFirst}
             <br />
-            meets <span className="text-brand-lime">Halal.</span>
+            {text.headlineSecond}{" "}
+            <span className="text-brand-lime">{text.headlineAccent}</span>
           </h1>
           <p className="mx-auto mt-8 max-w-2xl text-base leading-7 text-ivory/75 sm:text-lg sm:leading-8">
-            Creative, Shariah-compliant video solutions that help your brand
-            grow and connect through impactful storytelling.
+            {text.description}
           </p>
           <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <WhatsAppButton
-              label="Talk to the studio"
-              message="Hello Halal Shoot, I would like to discuss a video production service."
+              label={text.primaryCta}
+              locale={locale}
+              message={text.whatsapp}
             />
-            <a
+            <Link
               className="inline-flex min-h-12 items-center gap-2 px-5 font-mono text-xs tracking-[0.08em] text-ivory/75 uppercase transition-colors hover:text-brand-lime focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-lime"
-              href="#portfolio"
+              href={locale === "bn" ? "/bn/portfolio" : "/portfolio"}
             >
-              View selected work <ArrowUpRight aria-hidden="true" size={15} />
-            </a>
+              {text.secondaryCta} <ArrowUpRight aria-hidden="true" size={15} />
+            </Link>
           </div>
           <p className="mt-10 font-mono text-[10px] tracking-[0.14em] text-ivory/55 uppercase">
-            Feni Studio <span className="px-2 text-brand-lime">/</span> Dhaka
-            Studio <span className="px-2 text-brand-lime">/</span> Outdoor
-            Shoots
+            {text.locations}
           </p>
         </div>
 
-        <a
-          aria-label="Scroll to services"
+        <Link
+          aria-label={text.scroll}
           className="mx-auto flex size-11 items-center justify-center rounded-full border border-ivory/20 text-ivory/60 transition-colors hover:border-brand-lime hover:text-brand-lime"
-          href="#services"
+          href={locale === "bn" ? "/bn/services" : "/services"}
         >
           <ArrowDown aria-hidden="true" size={16} />
-        </a>
+        </Link>
       </div>
     </section>
   )

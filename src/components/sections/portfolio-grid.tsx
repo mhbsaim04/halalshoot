@@ -13,6 +13,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog"
 import { portfolioCategories } from "@/lib/content-types"
+import { copy, type Locale } from "@/content/locales"
 import type {
   PortfolioCategoryFilter,
   PortfolioItem,
@@ -21,10 +22,13 @@ import type {
 export function PortfolioGrid({
   items,
   playlists,
+  locale,
 }: {
   items: readonly PortfolioItem[]
   playlists: { production: string; editing: string }
+  locale: Locale
 }) {
+  const text = copy[locale].portfolio
   const [category, setCategory] = useState<PortfolioCategoryFilter>("All")
   const [selectedItem, setSelectedItem] = useState<PortfolioItem | null>(null)
   const closeButtonRef = useRef<HTMLButtonElement>(null)
@@ -54,21 +58,23 @@ export function PortfolioGrid({
       id="portfolio"
     >
       <div className="mx-auto max-w-[1320px]">
-        <SceneLabel number="03">Selected Frames</SceneLabel>
+        <SceneLabel number="03" sceneWord={locale === "bn" ? "দৃশ্য" : "Scene"}>
+          {text.scene}
+        </SceneLabel>
         <div className="mb-10 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
           <div>
-            <h2
+            <h1
               className="font-display text-4xl leading-none tracking-[-0.05em] text-ivory sm:text-6xl"
               id="portfolio-title"
             >
-              Work in motion.
-            </h2>
+              {text.title}
+            </h1>
             <p className="mt-4 max-w-xl text-sm leading-6 text-ivory/60">
-              A selection of video projects from the Halal Shoot team.
+              {text.description}
             </p>
           </div>
           <fieldset className="m-0 flex flex-wrap gap-2 border-0 p-0">
-            <legend className="sr-only">Filter portfolio projects</legend>
+            <legend className="sr-only">{text.filter}</legend>
             {portfolioCategories.map((itemCategory) => (
               <button
                 aria-pressed={category === itemCategory}
@@ -81,7 +87,7 @@ export function PortfolioGrid({
                 onClick={() => setCategory(itemCategory)}
                 type="button"
               >
-                {itemCategory}
+                {text.categories[itemCategory]}
               </button>
             ))}
           </fieldset>
@@ -92,7 +98,7 @@ export function PortfolioGrid({
             {visibleItems.map((item) => (
               <li key={item.id}>
                 <button
-                  aria-label={`Open video: ${item.title}`}
+                  aria-label={`${text.openVideo}: ${item.title}`}
                   className="portfolio-card group relative block aspect-video w-full overflow-hidden border border-ivory/10 bg-card text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-lime"
                   onClick={(event) => {
                     portfolioButtonRef.current = event.currentTarget
@@ -115,7 +121,10 @@ export function PortfolioGrid({
                   </span>
                   <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4">
                     <span>
-                      <span className="block font-display text-base text-ivory">
+                      <span
+                        className="block font-display text-base text-ivory"
+                        lang="en"
+                      >
                         {item.title}
                       </span>
                       <span className="mt-1 block font-mono text-[9px] tracking-[0.12em] text-brand-lime uppercase">
@@ -137,7 +146,7 @@ export function PortfolioGrid({
             aria-live="polite"
             className="border border-dashed border-ivory/20 px-6 py-12 text-center text-sm text-ivory/60"
           >
-            No projects are listed in this category yet.
+            {text.noProjects}
           </p>
         )}
 
@@ -148,7 +157,7 @@ export function PortfolioGrid({
             rel="noopener noreferrer"
             target="_blank"
           >
-            More production work <ArrowUpRight aria-hidden="true" size={14} />
+            {text.production} <ArrowUpRight aria-hidden="true" size={14} />
           </a>
           <a
             className="inline-flex min-h-11 items-center gap-2 font-mono text-[10px] tracking-[0.1em] text-ivory/65 uppercase hover:text-brand-lime focus-visible:outline-2 focus-visible:outline-brand-lime"
@@ -156,7 +165,7 @@ export function PortfolioGrid({
             rel="noopener noreferrer"
             target="_blank"
           >
-            More editing work <ArrowUpRight aria-hidden="true" size={14} />
+            {text.editing} <ArrowUpRight aria-hidden="true" size={14} />
           </a>
         </div>
 
@@ -186,11 +195,14 @@ export function PortfolioGrid({
             </DialogClose>
             {selectedItem && (
               <>
-                <DialogTitle className="pr-10 font-display text-lg leading-6 text-ivory sm:text-xl">
+                <DialogTitle
+                  className="pr-10 font-display text-lg leading-6 text-ivory sm:text-xl"
+                  lang="en"
+                >
                   {selectedItem.title}
                 </DialogTitle>
                 <DialogDescription className="sr-only">
-                  Video player for {selectedItem.title}
+                  {text.player} {selectedItem.title}
                 </DialogDescription>
                 <div className="aspect-video overflow-hidden bg-black">
                   <iframe

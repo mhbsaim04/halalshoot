@@ -11,8 +11,19 @@ export const portfolioCategories = [
 
 export type PortfolioCategoryFilter = (typeof portfolioCategories)[number]
 
+export type ServiceId =
+  | "studio-rental"
+  | "shooting-services"
+  | "full-production"
+  | "pre-post-production"
+  | "podcast-production"
+  | "equipment-rental"
+  | "event-highlights"
+  | "facebook-ads"
+  | "monthly-social-media"
+
 export interface Service {
-  id: string
+  id: ServiceId
   title: string
   description: string
   image?: string
@@ -65,8 +76,10 @@ export interface Stat {
   visible: boolean
 }
 
+export type ValueId = "shariah-integrity" | "creative-quality" | "brand-growth"
+
 export interface Value {
-  id: string
+  id: ValueId
   title: string
   description: string
   icon?: string
