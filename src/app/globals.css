@@ -132,6 +132,7 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: 5.5rem;
   font-family: var(--font-sans), sans-serif;
+  overflow-anchor: none;
 }
 
 body {
@@ -139,6 +140,7 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans), sans-serif;
+  overflow-anchor: none;
 }
 
 ::selection {
@@ -417,13 +419,7 @@ body {
   border: 1px solid transparent;
   background:
     linear-gradient(rgba(9, 15, 13, 0.82), rgba(9, 15, 13, 0.82)) padding-box,
-    linear-gradient(
-        135deg,
-        #b6ff8299,
-        #f2f1e933 38%,
-        #001e21cc 72%,
-        #b6ff8259
-      )
+    linear-gradient(135deg, #b6ff8299, #f2f1e933 38%, #001e21cc 72%, #b6ff8259)
       border-box;
   transition: box-shadow 280ms ease;
 }
@@ -464,7 +460,12 @@ body {
 }
 
 .hero-frame-scrim {
-  background: linear-gradient(to top, #000000d9 0%, #00000073 48%, transparent 100%);
+  background: linear-gradient(
+    to top,
+    #000000d9 0%,
+    #00000073 48%,
+    transparent 100%
+  );
 }
 
 .hero-frame-vignette {
@@ -768,6 +769,7 @@ MIT License, Copyright (c) CristianMontoya98 (Cristian Montoya) */
 
 .end-credits {
   border-top: 1px solid #f2f1e91a;
+  overflow-anchor: none;
 }
 
 .end-credits::before {

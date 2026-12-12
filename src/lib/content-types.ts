@@ -83,6 +83,16 @@ export interface PortfolioItem {
   featured?: boolean
 }
 
+/** A customer/client feedback video featured on the homepage only. */
+export interface FeedbackVideo {
+  /** YouTube video id used for the embed and thumbnail. */
+  id: string
+  title: string
+  /** Canonical YouTube URL for the video. */
+  link: string
+  description: string
+}
+
 export interface TeamSocialLink {
   label: string
   href: string

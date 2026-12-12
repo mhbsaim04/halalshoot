@@ -13,7 +13,6 @@ export function Hero() {
 
   return (
     <HeroStage
-      locationsLabel={text.locations}
       marquee={<ClientMarquee />}
       promoVideoSrc={siteConfig.heroPromoVideo}
       showreel={siteConfig.showreel}
@@ -77,7 +76,6 @@ export function Hero() {
             href="/portfolio#portfolio"
           >
             <span>{text.secondaryCta}</span>
-            
           </Link>
         </div>
       </div>

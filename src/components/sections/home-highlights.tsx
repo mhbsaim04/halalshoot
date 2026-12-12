@@ -122,6 +122,10 @@ export function HomeServices() {
         aria-hidden="true"
         className="pointer-events-none absolute -top-32 -right-24 size-[26rem] rounded-full bg-brand-lime/[0.06] blur-[120px]"
       />
+      <BrandMark
+        className="pointer-events-none absolute top-6 right-0 size-52 opacity-[0.14] select-none sm:size-72"
+        variant="clapperboard"
+      />
       <div className="relative mx-auto grid max-w-[1320px] gap-10">
         <Reveal>
           <SectionHeader

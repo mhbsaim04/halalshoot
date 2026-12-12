@@ -11,7 +11,6 @@ import { ViewfinderFrame } from "@/components/creative/viewfinder-frame"
 interface HeroStageProps {
   children: ReactNode
   marquee: ReactNode
-  locationsLabel: string
   promoVideoSrc: string
   showreel: {
     enabled: boolean
@@ -29,7 +28,6 @@ interface NavigatorWithConnection extends Navigator {
 export function HeroStage({
   children,
   marquee,
-  locationsLabel,
   promoVideoSrc,
   showreel,
 }: HeroStageProps) {
@@ -156,11 +154,6 @@ export function HeroStage({
       <div className="hero-letterbox hero-letterbox--bottom" />
 
       <ViewfinderFrame
-        bottomLeft={
-          <span aria-hidden="true" lang="en">
-            {locationsLabel}
-          </span>
-        }
         bottomRight={
           <span aria-hidden="true" className="text-brand-lime/75">
             24 FPS
@@ -170,7 +163,7 @@ export function HeroStage({
         contentClassName="flex min-h-0 flex-1 flex-col justify-between gap-6 py-4 sm:gap-8 sm:py-6"
         topLeft={
           <span aria-hidden="true" lang="en">
-            HS / FENI + DHAKA
+            Video Production Company
           </span>
         }
         topRight={<Timecode />}
@@ -196,7 +189,11 @@ export function HeroStage({
                 className="mb-2.5 flex items-center justify-between gap-3 px-1 font-mono tracking-[0.16em] uppercase sm:mb-3 sm:gap-4"
               >
                 <span className="inline-flex min-w-0 items-center gap-1.5 rounded-full border border-brand-lime/40 bg-gradient-to-r from-brand-lime/25 via-brand-lime/10 to-transparent px-2.5 py-1 font-mono text-[9px] font-semibold tracking-[0.04em] text-brand-lime normal-case shadow-[0_0_18px_rgba(182,255,130,0.18)] sm:gap-2 sm:px-3 sm:py-1.5 sm:text-[10px]">
-                  <Camera className="size-3.5 shrink-0 sm:size-4" strokeWidth={2.2} aria-hidden="true" />
+                  <Camera
+                    className="size-3.5 shrink-0 sm:size-4"
+                    strokeWidth={2.2}
+                    aria-hidden="true"
+                  />
                   <span>Why Halal Shoot?!</span>
                 </span>
                 <span className="flex shrink-0 items-center gap-2 text-[8px] text-ivory/55 sm:gap-2.5 sm:text-[9px]">

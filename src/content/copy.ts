@@ -10,7 +10,7 @@ export const copy = {
     description: "Creative, Shariah-compliant video production.",
     primaryCta: "Start your project on WhatsApp",
     secondaryCta: "Watch our work",
-    locations: "Feni / Dhaka / Outdoor",
+    locations: "Indoor Studio: Feni / Dhaka || Outdoor Shooting: Anywhere",
     scroll: "Scroll to services",
     clientsLabel: "Brands we've worked with",
     whatsapp:
@@ -20,6 +20,10 @@ export const copy = {
     servicesCta: "View all services",
     projectsCta: "View all projects",
     aboutCta: "More about Halal Shoot",
+    feedbackEyebrow: "Client feedback",
+    feedbackTitle: "Feedback videos",
+    feedbackDescription:
+      "Hear it from our customers and clients — the stories behind working with Halal Shoot.",
   },
   services: {
     eyebrow: "What we do",

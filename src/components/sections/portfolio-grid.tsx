@@ -86,7 +86,9 @@ function PortfolioCard({
           onPointerLeave={handlePointerLeave}
           onPointerMove={handlePointerMove}
           ref={observeCard}
-          style={{ "--portfolio-delay": `${(index % 6) * 60}ms` } as CSSProperties}
+          style={
+            { "--portfolio-delay": `${(index % 6) * 60}ms` } as CSSProperties
+          }
           type="button"
         >
           {!imageFailed ? (
@@ -114,7 +116,10 @@ function PortfolioCard({
                 className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/55 px-2.5 py-1 font-mono text-[9px] tracking-[0.12em] text-ivory uppercase backdrop-blur-md"
                 key={itemCategory}
               >
-                <span aria-hidden="true" className="size-1 rounded-full bg-brand-lime" />
+                <span
+                  aria-hidden="true"
+                  className="size-1 rounded-full bg-brand-lime"
+                />
                 {text.categories[itemCategory]}
               </span>
             ))}
@@ -125,7 +130,12 @@ function PortfolioCard({
           >
             <span className="portfolio-play-ring absolute inset-0 rounded-full border border-brand-lime/60" />
             <span className="portfolio-play-ring absolute inset-0 rounded-full border border-brand-lime/60 [animation-delay:0.9s]" />
-            <Play aria-hidden="true" className="ml-0.5" fill="currentColor" size={20} />
+            <Play
+              aria-hidden="true"
+              className="ml-0.5"
+              fill="currentColor"
+              size={20}
+            />
           </span>
           <span
             aria-hidden="true"
@@ -146,7 +156,9 @@ function PortfolioCard({
                   .map((itemCategory) => text.categories[itemCategory])
                   .join(" • ")}
               </span>
-              <span aria-hidden="true" className="text-brand-lime/70">•</span>
+              <span aria-hidden="true" className="text-brand-lime/70">
+                •
+              </span>
               <span>{text.workTypes[item.workType]}</span>
             </p>
           </div>
@@ -185,33 +197,39 @@ export function PortfolioGrid({
   const categories = useMemo(
     (): PortfolioCategoryFilter[] => [
       "All",
-      ...Array.from(
-        new Set(items.flatMap((item) => [...item.categories]))
-      ),
+      ...Array.from(new Set(items.flatMap((item) => [...item.categories]))),
     ],
     [items]
   )
   const filteredItems = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase()
-    return items.filter(
-      (item) =>
-        item.workType === workType &&
-        (category === "All" || item.categories.includes(category)) &&
-        (normalizedQuery === "" ||
-          item.title.toLowerCase().includes(normalizedQuery))
-    )
+    const priorityIds =
+      workType === "production"
+        ? ["cVL4X8i3qw4", "FgP8eLlb3OA"]
+        : ["gzSUs4Kl1L4", "ocKq8ZwOdis"]
+
+    return items
+      .filter(
+        (item) =>
+          item.workType === workType &&
+          (category === "All" || item.categories.includes(category)) &&
+          (normalizedQuery === "" ||
+            item.title.toLowerCase().includes(normalizedQuery))
+      )
+      .sort((a, b) => {
+        const priorityA = priorityIds.indexOf(a.id)
+        const priorityB = priorityIds.indexOf(b.id)
+        if (priorityA === -1 && priorityB === -1) return 0
+        if (priorityA === -1) return 1
+        if (priorityB === -1) return -1
+        return priorityA - priorityB
+      })
   }, [category, items, query, workType])
   const shownItems = filteredItems.slice(0, visibleCount)
   const selectedIndex = selectedItem
     ? filteredItems.findIndex((item) => item.id === selectedItem.id)
     : -1
   const youtubeChannel = socialLinks.find((link) => link.id === "youtube")
-  const productionCount = items.filter(
-    (item) => item.workType === "production"
-  ).length
-  const editingCount = items.filter(
-    (item) => item.workType === "editing"
-  ).length
 
   const observeCard = useCallback((element: HTMLButtonElement | null) => {
     if (!element) return
@@ -326,26 +344,6 @@ export function PortfolioGrid({
             <p className="mt-4 max-w-xl text-sm leading-6 text-ivory/60">
               {text.description}
             </p>
-            <ul className="mt-5 flex flex-wrap gap-2">
-              <li className="rounded-full border border-ivory/15 bg-ivory/[0.04] px-3.5 py-1.5 font-mono text-[10px] tracking-[0.08em] text-ivory/75 uppercase">
-                <span className="text-brand-lime tabular-nums">
-                  {items.length}
-                </span>{" "}
-                {text.projects}
-              </li>
-              <li className="rounded-full border border-ivory/15 bg-ivory/[0.04] px-3.5 py-1.5 font-mono text-[10px] tracking-[0.08em] text-ivory/75 uppercase">
-                <span className="text-brand-lime tabular-nums">
-                  {productionCount}
-                </span>{" "}
-                {text.workTypes.production}
-              </li>
-              <li className="rounded-full border border-ivory/15 bg-ivory/[0.04] px-3.5 py-1.5 font-mono text-[10px] tracking-[0.08em] text-ivory/75 uppercase">
-                <span className="text-brand-lime tabular-nums">
-                  {editingCount}
-                </span>{" "}
-                {text.workTypes.editing}
-              </li>
-            </ul>
           </div>
           <fieldset className="m-0 flex shrink-0 flex-wrap gap-1 self-start rounded-full border border-ivory/12 bg-ivory/[0.04] p-1 md:self-auto">
             <legend className="sr-only">{text.workTypeFilter}</legend>
@@ -370,50 +368,50 @@ export function PortfolioGrid({
         <div className="-mx-6 mb-7 border-y border-ivory/10 bg-[#080d0b]/90 px-6 py-3 backdrop-blur-md sm:-mx-10 sm:px-10 lg:-mx-16 lg:px-16">
           <div className="mx-auto flex max-w-[1320px] flex-col gap-3">
             <div className="min-w-0">
-          <div
-            aria-label={text.filter}
-            className="portfolio-tabs relative"
-            role="tablist"
-          >
-            {categories.map((itemCategory, index) => {
-              const count = items.filter(
-                (item) =>
-                  item.workType === workType &&
-                  (itemCategory === "All" ||
-                    item.categories.includes(itemCategory))
-              ).length
+              <div
+                aria-label={text.filter}
+                className="portfolio-tabs relative"
+                role="tablist"
+              >
+                {categories.map((itemCategory, index) => {
+                  const count = items.filter(
+                    (item) =>
+                      item.workType === workType &&
+                      (itemCategory === "All" ||
+                        item.categories.includes(itemCategory))
+                  ).length
 
-              return (
-                <button
-                  aria-controls="portfolio-grid-panel"
-                  aria-selected={category === itemCategory}
-                  className="portfolio-tab"
-                  id={`portfolio-category-${index}`}
-                  key={itemCategory}
-                  onClick={() => {
-                    setCategory(itemCategory)
-                    setVisibleCount(INITIAL_ITEM_COUNT)
-                  }}
-                  onKeyDown={(event) => handleCategoryKeyDown(event, index)}
-                  role="tab"
-                  tabIndex={category === itemCategory ? 0 : -1}
-                  type="button"
-                >
-                  <span>
-                    {itemCategory === "All"
-                      ? text.categories.All
-                      : text.categories[itemCategory]}
-                  </span>
-                  <span
-                    aria-label={`${count} projects`}
-                    className="portfolio-tab__count"
-                  >
-                    {count}
-                  </span>
-                </button>
-              )
-            })}
-            </div>
+                  return (
+                    <button
+                      aria-controls="portfolio-grid-panel"
+                      aria-selected={category === itemCategory}
+                      className="portfolio-tab"
+                      id={`portfolio-category-${index}`}
+                      key={itemCategory}
+                      onClick={() => {
+                        setCategory(itemCategory)
+                        setVisibleCount(INITIAL_ITEM_COUNT)
+                      }}
+                      onKeyDown={(event) => handleCategoryKeyDown(event, index)}
+                      role="tab"
+                      tabIndex={category === itemCategory ? 0 : -1}
+                      type="button"
+                    >
+                      <span>
+                        {itemCategory === "All"
+                          ? text.categories.All
+                          : text.categories[itemCategory]}
+                      </span>
+                      <span
+                        aria-label={`${count} projects`}
+                        className="portfolio-tab__count"
+                      >
+                        {count}
+                      </span>
+                    </button>
+                  )
+                })}
+              </div>
             </div>
             <div className="relative w-full shrink-0 lg:w-80 lg:self-end">
               <label className="sr-only" htmlFor="portfolio-search">
@@ -468,12 +466,7 @@ export function PortfolioGrid({
               {filteredItems.length}
             </span>{" "}
             {text.projects}
-            {query.trim() && (
-              <>
-                {" "}
-                · “{query.trim()}”
-              </>
-            )}
+            {query.trim() && <> · “{query.trim()}”</>}
           </p>
         </div>
 
@@ -653,7 +646,10 @@ export function PortfolioGrid({
                       className="inline-flex items-center gap-1.5 rounded-full border border-brand-lime/40 bg-brand-lime/10 px-2.5 py-1 font-mono text-[9px] tracking-[0.12em] text-brand-lime uppercase"
                       key={itemCategory}
                     >
-                      <span aria-hidden="true" className="size-1 rounded-full bg-brand-lime" />
+                      <span
+                        aria-hidden="true"
+                        className="size-1 rounded-full bg-brand-lime"
+                      />
                       {text.categories[itemCategory]}
                     </span>
                   ))}

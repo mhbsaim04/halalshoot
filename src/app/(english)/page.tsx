@@ -1,5 +1,6 @@
 import { getPageMetadata } from "@/content/page-metadata"
 import { Hero } from "@/components/sections/hero"
+import { HomeFeedback } from "@/components/sections/home-feedback"
 import {
   HomeAbout,
   HomeProjects,
@@ -15,6 +16,7 @@ export default function Page() {
       <Hero />
       <HomeServices />
       <HomeProjects />
+      <HomeFeedback />
       <HomeAbout />
     </SiteShell>
   )

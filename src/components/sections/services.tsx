@@ -1,5 +1,6 @@
 import { Phone } from "lucide-react"
 
+import { BrandMark } from "@/components/brand/brand-mark"
 import { Reveal } from "@/components/creative/reveal"
 import { WhatsAppButton } from "@/components/integrations/whatsapp-button"
 import {
@@ -85,7 +86,11 @@ export function Services() {
       />
 
       <div className="relative mx-auto max-w-[1320px]">
-        <div className="mb-8 max-w-3xl">
+        <BrandMark
+          className="pointer-events-none absolute top-2 right-0 size-52 opacity-[0.16] select-none sm:size-72"
+          variant="clapperboard"
+        />
+        <div className="relative mb-8 max-w-3xl">
           <p className="mb-4 flex items-center gap-2.5 font-mono text-[10px] tracking-[0.2em] text-brand-lime uppercase">
             <span aria-hidden="true" className="h-px w-8 bg-brand-lime/70" />
             {text.eyebrow}
