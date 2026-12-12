@@ -290,7 +290,7 @@ export const copy = {
     explore: "Explore",
     follow: "Subscibe or Follow Us",
     navigation: ["Home", "Services", "Portfolio", "About", "Contact"],
-    copyright: "Creative. Halal. Growth.",
+    copyright: "All rights reserved.",
   },
   whatsapp: {
     generic: "Hello Halal Shoot, I would like to discuss a project.",

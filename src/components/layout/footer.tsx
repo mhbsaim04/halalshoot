@@ -231,7 +231,7 @@ export function Footer() {
         {/* Bottom bar */}
         <div className="flex flex-col items-center gap-5 border-t border-ivory/10 pt-6 sm:flex-row sm:justify-between sm:gap-6">
           <p className="order-2 font-mono text-[9px] tracking-[0.12em] text-ivory/40 uppercase sm:order-1">
-            © {new Date().getFullYear()} Halal Shoot / {text.footer.copyright}
+            © {new Date().getFullYear()} Halal Shoot. {text.footer.copyright}
           </p>
           <p className="order-1 hidden font-mono text-[9px] tracking-[0.18em] text-ivory/40 uppercase md:order-2 md:block">
             {siteConfig.tagWords.join(" · ")}
