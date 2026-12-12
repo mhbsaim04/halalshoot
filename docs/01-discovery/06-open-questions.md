@@ -46,7 +46,8 @@
 | --------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
 | ~~Should Feni and Dhaka use separate WhatsApp numbers or a single number?~~ | Resolved: use 01605958636 for all WhatsApp CTAs.                                                                                   |
 | What is the direct phone number and is it still 01816271003?                | Use 01816271003 only after confirmation.                                                                                           |
-| What are official working hours and response times?                         | Omit working-hours claims.                                                                                                         |
+| ~~What are official working hours?~~                                        | Feni: Monday–Thursday and Saturday–Sunday, 10:00–22:30; Friday closed. Dhaka hours are unconfirmed and omitted.                    |
+| What response times should be communicated?                                 | Do not promise a response time unless confirmed.                                                                                   |
 | Which WhatsApp greeting or pre-filled inquiry text should CTAs use?         | Link to WhatsApp without a pre-filled message or use a generic English inquiry. ASSUMPTION: no pre-filled message unless approved. |
 
 ## Shariah-compliance policy

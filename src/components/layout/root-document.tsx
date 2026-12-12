@@ -1,5 +1,5 @@
 import type { ReactNode } from "react"
-import { Geist_Mono, Space_Grotesk } from "next/font/google"
+import { DM_Sans, Geist_Mono, Playfair_Display } from "next/font/google"
 
 import { FilmGrain } from "@/components/creative/film-grain"
 import { ScrollProgress } from "@/components/layout/scroll-progress"
@@ -7,9 +7,13 @@ import { ThemeProvider } from "@/components/theme-provider"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import { cn } from "@/lib/utils"
 
-const display = Space_Grotesk({
+const display = Playfair_Display({
   subsets: ["latin"],
-  variable: "--font-space-grotesk",
+  variable: "--font-playfair",
+})
+const body = DM_Sans({
+  subsets: ["latin"],
+  variable: "--font-dm-sans",
 })
 const fontMono = Geist_Mono({
   subsets: ["latin"],
@@ -22,7 +26,12 @@ export function RootDocument({ children }: { children: ReactNode }) {
       lang="en"
       data-scroll-behavior="smooth"
       suppressHydrationWarning
-      className={cn("antialiased", fontMono.variable, display.variable)}
+      className={cn(
+        "antialiased",
+        fontMono.variable,
+        display.variable,
+        body.variable
+      )}
     >
       <body>
         <a

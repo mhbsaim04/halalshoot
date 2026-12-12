@@ -61,3 +61,10 @@
 - **Decision:** Replace the discovery-pack 500M+ views value with the client's corrected figure of 100M+ overall views. Keep every statistic hidden pending source/date and publication approval.
 - **Reason:** The client corrected the previously supplied views figure and reaffirmed that the discovery pack's deferred-statistics decision applies.
 - **Trade-off:** The displayed About section remains without stats until verification and publication details are resolved.
+
+## 2026-12-11 - Supplied outro video as hero background
+
+- **Conflict:** The creative direction uses the aperture iris as the hero's signature graphic and keeps the optional showreel disabled by default.
+- **Decision:** Use the client-supplied `public/assets/Outro.mp4` as a muted, lazy-loaded hero background instead of the large aperture iris. Crop the video framing to keep its embedded star mark out of view. Do not load it when reduced motion or Save-Data is enabled.
+- **Reason:** The client requested a modern, attention-grabbing hero using the supplied video.
+- **Trade-off:** The hero falls back to its static dark treatment when video playback is unavailable or data/motion preferences disable it.

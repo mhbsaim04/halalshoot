@@ -1,5 +1,3 @@
-import { ArrowUpRight } from "lucide-react"
-
 import { siteConfig } from "@/content/site"
 import { buildWhatsAppUrl } from "@/lib/integrations"
 
@@ -7,6 +5,7 @@ interface WhatsAppButtonProps {
   message: string
   label: string
   className?: string
+  tabIndex?: number
   variant?: "primary" | "outline"
 }
 
@@ -14,6 +13,7 @@ export function WhatsAppButton({
   message,
   label,
   className = "",
+  tabIndex,
   variant = "primary",
 }: WhatsAppButtonProps) {
   const number =
@@ -21,17 +21,18 @@ export function WhatsAppButton({
 
   return (
     <a
-      className={`inline-flex min-h-12 items-center justify-center gap-3 rounded-sm px-5 font-mono text-xs tracking-[0.08em] uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-lime ${
+      className={`brand-sweep-button inline-flex min-h-12 items-center justify-center rounded-sm px-5 font-mono text-xs tracking-[0.08em] uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-lime ${
         variant === "primary"
-          ? "bg-brand-lime text-brand-teal hover:bg-ivory"
+          ? "bg-brand-lime text-brand-teal"
           : "border border-ivory/35 text-ivory hover:border-brand-lime hover:text-brand-lime"
       } ${className}`}
       href={buildWhatsAppUrl(message, number)}
       rel="noopener noreferrer"
+      tabIndex={tabIndex}
       target="_blank"
     >
-      <span>{label}</span>
-      <ArrowUpRight aria-hidden="true" size={15} />
+      <span aria-hidden="true" className="brand-sweep-button__fill" />
+      <span className="brand-sweep-button__content">{label}</span>
       <span className="sr-only">Opens WhatsApp in a new tab</span>
     </a>
   )

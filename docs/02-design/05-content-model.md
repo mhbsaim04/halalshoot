@@ -29,7 +29,13 @@ ASSUMPTION: split files keep data reviewable and ensure all portfolio additions 
 
 ```ts
 export type PortfolioCategory =
-  "Events" | "Commercial" | "Real Estate" | "Podcast"
+  | "Events"
+  | "Commercial"
+  | "Real Estate"
+  | "Podcast"
+  | "Islamic"
+  | "Personal Branding"
+  | "Institutional"
 
 export const portfolioCategories = [
   "All",
@@ -37,6 +43,9 @@ export const portfolioCategories = [
   "Commercial",
   "Real Estate",
   "Podcast",
+  "Islamic",
+  "Personal Branding",
+  "Institutional",
 ] as const
 
 export type PortfolioCategoryFilter = (typeof portfolioCategories)[number]
@@ -160,6 +169,9 @@ export const portfolioCategories = [
   "Commercial",
   "Real Estate",
   "Podcast",
+  "Islamic",
+  "Personal Branding",
+  "Institutional",
 ] as const
 
 export const portfolioCategoryOptions = portfolioCategories.filter(
@@ -173,6 +185,9 @@ export const portfolioCategoryOptions = portfolioCategories.filter(
 - The category filter derives its labels and values from `portfolioCategories`.
 - For supplied work, category assignment remains an implementation review task:
   - product/brand promos: `Commercial`
+  - personal-branding projects: `Personal Branding`
+  - institutional projects: `Institutional`
+  - Islamic-focused projects: `Islamic`
   - property: `Real Estate`
   - institutional/madrasa/event work: `Events`
   - podcast-specific work: `Podcast`

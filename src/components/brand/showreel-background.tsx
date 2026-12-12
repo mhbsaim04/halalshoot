@@ -14,7 +14,7 @@ interface ShowreelBackgroundProps {
   poster?: string
 }
 
-/** Loads an optional muted showreel only when visible and motion/data settings allow. */
+/** Plays the muted full-bleed background video when visible and motion/data settings allow. */
 export function ShowreelBackground({
   enabled,
   src,
@@ -29,11 +29,11 @@ export function ShowreelBackground({
     if (
       !enabled ||
       !src ||
-      !poster ||
       !video ||
       window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
       saveData
     ) {
+      video?.pause()
       return
     }
 
@@ -44,19 +44,11 @@ export function ShowreelBackground({
           return
         }
 
-        if (!video.hasAttribute("src")) {
-          video.src = src
-          video.load()
-        }
-
-        void video
-          .play()
-          .catch((error: unknown) =>
-            console.error(
-              "The optional showreel could not start playback.",
-              error
-            )
-          )
+        void video.play().catch((error: unknown) => {
+          if (error instanceof DOMException && error.name === "AbortError") {
+            return
+          }
+        })
       },
       { threshold: 0.1 }
     )
@@ -66,20 +58,23 @@ export function ShowreelBackground({
       observer.disconnect()
       video.pause()
     }
-  }, [enabled, poster, src])
+  }, [enabled, src])
 
-  if (!enabled || !src || !poster) return null
+  if (!enabled || !src) return null
 
   return (
     <video
       aria-hidden="true"
-      className="hero-showreel absolute inset-0 size-full object-cover"
+      autoPlay
+      className="hero-showreel absolute inset-0 size-full object-cover object-center"
+      disablePictureInPicture
       loop
       muted
       playsInline
       poster={poster}
-      preload="none"
+      preload="auto"
       ref={videoRef}
+      src={src}
     />
   )
 }

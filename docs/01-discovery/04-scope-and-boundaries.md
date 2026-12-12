@@ -5,7 +5,7 @@
 - Responsive static marketing site.
 - Hero and primary brand message.
 - Services overview.
-- Filterable portfolio by All, Events, Commercial, Real Estate, and Podcast.
+- Filterable portfolio by All, Events, Commercial, Real Estate, Podcast, Islamic, Personal Branding, and Institutional.
 - About section with team members and verified highlighted stats.
 - Contact area with WhatsApp, email, telephone, and social links.
 - Feni and Dhaka studio information.
@@ -27,7 +27,7 @@
 | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Must       | Hero with clear value proposition and WhatsApp CTA                                                                                                  |
 | Must       | Services covering all nine supplied services                                                                                                        |
-| Must       | At least the required portfolio categories and an operable All filter                                                                               |
+| Must       | Portfolio filters for Events, Commercial, Real Estate, Podcast, Islamic, Personal Branding, and Institutional, plus an operable All filter          |
 | Must       | Feni and Dhaka addresses and outdoor-shoot availability                                                                                             |
 | Must       | Contact methods: WhatsApp, email, phone, and approved social links                                                                                  |
 | Must       | Mobile responsiveness, keyboard access, and strong text/asset contrast                                                                              |

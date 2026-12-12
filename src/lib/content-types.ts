@@ -1,5 +1,11 @@
 export type PortfolioCategory =
-  "Events" | "Commercial" | "Real Estate" | "Podcast"
+  | "Events"
+  | "Commercial"
+  | "Real Estate"
+  | "Podcast"
+  | "Islamic"
+  | "Personal Branding"
+  | "Institutional"
 
 export const portfolioCategories = [
   "All",
@@ -7,6 +13,9 @@ export const portfolioCategories = [
   "Commercial",
   "Real Estate",
   "Podcast",
+  "Islamic",
+  "Personal Branding",
+  "Institutional",
 ] as const
 
 export type PortfolioCategoryFilter = (typeof portfolioCategories)[number]
@@ -22,11 +31,18 @@ export type ServiceId =
   | "facebook-ads"
   | "monthly-social-media"
 
+export interface ServiceMedia {
+  src: string
+  alt: string
+  title?: string
+}
+
 export interface Service {
   id: ServiceId
   title: string
   description: string
   image?: string
+  gallery?: readonly ServiceMedia[]
   price?: string
   details?: readonly string[]
   process?: readonly string[]
@@ -62,12 +78,18 @@ export interface PortfolioItem {
   featured?: boolean
 }
 
+export interface TeamSocialLink {
+  label: string
+  href: string
+}
+
 export interface TeamMember {
   id: string
   name: string
   role: string
-  photo: string
+  photo?: string
   bio: string
+  socials?: readonly TeamSocialLink[]
   visible: boolean
 }
 
@@ -95,6 +117,8 @@ export interface Location {
   address: string
   phone: string
   whatsapp: string
+  note: string
+  officeHours?: readonly { days: string; hours: string }[]
   googleMapsUrl?: string
   outdoorAvailable?: boolean
 }
@@ -112,6 +136,7 @@ export interface SiteConfig {
   whatsappNumber: string
   email: string
   phone: string
+  heroPromoVideo: string
   showreel: {
     enabled: boolean
     src?: string

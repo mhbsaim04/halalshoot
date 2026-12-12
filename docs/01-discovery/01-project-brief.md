@@ -25,7 +25,7 @@ Secondary actions are email, phone, and social-link visits, but they must not co
 
 - Mobile-first presentation optimized for Bangladesh networks.
 - Clear Hero, Services, Portfolio, About, and Contact sections.
-- Portfolio filtering across All, Events, Commercial, Real Estate, and Podcast.
+- Portfolio filtering across All, Events, Commercial, Real Estate, Podcast, Islamic, Personal Branding, and Institutional.
 - Two studio locations and outdoor availability.
 - Accessible, SEO-ready static content with no backend dependency.
 

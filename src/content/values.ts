@@ -16,7 +16,7 @@ export const values: readonly Value[] = [
   },
   {
     id: "brand-growth",
-    title: "Growth",
+    title: "Results that help brands grow",
     description: "Creative work designed to help brands connect and grow.",
     visible: true,
   },

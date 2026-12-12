@@ -1,119 +1,63 @@
-import Image from "next/image"
+import { Headphones } from "lucide-react"
+
+import { Reveal } from "@/components/creative/reveal"
 import {
-  Aperture,
-  Camera,
-  Clapperboard,
-  Headphones,
-  Lightbulb,
-  Mic2,
-  Megaphone,
-  Scissors,
-  Share2,
-} from "lucide-react"
-
-import { SceneLabel } from "@/components/brand/scene-label"
-import { WhatsAppButton } from "@/components/integrations/whatsapp-button"
-import { services } from "@/content/services"
+  ServicesList,
+  type ServiceGroup,
+} from "@/components/sections/services-list"
 import { copy } from "@/content/copy"
-import type { Service } from "@/lib/content-types"
+import { services } from "@/content/services"
+import type { ServiceId } from "@/lib/content-types"
 
-const serviceIcons: Record<Service["icon"], typeof Aperture> = {
-  studio: Aperture,
-  camera: Camera,
-  production: Clapperboard,
-  editing: Scissors,
-  podcast: Mic2,
-  equipment: Lightbulb,
-  event: Camera,
-  ads: Megaphone,
-  social: Share2,
-}
+const groupDefinitions: readonly {
+  id: ServiceGroup["id"]
+  serviceIds: readonly ServiceId[]
+}[] = [
+  {
+    id: "studios",
+    serviceIds: ["studio-rental", "equipment-rental"],
+  },
+  {
+    id: "production",
+    serviceIds: ["shooting-services", "full-production", "event-highlights"],
+  },
+  {
+    id: "post-production",
+    serviceIds: ["pre-post-production"],
+  },
+  {
+    id: "podcast",
+    serviceIds: ["podcast-production"],
+  },
+  {
+    id: "growth",
+    serviceIds: ["facebook-ads", "monthly-social-media"],
+  },
+]
 
-function ServiceCard({ service, index }: { service: Service; index: number }) {
-  const Icon = serviceIcons[service.icon]
-  const text = copy.services
-  const serviceCopy = text.items[service.id]
-  const details = service.details
-  const packageDetails = service.packageDetails
+const serviceMap = new Map(services.map((service) => [service.id, service]))
 
-  return (
-    <article className="service-row group border-t border-ivory/15 py-6 sm:py-7">
-      <div className="grid gap-5 md:grid-cols-[3.5rem_1fr_auto] md:items-start md:gap-8">
-        <span className="font-mono text-xs text-ivory/35">0{index + 1}</span>
-        <div>
-          <div className="flex items-start gap-4">
-            <Icon
-              aria-hidden="true"
-              className="mt-1 shrink-0 text-brand-lime"
-              size={20}
-              strokeWidth={1.5}
-            />
-            <div className="min-w-0 flex-1">
-              <h3 className="font-display text-xl tracking-tight text-ivory sm:text-2xl">
-                {serviceCopy.title}
-              </h3>
-              <p className="mt-2 max-w-2xl text-sm leading-6 text-ivory/65">
-                {serviceCopy.description}
-              </p>
-              {service.price && (
-                <p className="mt-4 font-mono text-sm text-brand-lime">
-                  {service.price}
-                </p>
-              )}
-              {(service.packageDetails ||
-                service.details ||
-                service.process) && (
-                <details className="mt-4 max-w-xl">
-                  <summary className="w-fit cursor-pointer font-mono text-[10px] tracking-[0.12em] text-ivory/55 uppercase marker:text-brand-lime hover:text-brand-lime focus-visible:outline-2 focus-visible:outline-brand-lime">
-                    {text.details}
-                  </summary>
-                  {details && (
-                    <ul className="mt-3 grid gap-2 pl-4 text-xs leading-5 text-ivory/65 marker:text-brand-lime sm:grid-cols-2">
-                      {details.map((detail) => (
-                        <li key={detail}>{detail}</li>
-                      ))}
-                    </ul>
-                  )}
-                  {service.process && (
-                    <ol className="mt-3 grid list-decimal gap-2 pl-4 text-xs leading-5 text-ivory/65 marker:text-brand-lime">
-                      {service.process.map((step) => (
-                        <li key={step}>{step}</li>
-                      ))}
-                    </ol>
-                  )}
-                  {packageDetails && (
-                    <ul className="mt-3 grid gap-2 pl-4 text-xs leading-5 text-ivory/65 marker:text-brand-lime sm:grid-cols-2">
-                      {packageDetails.map((detail) => (
-                        <li key={detail}>{detail}</li>
-                      ))}
-                    </ul>
-                  )}
-                </details>
-              )}
-            </div>
-          </div>
-          {service.image && (
-            <div className="relative mt-5 aspect-[16/7] max-w-2xl overflow-hidden border border-ivory/10 bg-card sm:ml-9">
-              <Image
-                alt={`${serviceCopy.title} details`}
-                className="object-contain"
-                fill
-                sizes="(max-width: 768px) 100vw, 680px"
-                src={service.image}
-              />
-            </div>
-          )}
-        </div>
-        <WhatsAppButton
-          className="min-h-10 justify-self-start md:mt-1"
-          label={text.inquire}
-          message={`${service.whatsappMessage} ${text.whatsapp}`}
-          variant="outline"
-        />
-      </div>
-    </article>
-  )
-}
+const orderedIds = groupDefinitions.flatMap((group) => group.serviceIds)
+const indexById = new Map(orderedIds.map((id, index) => [id, index]))
+
+const serviceGroups: readonly ServiceGroup[] = groupDefinitions.map(
+  (definition) => {
+    const groupCopy = copy.services.groups[definition.id]
+    const items = definition.serviceIds.flatMap((id) => {
+      const service = serviceMap.get(id)
+      const index = indexById.get(id)
+      if (!service || index === undefined) return []
+      return [{ service, index }]
+    })
+
+    return {
+      id: definition.id,
+      label: groupCopy.label,
+      badge: "badge" in groupCopy ? groupCopy.badge : undefined,
+      items,
+    }
+  }
+)
 
 export function Services() {
   const text = copy.services
@@ -124,32 +68,30 @@ export function Services() {
       className="border-b border-ivory/10 px-6 py-24 sm:px-10 sm:py-32 lg:px-16"
       id="services"
     >
-      <div className="mx-auto max-w-[1320px]">
-        <SceneLabel number="02">{text.scene}</SceneLabel>
-        <div className="mb-12 grid gap-5 md:grid-cols-[1.1fr_.9fr] md:items-end">
-          <h1
-            className="max-w-3xl font-display text-4xl leading-[1.02] tracking-[-0.05em] text-ivory sm:text-6xl"
-            id="services-title"
-          >
-            {text.title}
-          </h1>
-          <p className="max-w-lg text-sm leading-6 text-ivory/65 md:justify-self-end">
-            {text.description}
-          </p>
+      <div className="mx-auto grid max-w-[1320px] gap-12 lg:grid-cols-[0.78fr_1.22fr] lg:items-start lg:gap-16 xl:gap-20">
+        <div className="lg:sticky lg:top-28 lg:self-start">
+          <Reveal>
+            <h1
+              className="max-w-xl font-display text-4xl leading-[1.02] tracking-[-0.05em] text-ivory sm:text-5xl lg:text-6xl"
+              id="services-title"
+            >
+              {text.title}
+            </h1>
+            <p className="mt-5 max-w-md text-sm leading-7 text-ivory/65 sm:text-base">
+              {text.description}
+            </p>
+            <div className="mt-8 flex items-center gap-3 border-t border-ivory/12 pt-5 text-xs text-ivory/55">
+              <Headphones
+                aria-hidden="true"
+                className="shrink-0 text-brand-lime"
+                size={16}
+              />
+              <span>{text.closing}</span>
+            </div>
+          </Reveal>
         </div>
-        <div className="border-b border-ivory/15">
-          {services.map((service, index) => (
-            <ServiceCard index={index} key={service.id} service={service} />
-          ))}
-        </div>
-        <div className="mt-8 flex items-center gap-3 text-xs text-ivory/50">
-          <Headphones
-            aria-hidden="true"
-            className="text-brand-lime"
-            size={16}
-          />
-          <span>{text.closing}</span>
-        </div>
+
+        <ServicesList groups={serviceGroups} />
       </div>
     </section>
   )

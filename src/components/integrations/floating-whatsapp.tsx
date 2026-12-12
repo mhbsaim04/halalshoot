@@ -63,7 +63,7 @@ export function FloatingWhatsApp({ hasHero }: { hasHero: boolean }) {
       aria-hidden={!isVisible}
       aria-label="Contact Halal Shoot on WhatsApp"
       className={cn(
-        "floating-whatsapp",
+        "brand-sweep-button brand-sweep-button--floating floating-whatsapp",
         isVisible &&
           "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-lime",
         !isVisible && "floating-whatsapp--hidden"
@@ -73,8 +73,16 @@ export function FloatingWhatsApp({ hasHero }: { hasHero: boolean }) {
       tabIndex={isVisible ? undefined : -1}
       target="_blank"
     >
-      <MessageCircle aria-hidden="true" size={22} />
-      <span aria-hidden="true" className="floating-whatsapp__label">
+      <span aria-hidden="true" className="brand-sweep-button__fill" />
+      <MessageCircle
+        aria-hidden="true"
+        className="brand-sweep-button__content"
+        size={22}
+      />
+      <span
+        aria-hidden="true"
+        className="brand-sweep-button__content floating-whatsapp__label"
+      >
         WhatsApp
       </span>
     </a>

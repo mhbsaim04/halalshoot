@@ -1,4 +1,5 @@
 import Link from "next/link"
+import Image from "next/image"
 
 import { ApertureMark } from "@/components/brand/aperture-mark"
 import { locations } from "@/content/locations"
@@ -18,13 +19,6 @@ export function Footer() {
     <footer className="end-credits relative overflow-hidden px-6 pt-10 pb-8 sm:px-10 lg:px-16">
       <ApertureMark className="pointer-events-none absolute -right-20 -bottom-36 size-80 text-brand-lime opacity-[0.07]" />
       <div className="relative mx-auto max-w-[1320px]">
-        <div className="mb-8 flex flex-col gap-2">
-          <p className="font-mono text-xs tracking-[0.16em] text-ivory uppercase">
-            <span lang="en">{siteConfig.brandName}</span>
-          </p>
-          <p className="text-sm text-ivory/55">{siteConfig.tagline}</p>
-        </div>
-
         <div className="relative z-50 mb-10 border-y border-ivory/10 bg-ink py-5 sm:py-7">
           <ul
             aria-label="Creative. Halal. Growth."
@@ -51,6 +45,15 @@ export function Footer() {
 
         <div className="credits-grid relative">
           <section aria-labelledby="credits-studios">
+            <div className="relative mb-3 aspect-[2377/2269] w-36 overflow-hidden sm:w-40">
+              <Image
+                alt="Halal Shoot"
+                className="scale-[1.65] object-contain"
+                fill
+                sizes="(min-width: 640px) 160px, 144px"
+                src="/assets/halal shoot logo-02.png"
+              />
+            </div>
             <h2 className="credits-heading" id="credits-studios">
               {text.footer.studios}
             </h2>
