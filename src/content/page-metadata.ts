@@ -11,7 +11,9 @@ const paths: Record<SiteRoute, string> = {
 }
 
 const titles: Record<SiteRoute, string> = {
-  home: "Creative. Halal. Growth.",
+  // The home page shares its segment with the root layout, so the title
+  // template does not apply there; carry the full brand title explicitly.
+  home: "Halal Shoot | Creative. Halal. Growth.",
   services: "Video Production Services",
   portfolio: "Selected Video Projects",
   about: "About Halal Shoot",
@@ -30,6 +32,13 @@ const descriptions: Record<SiteRoute, string> = {
     "Contact Halal Shoot in Feni or Dhaka about video production and studio rental.",
 }
 
+const socialImage = {
+  url: "/opengraph-image",
+  width: 1200,
+  height: 630,
+  alt: "Halal Shoot — Where Creativity Meets Halal",
+} as const
+
 export function getPageMetadata(route: SiteRoute): Metadata {
   return {
     title: titles[route],
@@ -43,11 +52,13 @@ export function getPageMetadata(route: SiteRoute): Metadata {
       siteName: "Halal Shoot",
       title: titles[route],
       description: descriptions[route],
+      images: [socialImage],
     },
     twitter: {
       card: "summary_large_image",
       title: titles[route],
       description: descriptions[route],
+      images: [socialImage.url],
     },
   }
 }

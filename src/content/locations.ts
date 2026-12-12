@@ -15,9 +15,10 @@ export const locations: readonly Location[] = [
     note: "Compact podcast and content studio. Outdoor shoots available.",
     headquarters: true,
     officeHours: [
-      { days: "Monday–Thursday, Saturday–Sunday", hours: "10:00–22:30" },
+      { days: "Monday–Thursday, Saturday–Sunday", hours: "10:00 AM–10:30 PM" },
       { days: "Friday", hours: "Closed" },
     ],
+    googleMapsUrl: "https://maps.app.goo.gl/93hyB13xHykQerkG7",
     outdoorAvailable: true,
   },
   {
@@ -32,6 +33,7 @@ export const locations: readonly Location[] = [
     ],
     whatsapp: "01605958636",
     note: "Compact podcast and content studio. Outdoor shoots available.",
+    googleMapsUrl: "https://maps.app.goo.gl/rEjgjM5Mv3rWbAo96",
     outdoorAvailable: true,
   },
 ]

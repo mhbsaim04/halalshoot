@@ -20,12 +20,21 @@ export const metadata: Metadata = {
     title: "Halal Shoot — Where Creativity Meets Halal",
     description:
       "Creative, Shariah-compliant video solutions in Feni and Dhaka.",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "Halal Shoot — Where Creativity Meets Halal",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Halal Shoot — Where Creativity Meets Halal",
     description:
       "Creative, Shariah-compliant video solutions in Feni and Dhaka.",
+    images: ["/opengraph-image"],
   },
 }
 

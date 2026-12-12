@@ -11,6 +11,8 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
+      // Development showcase route; returns 404 in production builds.
+      disallow: "/dev/kit/",
     },
     ...(parsedSiteUrl && !isLocalhost
       ? { sitemap: new URL("/sitemap.xml", parsedSiteUrl).toString() }

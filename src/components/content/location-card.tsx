@@ -21,7 +21,9 @@ export function LocationCard({
   className,
 }: LocationCardProps) {
   const text = copy.contact
-  const mapUrl = buildMapsSearchUrl(`Halal Shoot, ${location.address}`)
+  const mapUrl =
+    location.googleMapsUrl ??
+    buildMapsSearchUrl(`Halal Shoot, ${location.address}`)
   const featured = Boolean(location.headquarters)
   const Heading = headingLevel
 
