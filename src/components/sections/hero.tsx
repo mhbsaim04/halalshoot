@@ -1,40 +1,20 @@
 import Link from "next/link"
-import { ArrowUpRight } from "lucide-react"
 
 import { Magnetic } from "@/components/creative/magnetic"
-import { Marquee } from "@/components/creative/marquee"
 import { SplitText } from "@/components/creative/split-text"
 import { WhatsAppButton } from "@/components/integrations/whatsapp-button"
+import { ClientMarquee } from "@/components/sections/client-marquee"
 import { HeroStage } from "@/components/sections/hero-stage"
 import { copy } from "@/content/copy"
-import { services } from "@/content/services"
 import { siteConfig } from "@/content/site"
 
 export function Hero() {
   const text = copy.hero
-  const serviceCopy = copy.services.items
 
   return (
     <HeroStage
       locationsLabel={text.locations}
-      marquee={
-        <Marquee
-          className="hero-service-ticker border-t border-ivory/10 py-3"
-          label={text.serviceTickerLabel}
-        >
-          {services.map((service) => (
-            <span
-              className="flex items-center gap-6 font-sans text-[11px] font-medium tracking-[0.12em] text-ivory/60 uppercase"
-              key={service.id}
-            >
-              {serviceCopy[service.id].title}
-              <span aria-hidden="true" className="text-brand-lime">
-                ✦
-              </span>
-            </span>
-          ))}
-        </Marquee>
-      }
+      marquee={<ClientMarquee />}
       promoVideoSrc={siteConfig.heroPromoVideo}
       showreel={siteConfig.showreel}
     >

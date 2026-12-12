@@ -414,9 +414,18 @@ body {
   --tilt-y: 0deg;
   --glare-x: 50%;
   --glare-y: 50%;
-  transition:
-    border-color 280ms ease,
-    box-shadow 280ms ease;
+  border: 1px solid transparent;
+  background:
+    linear-gradient(rgba(9, 15, 13, 0.82), rgba(9, 15, 13, 0.82)) padding-box,
+    linear-gradient(
+        135deg,
+        #b6ff8299,
+        #f2f1e933 38%,
+        #001e21cc 72%,
+        #b6ff8259
+      )
+      border-box;
+  transition: box-shadow 280ms ease;
 }
 
 .hero-monitor__glare {
@@ -434,8 +443,11 @@ body {
 }
 
 .hero-promo-frame {
-  width: clamp(14.5rem, 25vw, 20.5rem);
-  max-height: 58svh;
+  /* Fluid on every viewport: never wider than 62vw (mobile margins),
+     never taller than ~64svh (36svh * 16/9), never above 320px.
+     Height comes solely from aspect-ratio so the 9:16 frame is
+     never distorted by a max-height cap. */
+  width: clamp(170px, min(62vw, 36svh), 320px);
   aspect-ratio: 9 / 16;
 }
 
@@ -449,6 +461,30 @@ body {
   );
   opacity: 0.45;
   pointer-events: none;
+}
+
+.hero-frame-scrim {
+  background: linear-gradient(to top, #000000d9 0%, #00000073 48%, transparent 100%);
+}
+
+.hero-frame-vignette {
+  background: radial-gradient(
+    ellipse at center,
+    transparent 52%,
+    #00000038 82%,
+    #00000066 100%
+  );
+}
+
+.hero-frame-sheen {
+  background: linear-gradient(
+    105deg,
+    transparent 40%,
+    #b6ff821f 50%,
+    transparent 60%
+  );
+  transform: translateX(-120%);
+  transition: transform 900ms var(--ease-cine);
 }
 
 .hero-eq {
@@ -709,8 +745,46 @@ MIT License, Copyright (c) CristianMontoya98 (Cristian Montoya) */
   animation-duration: 52s;
 }
 
+.client-marquee {
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 10%,
+    #000 90%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 10%,
+    #000 90%,
+    transparent
+  );
+}
+
+.client-marquee .marquee-track {
+  animation-duration: 38s;
+}
+
 .end-credits {
   border-top: 1px solid #f2f1e91a;
+}
+
+.end-credits::before {
+  position: absolute;
+  top: -1px;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #b6ff8266 28%,
+    #f2f1e94d 55%,
+    transparent
+  );
+  content: "";
+  pointer-events: none;
 }
 
 .floating-whatsapp {
@@ -773,28 +847,42 @@ MIT License, Copyright (c) CristianMontoya98 (Cristian Montoya) */
   opacity: 0;
 }
 
-.credits-grid {
-  display: grid;
-  gap: 2rem;
-}
-
 .credits-heading {
-  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
   color: var(--brand-lime);
   font-family: var(--font-mono);
   font-size: 0.625rem;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.16em;
+  line-height: 1;
   text-transform: uppercase;
 }
 
+.credits-heading::after {
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(90deg, #b6ff824d, transparent);
+  content: "";
+}
+
 .credits-link {
+  display: inline-flex;
   width: fit-content;
+  max-width: 100%;
+  align-items: center;
+  gap: 0.5rem;
   color: #f2f1e9b3;
-  transition: color 180ms ease;
+  line-height: 1.25rem;
+  transition:
+    color 200ms ease,
+    transform 200ms var(--ease-cine);
 }
 
 .credits-link:hover {
   color: var(--brand-lime);
+  transform: translateX(3px);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -806,20 +894,23 @@ MIT License, Copyright (c) CristianMontoya98 (Cristian Montoya) */
     transform: perspective(1100px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
     transition:
       transform 260ms var(--ease-cine),
-      border-color 280ms ease,
       box-shadow 280ms ease;
     will-change: transform;
   }
 
   .hero-monitor:hover {
-    border-color: #b6ff825c;
     box-shadow:
+      inset 0 1px 0 #ffffff14,
       0 36px 100px #000000cc,
-      0 0 42px #b6ff8214;
+      0 0 64px #b6ff8224;
   }
 
   .hero-monitor:hover .hero-monitor__glare {
     opacity: 1;
+  }
+
+  .hero-monitor:hover .hero-frame-sheen {
+    transform: translateX(120%);
   }
 
   .magnetic {
@@ -911,44 +1002,34 @@ MIT License, Copyright (c) CristianMontoya98 (Cristian Montoya) */
 
 .portfolio-card[data-visible="true"] {
   animation: portfolio-card-enter 480ms var(--ease-cine) both;
+  animation-delay: var(--portfolio-delay, 0ms);
 }
 
-.portfolio-play-cursor {
-  display: none;
-  transform: translate(-50%, -50%);
+.portfolio-play-ring {
+  animation: portfolio-ring 1.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
 .portfolio-tabs {
   display: flex;
+  flex-wrap: wrap;
   position: relative;
-  min-width: max(100%, 42rem);
-  border: 1px solid #f2f1e91a;
-  background: #050807;
-}
-
-.portfolio-tabs__indicator {
-  position: absolute;
-  z-index: 0;
-  bottom: 0;
-  height: 2px;
-  background: var(--brand-lime);
-  box-shadow: 0 0 14px #b6ff8260;
-  transition:
-    left 320ms var(--ease-cine),
-    width 320ms var(--ease-cine);
+  border: 1px solid #f2f1e914;
+  border-radius: 1.75rem;
+  background: #f2f1e90a;
+  padding: 6px;
+  gap: 4px;
 }
 
 .portfolio-tab {
   display: inline-flex;
   position: relative;
-  flex: 1 0 0;
-  min-width: 0;
-  min-height: 3.25rem;
+  flex: 0 0 auto;
+  min-height: 2.75rem;
   align-items: center;
   justify-content: center;
   gap: 0.45rem;
-  border-right: 1px solid #f2f1e90d;
-  padding: 0.6rem 0.4rem;
+  border-radius: 9999px;
+  padding: 0.5rem 0.9rem;
   color: #f2f1e980;
   font-family: var(--font-mono);
   font-size: 0.6rem;
@@ -957,33 +1038,15 @@ MIT License, Copyright (c) CristianMontoya98 (Cristian Montoya) */
   white-space: nowrap;
   transition:
     background-color 180ms ease,
-    color 180ms ease;
-}
-
-.portfolio-tab::before,
-.portfolio-tab::after {
-  position: absolute;
-  left: 50%;
-  width: 0.45rem;
-  height: 0.2rem;
-  border: 1px solid #f2f1e91f;
-  border-radius: 0 0 0.2rem 0.2rem;
-  content: "";
-  transform: translateX(-50%);
-}
-
-.portfolio-tab::before {
-  top: 0.25rem;
-  transform: translateX(-50%) rotate(180deg);
-}
-
-.portfolio-tab::after {
-  bottom: 0.25rem;
+    color 180ms ease,
+    box-shadow 180ms ease;
 }
 
 .portfolio-tab[aria-selected="true"] {
-  background: #b6ff820a;
-  color: var(--brand-lime);
+  background: var(--brand-lime);
+  box-shadow: 0 6px 18px #b6ff822e;
+  color: var(--brand-teal);
+  font-weight: 600;
 }
 
 .portfolio-tab:focus-visible {
@@ -993,8 +1056,9 @@ MIT License, Copyright (c) CristianMontoya98 (Cristian Montoya) */
 }
 
 .portfolio-tab__count {
-  color: currentColor;
-  opacity: 0.65;
+  border-radius: 9999px;
+  background: color-mix(in srgb, currentColor 16%, transparent);
+  padding: 2px 7px;
   font-size: 0.55rem;
   font-variant-numeric: tabular-nums;
 }
@@ -1043,19 +1107,11 @@ MIT License, Copyright (c) CristianMontoya98 (Cristian Montoya) */
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .portfolio-card {
-    cursor: none;
-  }
-
   .portfolio-card:hover {
     z-index: 1;
     border-color: #b6ff8270;
     background-color: #111a17;
     box-shadow: 0 18px 40px #00000066;
-  }
-
-  .portfolio-card:hover .portfolio-play-cursor {
-    display: inline-flex;
   }
 
   .service-row:hover {
@@ -1067,15 +1123,11 @@ MIT License, Copyright (c) CristianMontoya98 (Cristian Montoya) */
 
 @media (min-width: 640px) {
   .portfolio-grid > li[data-featured="true"] {
-    grid-column: span 2;
+    grid-column: span 1;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .portfolio-tabs__indicator {
-    transition: none;
-  }
-
   .portfolio-card[data-visible="true"] {
     animation: none;
   }
@@ -1150,18 +1202,6 @@ MIT License, Copyright (c) CristianMontoya98 (Cristian Montoya) */
   }
 }
 
-@media (min-width: 640px) {
-  .credits-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 1024px) {
-  .credits-grid {
-    grid-template-columns: 1.2fr 1fr 0.8fr 0.8fr;
-  }
-}
-
 @keyframes rec-blink {
   50% {
     opacity: 0.28;
@@ -1214,6 +1254,17 @@ MIT License, Copyright (c) CristianMontoya98 (Cristian Montoya) */
   }
   to {
     opacity: 1;
+  }
+}
+
+@keyframes portfolio-ring {
+  0% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.9);
   }
 }
 

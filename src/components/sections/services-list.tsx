@@ -1,16 +1,14 @@
 "use client"
 
 import Image from "next/image"
+import { useEffect, useRef, useState, type MouseEvent } from "react"
 import {
-  useEffect,
-  useRef,
-  useState,
-  type FocusEvent,
-  type PointerEvent,
-} from "react"
-import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
   Aperture,
   Camera,
+  Check,
   Clapperboard,
   Expand,
   Lightbulb,
@@ -20,13 +18,12 @@ import {
   Plus,
   Scissors,
   Share2,
+  Sparkles,
   X,
 } from "lucide-react"
 
-import { GeometricPattern } from "@/components/creative/geometric-pattern"
 import { Reveal } from "@/components/creative/reveal"
 import { WhatsAppButton } from "@/components/integrations/whatsapp-button"
-import { Badge } from "@/components/ui/badge"
 import {
   Dialog,
   DialogClose,
@@ -35,11 +32,16 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog"
 import { copy } from "@/content/copy"
-import type { Service, ServiceId, ServiceMedia } from "@/lib/content-types"
+import type {
+  Service,
+  ServiceGroupId,
+  ServiceId,
+  ServiceMedia,
+} from "@/lib/content-types"
 import { cn } from "@/lib/utils"
 
 export interface ServiceGroup {
-  id: "studios" | "production" | "post-production" | "podcast" | "growth"
+  id: ServiceGroupId
   label: string
   badge?: string
   items: readonly { service: Service; index: number }[]
@@ -57,134 +59,181 @@ const serviceIcons: Record<Service["icon"], typeof Aperture> = {
   social: Share2,
 }
 
+type GroupFilter = "all" | ServiceGroupId
+
+interface LightboxState {
+  items: readonly ServiceMedia[]
+  index: number
+  title: string
+}
+
 export function ServicesList({ groups }: { groups: readonly ServiceGroup[] }) {
   const text = copy.services
-  const [isDesktop, setIsDesktop] = useState(false)
-  const [pinnedIds, setPinnedIds] = useState<Set<ServiceId>>(() => new Set())
-  const [hoveredId, setHoveredId] = useState<ServiceId | null>(null)
-  const [focusedId, setFocusedId] = useState<ServiceId | null>(null)
-  const [dismissedId, setDismissedId] = useState<ServiceId | null>(null)
-  const [activeMedia, setActiveMedia] = useState<ServiceMedia | null>(null)
+  const [activeGroup, setActiveGroup] = useState<GroupFilter>("all")
+  const [expandedIds, setExpandedIds] = useState<Set<ServiceId>>(
+    () => new Set()
+  )
+  const [lightbox, setLightbox] = useState<LightboxState | null>(null)
   const closeButtonRef = useRef<HTMLButtonElement>(null)
   const mediaTriggerRef = useRef<HTMLButtonElement | null>(null)
 
-  useEffect(() => {
-    const mediaQuery = window.matchMedia("(min-width: 1024px)")
-    const syncDesktop = () => setIsDesktop(mediaQuery.matches)
-    syncDesktop()
-    mediaQuery.addEventListener("change", syncDesktop)
-    return () => mediaQuery.removeEventListener("change", syncDesktop)
-  }, [])
+  const groupOrder = new Map(groups.map((group, index) => [group.id, index]))
+  const visibleGroups =
+    activeGroup === "all"
+      ? groups
+      : groups.filter((group) => group.id === activeGroup)
+  const visibleCount = visibleGroups.reduce(
+    (total, group) => total + group.items.length,
+    0
+  )
+  const activeMedia = lightbox ? lightbox.items[lightbox.index] : null
 
   useEffect(() => {
-    if (!activeMedia) return
+    if (!lightbox) return
 
-    function closeOnEscape(event: KeyboardEvent) {
-      if (event.key !== "Escape") return
+    function handleKeys(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        event.preventDefault()
+        setLightbox(null)
+        return
+      }
+
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return
       event.preventDefault()
-      setActiveMedia(null)
+      setLightbox((current) => {
+        if (!current || current.items.length < 2) return current
+        const direction = event.key === "ArrowRight" ? 1 : -1
+        const nextIndex =
+          (current.index + direction + current.items.length) %
+          current.items.length
+        return { ...current, index: nextIndex }
+      })
     }
 
-    window.addEventListener("keydown", closeOnEscape, true)
-    return () => window.removeEventListener("keydown", closeOnEscape, true)
-  }, [activeMedia])
+    window.addEventListener("keydown", handleKeys, true)
+    return () => window.removeEventListener("keydown", handleKeys, true)
+  }, [lightbox])
 
-  function isRowExpanded(id: ServiceId): boolean {
-    if (pinnedIds.has(id)) return true
-    if (isDesktop && dismissedId !== id) {
-      return hoveredId === id || focusedId === id
-    }
-    return false
-  }
-
-  function handleToggle(id: ServiceId) {
-    const currentlyExpanded = isRowExpanded(id)
-
-    setPinnedIds((prev) => {
-      const next = new Set(prev)
-      if (currentlyExpanded) {
+  function toggleService(id: ServiceId) {
+    setExpandedIds((previous) => {
+      const next = new Set(previous)
+      if (next.has(id)) {
         next.delete(id)
       } else {
         next.add(id)
       }
       return next
     })
-
-    if (currentlyExpanded) {
-      setDismissedId(id)
-    } else if (dismissedId === id) {
-      setDismissedId(null)
-    }
-  }
-
-  function handlePointerEnter(id: ServiceId, event: PointerEvent<HTMLElement>) {
-    if (!isDesktop || event.pointerType !== "mouse") return
-    setHoveredId(id)
-    if (dismissedId === id) setDismissedId(null)
-  }
-
-  function handlePointerLeave(id: ServiceId, event: PointerEvent<HTMLElement>) {
-    if (!isDesktop || event.pointerType !== "mouse") return
-    setHoveredId((current) => (current === id ? null : current))
-    setDismissedId((current) => (current === id ? null : current))
-  }
-
-  function handleFocus(id: ServiceId) {
-    if (!isDesktop) return
-    setFocusedId(id)
-  }
-
-  function handleBlur(id: ServiceId, event: FocusEvent<HTMLElement>) {
-    if (event.currentTarget.contains(event.relatedTarget)) return
-    setFocusedId((current) => (current === id ? null : current))
-    setDismissedId((current) => (current === id ? null : current))
   }
 
   function openMedia(
-    id: ServiceId,
-    media: ServiceMedia,
+    title: string,
+    items: readonly ServiceMedia[],
+    index: number,
     trigger: HTMLButtonElement
   ) {
     mediaTriggerRef.current = trigger
-    setPinnedIds((prev) => {
-      const next = new Set(prev)
-      next.add(id)
-      return next
+    setLightbox({ items, index, title })
+  }
+
+  function turnLightbox(direction: number) {
+    setLightbox((current) => {
+      if (!current) return current
+      const nextIndex =
+        (current.index + direction + current.items.length) %
+        current.items.length
+      return { ...current, index: nextIndex }
     })
-    setActiveMedia(media)
+  }
+
+  function selectGroup(nextGroup: GroupFilter) {
+    setActiveGroup(nextGroup)
+    setExpandedIds(new Set())
   }
 
   return (
     <>
-      <div className="space-y-12 lg:space-y-14">
-        {groups.map((group) => (
-          <Reveal key={group.id}>
-            <section
-              aria-labelledby={`group-${group.id}`}
-              className="space-y-4 lg:space-y-0"
-            >
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-ivory/15 pb-3">
-                <h2
-                  className="font-mono text-xs tracking-[0.2em] text-brand-lime uppercase"
-                  id={`group-${group.id}`}
-                >
-                  {group.label}
-                </h2>
-                {group.badge && (
-                  <Badge
-                    className="rounded-full border-brand-lime/40 bg-brand-teal/70 px-3 py-1 font-mono text-[10px] tracking-[0.14em] text-brand-lime uppercase"
-                    variant="outline"
+      <div className="-mx-6 mb-10 border-y border-ivory/10 bg-[#080d0b]/90 px-6 py-3 backdrop-blur-md sm:-mx-10 sm:px-10 lg:-mx-16 lg:px-16">
+        <div className="mx-auto flex max-w-[1320px] flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+          <div
+            aria-label={text.filterLabel}
+            className="flex min-w-0 flex-wrap gap-1.5"
+            role="group"
+          >
+            <FilterPill
+              active={activeGroup === "all"}
+              count={groups.reduce(
+                (total, group) => total + group.items.length,
+                0
+              )}
+              label={text.allServices}
+              onClick={() => selectGroup("all")}
+            />
+            {groups.map((group) => (
+              <FilterPill
+                active={activeGroup === group.id}
+                count={group.items.length}
+                key={group.id}
+                label={group.label}
+                onClick={() => selectGroup(group.id)}
+              />
+            ))}
+          </div>
+          <p
+            aria-live="polite"
+            className="font-mono text-[10px] tracking-[0.12em] text-ivory/45 uppercase"
+          >
+            <span className="text-brand-lime tabular-nums">{visibleCount}</span>{" "}
+            {text.servicesLabel}
+          </p>
+        </div>
+      </div>
+
+      <div className="space-y-12 lg:space-y-16">
+        {visibleGroups.map((group) => (
+          <Reveal key={`${activeGroup}-${group.id}`}>
+            <section aria-labelledby={`group-${group.id}`}>
+              <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-ivory/12 pb-3">
+                <div className="flex flex-wrap items-center gap-3">
+                  <span
+                    aria-hidden="true"
+                    className="font-mono text-[10px] tracking-[0.16em] text-brand-lime tabular-nums"
                   >
-                    {group.badge}
-                  </Badge>
-                )}
+                    {String((groupOrder.get(group.id) ?? 0) + 1).padStart(
+                      2,
+                      "0"
+                    )}
+                  </span>
+                  <h2
+                    className="font-display text-2xl leading-none tracking-[-0.02em] text-ivory sm:text-[1.75rem]"
+                    id={`group-${group.id}`}
+                  >
+                    {group.label}
+                  </h2>
+                  {group.badge && (
+                    <span className="rounded-full border border-brand-lime/35 bg-brand-lime/10 px-2.5 py-1 font-mono text-[9px] tracking-[0.12em] text-brand-lime uppercase">
+                      {group.badge}
+                    </span>
+                  )}
+                </div>
+                <span className="font-mono text-[10px] tracking-[0.12em] text-ivory/45 uppercase">
+                  <span className="text-ivory/70 tabular-nums">
+                    {group.items.length}
+                  </span>{" "}
+                  {text.servicesLabel}
+                </span>
               </div>
 
-              <div className="grid gap-3 lg:block lg:divide-y lg:divide-ivory/12 lg:border-b lg:border-ivory/12">
-                {group.items.map(({ service }) => {
+              <div
+                className={cn(
+                  "grid items-start gap-4 lg:gap-5",
+                  group.items.length > 1 && "sm:grid-cols-2"
+                )}
+              >
+                {group.items.map(({ service, index }) => {
                   const Icon = serviceIcons[service.icon]
                   const serviceCopy = text.items[service.id]
-                  const isExpanded = isRowExpanded(service.id)
+                  const isExpanded = expandedIds.has(service.id)
                   const panelId = `service-panel-${service.id}`
                   const buttonId = `service-trigger-${service.id}`
                   const mediaItems: readonly ServiceMedia[] =
@@ -199,77 +248,99 @@ export function ServicesList({ groups }: { groups: readonly ServiceGroup[] }) {
                             },
                           ]
                         : []
-                  const hasExtraLists =
+                  const hasPanelContent =
                     (service.details && service.details.length > 0) ||
                     (service.process && service.process.length > 0) ||
                     (service.packageDetails &&
-                      service.packageDetails.length > 0)
+                      service.packageDetails.length > 0) ||
+                    mediaItems.length > 0
 
                   return (
                     <article
                       className={cn(
-                        "service-disclosure group relative overflow-hidden rounded-cine-card border border-ivory/15 bg-card/55 transition-colors lg:rounded-none lg:border-0 lg:bg-transparent",
-                        isExpanded &&
-                          "border-brand-lime/45 bg-card/85 lg:bg-ink-2/70"
+                        "group relative overflow-hidden rounded-2xl border bg-ivory/[0.025] transition duration-300",
+                        "hover:border-ivory/25 hover:bg-ivory/[0.04] motion-safe:hover:-translate-y-0.5",
+                        isExpanded
+                          ? "border-brand-lime/40 bg-ivory/[0.045] shadow-[0_28px_70px_-40px_rgba(0,0,0,0.95)] hover:border-brand-lime/40"
+                          : "border-ivory/12"
                       )}
                       data-expanded={isExpanded ? "true" : "false"}
                       key={service.id}
-                      onBlur={(event) => handleBlur(service.id, event)}
-                      onFocus={() => handleFocus(service.id)}
-                      onPointerEnter={(event) =>
-                        handlePointerEnter(service.id, event)
-                      }
-                      onPointerLeave={(event) =>
-                        handlePointerLeave(service.id, event)
-                      }
                     >
-                      {isExpanded && (
-                        <GeometricPattern className="pointer-events-none absolute inset-0 size-full text-brand-lime/[0.06]" />
-                      )}
+                      <span
+                        aria-hidden="true"
+                        className={cn(
+                          "pointer-events-none absolute -top-24 -right-16 size-48 rounded-full bg-brand-lime/10 blur-3xl transition-opacity duration-500",
+                          isExpanded ? "opacity-100" : "opacity-0"
+                        )}
+                      />
 
                       <h3 className="relative z-10">
                         <button
                           aria-controls={panelId}
                           aria-expanded={isExpanded}
-                          className="service-disclosure__trigger flex w-full items-center justify-between gap-4 px-4 py-5 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-brand-lime sm:px-5 lg:px-3 lg:py-6"
+                          className="flex w-full flex-col gap-4 p-4 text-left focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-brand-lime sm:p-5"
                           id={buttonId}
-                          onClick={() => handleToggle(service.id)}
+                          onClick={() => toggleService(service.id)}
                           type="button"
                         >
-                          <span className="min-w-0">
-                            <span className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-                              <span className="font-display text-2xl leading-[1.05] tracking-[-0.02em] text-ivory transition-colors group-hover:text-brand-lime sm:text-3xl lg:text-[2.35rem]">
-                                {serviceCopy.title}
-                              </span>
+                          <span className="flex w-full items-start justify-between gap-3">
+                            <span className="grid size-11 place-items-center rounded-xl border border-brand-lime/25 bg-brand-lime/10 text-brand-lime shadow-[0_0_26px_-10px_rgba(182,255,130,0.65)] transition duration-300 group-hover:border-brand-lime/55 group-hover:bg-brand-lime/15">
+                              <Icon
+                                aria-hidden="true"
+                                size={19}
+                                strokeWidth={1.6}
+                              />
+                            </span>
+                            <span className="flex items-center gap-2">
                               {service.price && (
-                                <span className="rounded-sm border border-brand-lime/35 bg-brand-teal/60 px-2 py-0.5 font-mono text-[10px] tracking-[0.08em] text-brand-lime">
+                                <span className="rounded-full border border-brand-lime/35 bg-brand-lime/10 px-2.5 py-1 font-mono text-[10px] tracking-[0.06em] text-brand-lime">
                                   {service.price}
                                 </span>
                               )}
+                              <span
+                                aria-hidden="true"
+                                className={cn(
+                                  "grid size-9 shrink-0 place-items-center rounded-full border transition duration-300",
+                                  isExpanded
+                                    ? "border-brand-lime bg-brand-lime text-brand-teal"
+                                    : "border-ivory/20 text-ivory/70 group-hover:border-brand-lime/60 group-hover:text-brand-lime"
+                                )}
+                              >
+                                {isExpanded ? (
+                                  <Minus size={15} />
+                                ) : (
+                                  <Plus size={15} />
+                                )}
+                              </span>
                             </span>
                           </span>
 
-                          <span className="flex shrink-0 items-center gap-3">
-                            <Icon
-                              aria-hidden="true"
-                              className="hidden text-ivory/45 transition-colors group-hover:text-brand-lime sm:block"
-                              size={18}
-                              strokeWidth={1.5}
-                            />
-                            <span
-                              aria-hidden="true"
-                              className={cn(
-                                "grid size-8 place-items-center rounded-sm border transition-colors",
-                                isExpanded
-                                  ? "border-brand-lime bg-brand-lime text-brand-teal"
-                                  : "border-ivory/20 text-ivory/70 group-hover:border-brand-lime/60 group-hover:text-brand-lime"
-                              )}
-                            >
-                              {isExpanded ? (
-                                <Minus size={14} />
-                              ) : (
-                                <Plus size={14} />
-                              )}
+                          <span className="block">
+                            <span className="block font-display text-[1.6rem] leading-[1.1] tracking-[-0.02em] text-ivory transition-colors group-hover:text-brand-lime sm:text-[1.75rem]">
+                              {serviceCopy.title}
+                            </span>
+                            <span className="mt-2 block text-sm leading-6 text-ivory/60">
+                              {serviceCopy.description}
+                            </span>
+                          </span>
+
+                          <span className="mt-1 flex w-full items-center justify-between gap-3 border-t border-ivory/10 pt-3">
+                            <span className="font-mono text-[9px] tracking-[0.14em] text-ivory/40 uppercase">
+                              <span className="tabular-nums">
+                                {String(index + 1).padStart(2, "0")}
+                              </span>{" "}
+                              · {group.label}
+                            </span>
+                            <span className="inline-flex items-center gap-1 font-mono text-[9px] tracking-[0.14em] text-brand-lime/80 uppercase">
+                              {isExpanded ? text.hideDetails : text.viewDetails}
+                              <ArrowUpRight
+                                aria-hidden="true"
+                                className={cn(
+                                  "size-3.5 transition-transform duration-300",
+                                  isExpanded && "rotate-90"
+                                )}
+                              />
                             </span>
                           </span>
                         </button>
@@ -284,89 +355,136 @@ export function ServicesList({ groups }: { groups: readonly ServiceGroup[] }) {
                         role="region"
                       >
                         <div className="service-disclosure__inner">
-                          <div className="grid gap-5 px-4 pt-1 pb-6 sm:px-5 lg:px-3 lg:pb-7">
-                            <p className="max-w-2xl text-sm leading-6 text-ivory/80">
-                              {serviceCopy.description}
-                            </p>
+                          <div className="grid gap-5 px-4 pb-5 sm:px-5 sm:pb-6">
+                            {hasPanelContent ? null : (
+                              <p className="text-sm leading-6 text-ivory/60">
+                                {serviceCopy.description}
+                              </p>
+                            )}
 
-                            {hasExtraLists && (
-                              <div className="grid gap-3">
-                                {service.details &&
-                                  service.details.length > 0 && (
-                                    <ul className="grid gap-2 pl-4 text-xs leading-5 text-ivory/70 marker:text-brand-lime sm:grid-cols-2">
-                                      {service.details.map((detail) => (
-                                        <li className="list-disc" key={detail}>
-                                          {detail}
-                                        </li>
-                                      ))}
-                                    </ul>
-                                  )}
-                                {service.process &&
-                                  service.process.length > 0 && (
-                                    <ol className="grid list-decimal gap-2 pl-4 text-xs leading-5 text-ivory/70 marker:text-brand-lime">
-                                      {service.process.map((step) => (
-                                        <li key={step}>{step}</li>
-                                      ))}
-                                    </ol>
-                                  )}
-                                {service.packageDetails &&
-                                  service.packageDetails.length > 0 && (
-                                    <ul className="grid gap-2 pl-4 text-xs leading-5 text-ivory/70 marker:text-brand-lime sm:grid-cols-2">
-                                      {service.packageDetails.map((detail) => (
-                                        <li className="list-disc" key={detail}>
-                                          {detail}
-                                        </li>
-                                      ))}
-                                    </ul>
-                                  )}
+                            {service.details && service.details.length > 0 && (
+                              <div>
+                                <p className="font-mono text-[10px] tracking-[0.16em] text-brand-lime/80 uppercase">
+                                  {text.included}
+                                </p>
+                                <ul className="mt-3 flex flex-wrap gap-2">
+                                  {service.details.map((detail) => (
+                                    <li
+                                      className="inline-flex items-center gap-1.5 rounded-full border border-ivory/12 bg-ivory/[0.04] px-3 py-1.5 text-[11px] leading-none text-ivory/75"
+                                      key={detail}
+                                    >
+                                      <Check
+                                        aria-hidden="true"
+                                        className="size-3 shrink-0 text-brand-lime"
+                                      />
+                                      {detail}
+                                    </li>
+                                  ))}
+                                </ul>
                               </div>
                             )}
+
+                            {service.process && service.process.length > 0 && (
+                              <div>
+                                <p className="font-mono text-[10px] tracking-[0.16em] text-brand-lime/80 uppercase">
+                                  {text.process}
+                                </p>
+                                <ol className="mt-3 grid gap-2">
+                                  {service.process.map((step, stepIndex) => (
+                                    <li
+                                      className="flex items-start gap-2.5 text-xs leading-5 text-ivory/75"
+                                      key={step}
+                                    >
+                                      <span className="mt-px grid size-5 shrink-0 place-items-center rounded-full border border-brand-lime/35 bg-brand-lime/10 font-mono text-[9px] text-brand-lime tabular-nums">
+                                        {stepIndex + 1}
+                                      </span>
+                                      {step}
+                                    </li>
+                                  ))}
+                                </ol>
+                              </div>
+                            )}
+
+                            {service.packageDetails &&
+                              service.packageDetails.length > 0 && (
+                                <div className="rounded-xl border border-brand-lime/20 bg-brand-lime/[0.055] p-3.5 sm:p-4">
+                                  <p className="flex items-center gap-2 font-mono text-[10px] tracking-[0.16em] text-brand-lime uppercase">
+                                    <Sparkles
+                                      aria-hidden="true"
+                                      className="size-3.5"
+                                    />
+                                    {text.packages}
+                                  </p>
+                                  <ul className="mt-2.5 grid gap-2">
+                                    {service.packageDetails.map((detail) => (
+                                      <li
+                                        className="flex items-start gap-2.5 text-xs leading-5 text-ivory/80"
+                                        key={detail}
+                                      >
+                                        <Check
+                                          aria-hidden="true"
+                                          className="mt-0.5 size-3.5 shrink-0 text-brand-lime"
+                                        />
+                                        {detail}
+                                      </li>
+                                    ))}
+                                  </ul>
+                                </div>
+                              )}
 
                             {mediaItems.length > 0 && (
-                              <div
-                                className={cn(
-                                  "grid gap-3",
-                                  mediaItems.length === 1
-                                    ? "max-w-sm grid-cols-1"
-                                    : mediaItems.length === 2
-                                      ? "max-w-2xl grid-cols-1 sm:grid-cols-2"
-                                      : "max-w-3xl grid-cols-2 sm:grid-cols-3"
-                                )}
-                              >
-                                {mediaItems.map((media) => (
-                                  <button
-                                    aria-label={`View ${media.title ?? serviceCopy.title}`}
-                                    className="group/media relative aspect-square w-full overflow-hidden rounded-cine border border-ivory/15 bg-card text-left transition-colors hover:border-brand-lime/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-lime"
-                                    key={media.src}
-                                    onClick={(event) =>
-                                      openMedia(
-                                        service.id,
-                                        media,
-                                        event.currentTarget
-                                      )
-                                    }
-                                    tabIndex={isExpanded ? undefined : -1}
-                                    type="button"
-                                  >
-                                    <Image
-                                      alt={media.alt}
-                                      className="object-cover transition-transform duration-300 group-hover/media:scale-[1.03]"
-                                      fill
-                                      sizes="(max-width: 640px) 50vw, 260px"
-                                      src={media.src}
-                                    />
-                                    <span
-                                      aria-hidden="true"
-                                      className="absolute right-2 bottom-2 grid size-7 place-items-center rounded-sm border border-ivory/25 bg-ink/80 text-ivory opacity-80 backdrop-blur-sm transition-colors group-hover/media:border-brand-lime group-hover/media:text-brand-lime"
+                              <div>
+                                <div className="flex items-center justify-between gap-3">
+                                  <p className="font-mono text-[10px] tracking-[0.16em] text-brand-lime/80 uppercase">
+                                    {text.gallery}
+                                  </p>
+                                  <span className="font-mono text-[10px] text-ivory/40 tabular-nums">
+                                    {mediaItems.length}
+                                  </span>
+                                </div>
+                                <div className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+                                  {mediaItems.map((media, mediaIndex) => (
+                                    <button
+                                      aria-label={`View ${media.title ?? serviceCopy.title}`}
+                                      className="group/media relative aspect-square w-full overflow-hidden rounded-lg border border-ivory/12 bg-card transition-colors hover:border-brand-lime/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-lime"
+                                      key={media.src}
+                                      onClick={(
+                                        event: MouseEvent<HTMLButtonElement>
+                                      ) =>
+                                        openMedia(
+                                          serviceCopy.title,
+                                          mediaItems,
+                                          mediaIndex,
+                                          event.currentTarget
+                                        )
+                                      }
+                                      tabIndex={isExpanded ? undefined : -1}
+                                      type="button"
                                     >
-                                      <Expand size={12} />
-                                    </span>
-                                  </button>
-                                ))}
+                                      <Image
+                                        alt={media.alt}
+                                        className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover/media:scale-105"
+                                        fill
+                                        sizes="(max-width: 640px) 40vw, 180px"
+                                        src={media.src}
+                                      />
+                                      <span
+                                        aria-hidden="true"
+                                        className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent opacity-70 transition-opacity group-hover/media:opacity-100"
+                                      />
+                                      <span
+                                        aria-hidden="true"
+                                        className="absolute top-2 right-2 grid size-6 place-items-center rounded-full border border-ivory/25 bg-ink/70 text-ivory backdrop-blur-sm transition-colors group-hover/media:border-brand-lime group-hover/media:text-brand-lime"
+                                      >
+                                        <Expand size={11} />
+                                      </span>
+                                    </button>
+                                  ))}
+                                </div>
                               </div>
                             )}
 
-                            <div className="pt-1">
+                            <div className="flex flex-wrap items-center gap-3 pt-1">
                               <WhatsAppButton
                                 className="min-h-11"
                                 label={text.askWhatsapp}
@@ -389,52 +507,125 @@ export function ServicesList({ groups }: { groups: readonly ServiceGroup[] }) {
 
       <Dialog
         onOpenChange={(open) => {
-          if (!open) setActiveMedia(null)
+          if (!open) setLightbox(null)
         }}
-        open={activeMedia !== null}
+        open={lightbox !== null}
       >
         <DialogContent
-          className="w-[calc(100%-1rem)] max-w-2xl border border-ivory/15 bg-[#050807] p-3 text-ivory sm:p-5"
+          className="max-h-[92svh] w-[calc(100%-1.5rem)] max-w-3xl gap-0 overflow-y-auto rounded-2xl border border-ivory/15 bg-[#050807] p-0 text-ivory sm:max-w-3xl"
           finalFocus={mediaTriggerRef}
           initialFocus={closeButtonRef}
           showCloseButton={false}
         >
-          <DialogClose
-            className="absolute top-3 right-3 z-10 grid size-8 place-items-center rounded-sm bg-background/80 text-ivory hover:text-brand-lime focus-visible:outline-2 focus-visible:outline-brand-lime"
-            render={
-              <button
-                aria-label="Close image"
-                ref={closeButtonRef}
-                type="button"
-              />
-            }
-          >
-            <X aria-hidden="true" size={16} />
-          </DialogClose>
-          {activeMedia && (
-            <>
+          <div className="flex items-center justify-between gap-4 border-b border-ivory/10 px-4 py-3 sm:px-5">
+            <div className="min-w-0">
+              <p className="font-mono text-[9px] tracking-[0.16em] text-brand-lime uppercase">
+                {text.gallery}
+              </p>
               <DialogTitle
-                className="pr-10 font-display text-lg leading-6 text-ivory sm:text-xl"
+                className="mt-1 truncate font-display text-base leading-tight text-ivory sm:text-lg"
                 lang="en"
               >
-                {activeMedia.title ?? "Service details"}
+                {activeMedia?.title ?? lightbox?.title ?? text.gallery}
               </DialogTitle>
+            </div>
+            <div className="flex shrink-0 items-center gap-2">
+              {lightbox && lightbox.items.length > 1 && (
+                <span className="font-mono text-[10px] text-ivory/50 tabular-nums">
+                  {lightbox.index + 1} / {lightbox.items.length}
+                </span>
+              )}
+              <DialogClose
+                className="grid size-9 place-items-center rounded-full border border-ivory/15 bg-ivory/[0.04] text-ivory transition-colors hover:border-brand-lime/60 hover:text-brand-lime focus-visible:outline-2 focus-visible:outline-brand-lime"
+                render={
+                  <button
+                    aria-label={text.closeImage}
+                    ref={closeButtonRef}
+                    type="button"
+                  />
+                }
+              >
+                <X aria-hidden="true" size={15} />
+              </DialogClose>
+            </div>
+          </div>
+
+          {activeMedia && lightbox && (
+            <>
               <DialogDescription className="sr-only">
                 {activeMedia.alt}
               </DialogDescription>
-              <div className="relative aspect-square w-full overflow-hidden rounded-cine border border-ivory/10 bg-ink-2">
-                <Image
-                  alt={activeMedia.alt}
-                  className="object-contain"
-                  fill
-                  sizes="(max-width: 640px) 95vw, 640px"
-                  src={activeMedia.src}
-                />
+              <div className="relative bg-[#080d0b] p-3 sm:p-4">
+                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-ivory/10 bg-ink-2">
+                  <Image
+                    alt={activeMedia.alt}
+                    className="object-contain"
+                    fill
+                    sizes="(max-width: 768px) 92vw, 720px"
+                    src={activeMedia.src}
+                  />
+                </div>
+                {lightbox.items.length > 1 && (
+                  <>
+                    <button
+                      aria-label={text.previousImage}
+                      className="absolute top-1/2 left-4 grid size-9 -translate-y-1/2 place-items-center rounded-full border border-ivory/20 bg-ink/80 text-ivory backdrop-blur-sm transition-colors hover:border-brand-lime hover:text-brand-lime focus-visible:outline-2 focus-visible:outline-brand-lime sm:left-6"
+                      onClick={() => turnLightbox(-1)}
+                      type="button"
+                    >
+                      <ArrowLeft aria-hidden="true" size={16} />
+                    </button>
+                    <button
+                      aria-label={text.nextImage}
+                      className="absolute top-1/2 right-4 grid size-9 -translate-y-1/2 place-items-center rounded-full border border-ivory/20 bg-ink/80 text-ivory backdrop-blur-sm transition-colors hover:border-brand-lime hover:text-brand-lime focus-visible:outline-2 focus-visible:outline-brand-lime sm:right-6"
+                      onClick={() => turnLightbox(1)}
+                      type="button"
+                    >
+                      <ArrowRight aria-hidden="true" size={16} />
+                    </button>
+                  </>
+                )}
               </div>
             </>
           )}
         </DialogContent>
       </Dialog>
     </>
+  )
+}
+
+function FilterPill({
+  active,
+  count,
+  label,
+  onClick,
+}: {
+  active: boolean
+  count: number
+  label: string
+  onClick: () => void
+}) {
+  return (
+    <button
+      aria-pressed={active}
+      className={cn(
+        "inline-flex min-h-10 items-center gap-2 rounded-full border px-4 font-mono text-[10px] tracking-[0.08em] uppercase transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-lime",
+        active
+          ? "border-brand-lime bg-brand-lime font-semibold text-brand-teal shadow-[0_6px_18px_rgba(182,255,130,0.22)]"
+          : "border-ivory/12 bg-ivory/[0.03] text-ivory/60 hover:border-ivory/30 hover:text-ivory"
+      )}
+      onClick={onClick}
+      type="button"
+    >
+      {label}
+      <span
+        className={cn(
+          "text-[9px] tabular-nums",
+          active ? "text-brand-teal/70" : "text-ivory/40"
+        )}
+      >
+        {count}
+      </span>
+    </button>
   )
 }

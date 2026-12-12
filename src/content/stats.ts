@@ -1,29 +1,37 @@
 import type { Stat } from "@/lib/content-types"
 
-// TODO(content): Confirm values and source before making any statistic visible.
+// Figures supplied and confirmed for publication by Halal Shoot.
 export const stats: readonly Stat[] = [
   {
     id: "views",
-    value: "100M+",
-    label: "Views generated",
-    visible: false,
+    value: "50M+",
+    label: "Overall views",
+    icon: "views",
+    source: "Our content & social media",
+    visible: true,
   },
   {
     id: "brands",
-    value: "200+",
-    label: "Brands and clients",
-    visible: false,
+    value: "60+",
+    label: "Brands & clients",
+    icon: "brands",
+    source: "Brands we've worked with",
+    visible: true,
   },
   {
     id: "content",
-    value: "200+",
+    value: "500+",
     label: "Content produced",
-    visible: false,
+    icon: "content",
+    source: "Produced by Halal Shoot",
+    visible: true,
   },
   {
     id: "edited",
-    value: "400+",
+    value: "1000+",
     label: "Edited services",
-    visible: false,
+    icon: "edited",
+    source: "Editing services delivered",
+    visible: true,
   },
 ]

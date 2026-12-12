@@ -1,5 +1,6 @@
 "use client"
 
+import { Camera } from "lucide-react"
 import Image from "next/image"
 import { useEffect, useRef, type PointerEvent, type ReactNode } from "react"
 
@@ -166,7 +167,7 @@ export function HeroStage({
           </span>
         }
         className="camera-frame relative z-10 mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-between p-0 px-5 pt-[calc(5.25rem+1rem)] pb-5 sm:px-10 sm:pt-[calc(6rem+1.5rem)] sm:pb-8 lg:px-16"
-        contentClassName="flex min-h-0 flex-1 flex-col justify-between gap-8 py-4 sm:py-6"
+        contentClassName="flex min-h-0 flex-1 flex-col justify-between gap-6 py-4 sm:gap-8 sm:py-6"
         topLeft={
           <span aria-hidden="true" lang="en">
             HS / FENI + DHAKA
@@ -174,16 +175,16 @@ export function HeroStage({
         }
         topRight={<Timecode />}
       >
-        <div className="grid flex-1 items-center gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12">
+        <div className="grid flex-1 items-center gap-6 sm:gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12">
           <div className="min-w-0 text-center lg:text-left">{children}</div>
 
           <div className="relative flex justify-center lg:justify-end">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute top-1/2 left-1/2 -z-10 size-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-lime/15 blur-3xl sm:size-80"
+              className="pointer-events-none absolute top-1/2 left-1/2 -z-10 size-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[conic-gradient(from_180deg,rgba(182,255,130,0.22),rgba(0,30,33,0.35),rgba(182,255,130,0.12),rgba(182,255,130,0.22))] blur-3xl sm:size-80"
             />
             <div
-              className="hero-monitor group relative w-fit max-w-full rounded-2xl border border-ivory/15 bg-[#090f0d]/85 p-2.5 shadow-[0_32px_90px_#000000cc] backdrop-blur-xl sm:p-3.5"
+              className="hero-monitor group relative mx-auto w-fit max-w-full rounded-[1.35rem] p-2.5 shadow-[inset_0_1px_0_rgba(242,241,233,0.08),0_32px_90px_rgba(0,0,0,0.8),0_0_64px_rgba(182,255,130,0.08)] backdrop-blur-xl sm:rounded-[1.6rem] sm:p-3.5 lg:mx-0"
               onPointerLeave={handleMonitorPointerLeave}
               onPointerMove={handleMonitorPointerMove}
               ref={monitorRef}
@@ -192,23 +193,24 @@ export function HeroStage({
 
               <div
                 aria-hidden="true"
-                className="mb-2.5 flex items-center justify-between gap-4 px-1 font-mono text-[9px] tracking-[0.16em] text-ivory/65 uppercase"
+                className="mb-2.5 flex items-center justify-between gap-3 px-1 font-mono tracking-[0.16em] uppercase sm:mb-3 sm:gap-4"
               >
-                <span className="flex items-center gap-2">
-                  <span className="rec-dot size-1.5 rounded-full bg-brand-lime" />
-                  <span>Halal Shoot / Promo</span>
+                <span className="inline-flex min-w-0 items-center gap-1.5 rounded-full border border-brand-lime/40 bg-gradient-to-r from-brand-lime/25 via-brand-lime/10 to-transparent px-2.5 py-1 font-mono text-[9px] font-semibold tracking-[0.04em] text-brand-lime normal-case shadow-[0_0_18px_rgba(182,255,130,0.18)] sm:gap-2 sm:px-3 sm:py-1.5 sm:text-[10px]">
+                  <Camera className="size-3.5 shrink-0 sm:size-4" strokeWidth={2.2} aria-hidden="true" />
+                  <span>Why Halal Shoot?!</span>
                 </span>
-                <span className="flex items-center gap-2.5 text-brand-lime">
-                  <span className="hero-eq">
+                <span className="flex shrink-0 items-center gap-2 text-[8px] text-ivory/55 sm:gap-2.5 sm:text-[9px]">
+                  <span className="hero-eq" aria-hidden="true">
                     <span className="hero-eq-bar" />
                     <span className="hero-eq-bar" />
                     <span className="hero-eq-bar" />
                     <span className="hero-eq-bar" />
                   </span>
+                  <span className="hidden 2xl:inline">9:16 Film</span>
                 </span>
               </div>
 
-              <div className="hero-promo-frame relative overflow-hidden rounded-xl border border-ivory/15 bg-black">
+              <div className="hero-promo-frame relative mx-auto overflow-hidden rounded-[0.9rem] border border-ivory/15 bg-black shadow-[inset_0_0_0_1px_rgba(0,0,0,0.35)] sm:rounded-[1.15rem]">
                 <div
                   aria-hidden="true"
                   className="absolute inset-0 z-0 flex flex-col items-center justify-center gap-4 bg-[radial-gradient(ellipse_at_50%_35%,#183329_0%,#09110e_55%,#050807_100%)]"
@@ -220,13 +222,13 @@ export function HeroStage({
                     src="/assets/halal shoot logo-02.png"
                     width={64}
                   />
-                  <span className="font-display text-xl tracking-wide text-brand-lime">
-                    Halal Shoot
+                  <span className="px-6 text-center font-display text-lg leading-snug tracking-wide text-brand-lime sm:text-xl">
+                    Stories that stop the scroll.
                   </span>
                 </div>
 
                 <video
-                  aria-label="Halal Shoot promotional video"
+                  aria-label="Halal Shoot showreel — stories that stop the scroll"
                   autoPlay
                   className="pointer-events-none relative z-10 block size-full object-cover"
                   controlsList="nodownload noplaybackrate noremoteplayback"
@@ -245,6 +247,28 @@ export function HeroStage({
                   aria-hidden="true"
                   className="hero-scanline pointer-events-none absolute inset-0 z-20"
                 />
+                <span
+                  aria-hidden="true"
+                  className="hero-frame-sheen pointer-events-none absolute inset-0 z-20"
+                />
+                <span
+                  aria-hidden="true"
+                  className="hero-frame-vignette pointer-events-none absolute inset-0 z-20"
+                />
+                <span
+                  aria-hidden="true"
+                  className="hero-frame-scrim pointer-events-none absolute inset-x-0 bottom-0 z-20 flex flex-col items-center px-3.5 pt-10 pb-3 text-center sm:px-4 sm:pb-3.5"
+                >
+                  <span className="flex items-center justify-center gap-2 font-mono text-[8px] tracking-[0.18em] text-brand-lime uppercase sm:text-[9px]">
+                    <span className="h-px w-4 shrink-0 bg-brand-lime/80 sm:w-5" />
+                    Your brand in motion
+                    <span className="h-px w-4 shrink-0 bg-brand-lime/80 sm:w-5" />
+                  </span>
+                  <span className="mt-1.5 block text-center font-display text-[13px] leading-tight font-semibold tracking-tight text-ivory drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)] sm:text-base">
+                    Stories that stop
+                    <br className="hidden min-[400px]:block" /> the scroll.
+                  </span>
+                </span>
                 <span
                   aria-hidden="true"
                   className="camera-frame pointer-events-none absolute inset-3 z-20 opacity-75 transition-opacity duration-300 group-hover:opacity-100"

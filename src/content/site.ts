@@ -6,7 +6,10 @@ export const siteConfig: SiteConfig = {
   tagWords: ["Creative", "Halal", "Growth"],
   whatsappNumber: "01605958636",
   email: "shoothalal@gmail.com",
-  phone: "01816271003",
+  phones: [
+    { number: "01605958636", whatsapp: true },
+    { number: "01816271003" },
+  ],
   heroPromoVideo: "/assets/HSpromo.mp4",
   showreel: {
     enabled: true,

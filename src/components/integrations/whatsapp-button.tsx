@@ -1,3 +1,4 @@
+import { WhatsAppIcon } from "@/components/brand/whatsapp-icon"
 import { siteConfig } from "@/content/site"
 import { buildWhatsAppUrl } from "@/lib/integrations"
 
@@ -32,7 +33,10 @@ export function WhatsAppButton({
       target="_blank"
     >
       <span aria-hidden="true" className="brand-sweep-button__fill" />
-      <span className="brand-sweep-button__content">{label}</span>
+      <span className="brand-sweep-button__content inline-flex items-center gap-2">
+        <WhatsAppIcon className="size-[1.125rem]" />
+        {label}
+      </span>
       <span className="sr-only">Opens WhatsApp in a new tab</span>
     </a>
   )

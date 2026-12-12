@@ -25,7 +25,7 @@ const descriptions: Record<SiteRoute, string> = {
   portfolio:
     "Explore video projects produced by Halal Shoot for businesses and organizations.",
   about:
-    "Learn about Halal Shoot and its Shariah-compliant video production approach.",
+    "Halal Shoot is a video production service platform that empowers brands and organizations through halal media.",
   contact:
     "Contact Halal Shoot in Feni or Dhaka about video production and studio rental.",
 }

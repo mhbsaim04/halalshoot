@@ -77,9 +77,7 @@ function NavbarContent({ pathname }: { pathname: string }) {
             <span className="font-display text-lg leading-none font-semibold tracking-[-0.015em] text-ivory transition-colors group-hover:text-brand-lime sm:text-xl lg:text-[1.35rem]">
               Halal <span className="text-brand-lime">Shoot</span>
             </span>
-            <span className="mt-1 hidden font-sans text-[10px] font-medium tracking-[0.16em] text-ivory/55 uppercase sm:block">
-              Creative · Halal · Growth
-            </span>
+            
           </span>
         </Link>
 

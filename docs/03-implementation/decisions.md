@@ -56,11 +56,11 @@
 - **Reason:** The client confirmed color authority and publication permission, while team content is explicitly deferred.
 - **Trade-off:** Permission does not supply or verify missing assets, testimonials, service deliverables, process steps, or prices. Show only exact service details already provided; request additional details rather than inventing them.
 
-## 2026-12-10 - Corrected overall views statistic
+## 2026-12-12 - Published Halal Shoot performance figures
 
-- **Decision:** Replace the discovery-pack 500M+ views value with the client's corrected figure of 100M+ overall views. Keep every statistic hidden pending source/date and publication approval.
-- **Reason:** The client corrected the previously supplied views figure and reaffirmed that the discovery pack's deferred-statistics decision applies.
-- **Trade-off:** The displayed About section remains without stats until verification and publication details are resolved.
+- **Decision:** Publish 50M+ overall views, 60+ brands and clients, 500+ content produced, and 1000+ edited services in the About section.
+- **Reason:** Halal Shoot supplied the corrected figures and identified the sources as its own content, social media channels, and client work.
+- **Trade-off:** The figures are displayed as supplied without separately linkable audits or publication dates.
 
 ## 2026-12-11 - Supplied outro video as hero background
 
@@ -68,3 +68,9 @@
 - **Decision:** Use the client-supplied `public/assets/Outro.mp4` as a muted, lazy-loaded hero background instead of the large aperture iris. Crop the video framing to keep its embedded star mark out of view. Do not load it when reduced motion or Save-Data is enabled.
 - **Reason:** The client requested a modern, attention-grabbing hero using the supplied video.
 - **Trade-off:** The hero falls back to its static dark treatment when video playback is unavailable or data/motion preferences disable it.
+
+## 2026-12-12 - WhatsApp number is also a callable phone
+
+- **Decision:** Treat 01605958636 as both the WhatsApp line and a callable phone. Publish both 01605958636 and 01816271003 wherever a call action appears: footer contact column, Contact page direct-contact block, both studio location cards, and Organization/LocalBusiness JSON-LD telephone values.
+- **Reason:** The client confirmed customers can call the WhatsApp number directly, so every call affordance must offer it instead of only the studio line.
+- **Trade-off:** Contact areas now list two numbers; the WhatsApp-capable line carries a visible tag so visitors know both channels reach the same team. The single WhatsApp routing number is unchanged.

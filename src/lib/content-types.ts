@@ -1,6 +1,7 @@
 export type PortfolioCategory =
   | "Events"
   | "Commercial"
+  | "Motion Graphics or Animation"
   | "Real Estate"
   | "Podcast"
   | "Islamic"
@@ -11,6 +12,7 @@ export const portfolioCategories = [
   "All",
   "Events",
   "Commercial",
+  "Motion Graphics or Animation",
   "Real Estate",
   "Podcast",
   "Islamic",
@@ -30,6 +32,9 @@ export type ServiceId =
   | "event-highlights"
   | "facebook-ads"
   | "monthly-social-media"
+
+export type ServiceGroupId =
+  "studios" | "production" | "post-production" | "podcast" | "growth"
 
 export interface ServiceMedia {
   src: string
@@ -67,7 +72,7 @@ export type PortfolioWorkType = (typeof portfolioWorkTypes)[number]
 export interface PortfolioItem {
   id: string
   title: string
-  category: PortfolioCategory
+  categories: readonly PortfolioCategory[]
   workType: PortfolioWorkType
   videoSource: VideoSource
   videoId: string
@@ -97,11 +102,21 @@ export interface Stat {
   id: string
   value: string
   label: string
+  icon?: "views" | "brands" | "content" | "edited"
   source?: string
   visible: boolean
 }
 
 export type ValueId = "shariah-integrity" | "creative-quality" | "brand-growth"
+
+export type CompanyFactId =
+  "industry" | "headquarters" | "team" | "type" | "founded"
+
+export interface CompanyFact {
+  id: CompanyFactId
+  label: string
+  value: string
+}
 
 export interface Value {
   id: ValueId
@@ -115,12 +130,21 @@ export interface Location {
   id: "feni" | "dhaka"
   city: "Feni" | "Dhaka"
   address: string
-  phone: string
+  email: string
+  phones: readonly ContactNumber[]
   whatsapp: string
   note: string
+  /** Marks the registered head office so the studio card can be featured. */
+  headquarters?: boolean
   officeHours?: readonly { days: string; hours: string }[]
   googleMapsUrl?: string
   outdoorAvailable?: boolean
+}
+
+/** A dialable number. `whatsapp` marks numbers that also accept WhatsApp messages. */
+export interface ContactNumber {
+  number: string
+  whatsapp?: boolean
 }
 
 export interface SocialLink {
@@ -129,13 +153,20 @@ export interface SocialLink {
   href: string
 }
 
+export interface Client {
+  id: string
+  name: string
+  src: string
+  alt: string
+}
+
 export interface SiteConfig {
   brandName: string
   tagline: string
   tagWords: readonly [string, string, string]
   whatsappNumber: string
   email: string
-  phone: string
+  phones: readonly ContactNumber[]
   heroPromoVideo: string
   showreel: {
     enabled: boolean

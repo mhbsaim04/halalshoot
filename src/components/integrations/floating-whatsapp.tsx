@@ -1,8 +1,8 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { MessageCircle } from "lucide-react"
 
+import { WhatsAppIcon } from "@/components/brand/whatsapp-icon"
 import { siteConfig } from "@/content/site"
 import { copy } from "@/content/copy"
 import { buildWhatsAppUrl } from "@/lib/integrations"
@@ -74,11 +74,7 @@ export function FloatingWhatsApp({ hasHero }: { hasHero: boolean }) {
       target="_blank"
     >
       <span aria-hidden="true" className="brand-sweep-button__fill" />
-      <MessageCircle
-        aria-hidden="true"
-        className="brand-sweep-button__content"
-        size={22}
-      />
+      <WhatsAppIcon className="brand-sweep-button__content size-6" />
       <span
         aria-hidden="true"
         className="brand-sweep-button__content floating-whatsapp__label"

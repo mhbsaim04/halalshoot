@@ -58,7 +58,13 @@ export const services: readonly Service[] = [
       "Scriptwriting",
       "Storytelling",
     ],
-    whatsappMessage: "Hello Halal Shoot, I am interested in Full Production.",
+    packageDetails: [
+      "Monthly full production package for recurring business or ongoing content needs",
+      "Lower per-content pricing for a monthly commitment",
+      "Additional discount for 3 or more full-production services",
+    ],
+    whatsappMessage:
+      "Hello Halal Shoot, I am interested in Full Production, including the monthly package.",
   },
   {
     id: "pre-post-production",
@@ -67,8 +73,13 @@ export const services: readonly Service[] = [
       "Editing, voice-over, scriptwriting, and storytelling support.",
     icon: "editing",
     details: ["Editing", "Voice-over", "Scriptwriting", "Storytelling"],
+    packageDetails: [
+      "Monthly video editing package for recurring business or ongoing content needs",
+      "Lower per-content pricing for a monthly commitment",
+      "Additional discount for 3 or more video editing services",
+    ],
     whatsappMessage:
-      "Hello Halal Shoot, I am interested in Pre & Post Production.",
+      "Hello Halal Shoot, I am interested in Pre & Post Production, including the monthly editing package.",
   },
   {
     id: "podcast-production",
