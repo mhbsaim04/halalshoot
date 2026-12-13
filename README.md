@@ -69,9 +69,9 @@ file in the Contact section cards and the JSON-LD structured data.
 ### Change the WhatsApp number
 
 Update `NEXT_PUBLIC_WHATSAPP_NUMBER` in `.env.local` and the verified number
-in `src/content/site.ts`. The public format is `01605958636`; the utility in
+in `src/content/site.ts`. The public format is `01605956836`; the utility in
 `src/lib/integrations.ts` converts Bangladesh local numbers to the
-international `8801605958636` format.
+international `8801605956836` format.
 
 ### Update stats or values
 

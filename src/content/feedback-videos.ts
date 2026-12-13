@@ -8,21 +8,21 @@ export const feedbackVideos: readonly FeedbackVideo[] = [
       "হালাল ও ক্রিয়েটিভিটি নিশ্চিত করেই আমরা ক্লায়েন্টের গ্রোথ নিশ্চিত করে থাকি",
     link: "https://youtube.com/shorts/S_Ib3Ow-kLQ",
     description:
-      "আপনার স্লট বুক করতে আজই যোগাযোগ করুনঃ\n\n✉️Email: shoothalal@gmail.com\n☎️Phone/WhatsApp: 01605958636",
+      "আপনার স্লট বুক করতে আজই যোগাযোগ করুনঃ\n\n✉️Email: shoothalal@gmail.com\n☎️Phone/WhatsApp: 01605956836",
   },
   {
     id: "xNpLHQh1ES4",
     title: "আপনার কন্টেন্ট জার্নিও শুরু হতে পারে এখান থেকে...",
     link: "https://youtu.be/xNpLHQh1ES4",
     description:
-      "আপনার স্লট বুক করতে আজই যোগাযোগ করুনঃ\n✉️Email: shoothalal@gmail.com\n☎️Phone/WhatsApp: 01605958636\n\nলোকেশনঃ 9th floor, Haji Siddique Square, Court Building Road, Feni Sadar, Feni.\n\nবি. দ্র.: স্টুডিও তে আসার আগে অবশ্যই যোগাযোগ করে আপনার স্লট বুক করে নিবেন।\nজাযাকআল্লাহু খাইরান।।\n\n#clientfeedback #halalshoot",
+      "আপনার স্লট বুক করতে আজই যোগাযোগ করুনঃ\n✉️Email: shoothalal@gmail.com\n☎️Phone/WhatsApp: 01605956836\n\nলোকেশনঃ 9th floor, Haji Siddique Square, Court Building Road, Feni Sadar, Feni.\n\nবি. দ্র.: স্টুডিও তে আসার আগে অবশ্যই যোগাযোগ করে আপনার স্লট বুক করে নিবেন।\nজাযাকআল্লাহু খাইরান।।\n\n#clientfeedback #halalshoot",
   },
   {
     id: "9jkx-0-3unw",
     title: "“এটা কী বানাইছেন ভাই!…”",
     link: "https://youtube.com/shorts/9jkx-0-3unw",
     description:
-      "হাই-কোয়ালিটি কন্টেন্ট তৈরীর মাধ্যমে এভাবেই আমরা ক্লায়েন্টের স্যাটিসফেকশন নিশ্চিত করে থাকি। আমাদের সার্ভিসই ক্লায়েন্ট এর আমাদের উপর আস্থার একমাত্র কারণ।\n\nআপনি কবে আপনার প্রোডাক্ট অথবা ব্র্যান্ড এর প্রোমটের জন্য আমাদের উপর আস্থা রাখছেন??\n\nচলুন কাজ শুরু করি তাহলে...\nযোগাযোগঃ\nEmail: shoothalal@gmail.com\nPhone: 01605958636 (WhatsApp)\n\n#ProductVideo #productvideography #videography #cinematography #videoproduction #ContentCreation",
+      "হাই-কোয়ালিটি কন্টেন্ট তৈরীর মাধ্যমে এভাবেই আমরা ক্লায়েন্টের স্যাটিসফেকশন নিশ্চিত করে থাকি। আমাদের সার্ভিসই ক্লায়েন্ট এর আমাদের উপর আস্থার একমাত্র কারণ।\n\nআপনি কবে আপনার প্রোডাক্ট অথবা ব্র্যান্ড এর প্রোমটের জন্য আমাদের উপর আস্থা রাখছেন??\n\nচলুন কাজ শুরু করি তাহলে...\nযোগাযোগঃ\nEmail: shoothalal@gmail.com\nPhone: 01605956836 (WhatsApp)\n\n#ProductVideo #productvideography #videography #cinematography #videoproduction #ContentCreation",
   },
   {
     id: "Mbg7KcYPs74",

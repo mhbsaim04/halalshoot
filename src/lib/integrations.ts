@@ -1,4 +1,4 @@
-export const DEFAULT_WHATSAPP_NUMBER = "8801605958636"
+export const DEFAULT_WHATSAPP_NUMBER = "8801605956836"
 
 export function normalizeBangladeshPhoneNumber(phone: string): string {
   const digits = phone.replace(/\D/g, "")

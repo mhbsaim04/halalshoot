@@ -219,13 +219,13 @@ export function HeroStage({
                     src="/assets/halal shoot logo-02.png"
                     width={64}
                   />
-                  <span className="px-6 text-center font-display text-lg leading-snug tracking-wide text-brand-lime sm:text-xl">
-                    Stories that stop the scroll.
+                  <span className="px-6 text-center font-display text-base leading-snug tracking-wide text-brand-lime sm:text-lg">
+                    Stories that grab attention and boost sales.
                   </span>
                 </div>
 
                 <video
-                  aria-label="Halal Shoot showreel — stories that stop the scroll"
+                  aria-label="Halal Shoot showreel — stories that grab attention and boost sales"
                   autoPlay
                   className="pointer-events-none relative z-10 block size-full object-cover"
                   controlsList="nodownload noplaybackrate noremoteplayback"
@@ -261,9 +261,9 @@ export function HeroStage({
                     Your brand in motion
                     <span className="h-px w-4 shrink-0 bg-brand-lime/80 sm:w-5" />
                   </span>
-                  <span className="mt-1.5 block text-center font-display text-[13px] leading-tight font-semibold tracking-tight text-ivory drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)] sm:text-base">
-                    Stories that stop
-                    <br className="hidden min-[400px]:block" /> the scroll.
+                  <span className="mt-1.5 block text-center font-display text-xs leading-tight font-semibold tracking-tight text-ivory drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)] sm:text-sm">
+                    Stories that grab attention
+                    <br className="hidden min-[400px]:block" /> and boost sales.
                   </span>
                 </span>
                 <span

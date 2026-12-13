@@ -1,4 +1,8 @@
-import type { PortfolioCategory, PortfolioItem } from "@/lib/content-types"
+import type {
+  PortfolioCategory,
+  PortfolioItem,
+  PortfolioWorkType,
+} from "@/lib/content-types"
 
 const catalog = [
   [
@@ -162,17 +166,27 @@ const catalog = [
     "ক্রিকেটার মৃত্যুঞ্জয় চৌধুরী হালালশুটেই কেন?? | Book Your Podcast Slot with Halal Shoot",
     ["Podcast"],
   ],
+  [
+    "_1YZJAI94yo",
+    "Mishkat Cultural Centre's Organizational Activities & Future Plans | Documentary by Halal Shoot",
+    ["Documentary", "Institutional"],
+  ],
+  [
+    "n4D3-AP5dec",
+    "Institution Promotional Video Editing with mobile recording raw footage for Madrasatut Tawheed  | Edited by Halal Shoot",
+    ["Institutional"],
+  ],
 ] as const satisfies readonly [string, string, readonly PortfolioCategory[]][]
 
 const descriptionsById: Readonly<Record<string, string>> = {
   "j7O-xmWQ6g0":
-    "Video Created by Halal Shoot\n\nSchedule your session with Halal Shoot:\nEmail: shoothalal@gmail.com\nPhone: 01605958636 (WhatsApp) / 01816271003\n\nFacebook: www.facebook.com/halalshoot/\nInstagram: www.instagram.com/halalshoot/\nLinkedIn: www.linkedin.com/company/halalshoot/\n\n#videography #cinematography #videoproductioncompany #videoproduction #halal #shoot #islamic #promo #ContentCreation #contentstrategy #videoeditingservices #videoediting",
+    "Video Created by Halal Shoot\n\nSchedule your session with Halal Shoot:\nEmail: shoothalal@gmail.com\nPhone: 01605956836 (WhatsApp) / 01816271003\n\nFacebook: www.facebook.com/halalshoot/\nInstagram: www.instagram.com/halalshoot/\nLinkedIn: www.linkedin.com/company/halalshoot/\n\n#videography #cinematography #videoproductioncompany #videoproduction #halal #shoot #islamic #promo #ContentCreation #contentstrategy #videoeditingservices #videoediting",
   vlyE5CLP4d8:
-    "This promotional content of Jilbab was entirely produced by Halal Shoot Studio, from filming to final edit.\n\nBook your session with Halal Shoot:\nEmail: shoothalal@gmail.com\nPhone: 01605958636 (WhatsApp) / 01816271003\nFacebook: facebook.com/halalshoot\n\n#ProductVideo #productvideography #videography #cinematography #videoproductioncompany #videoproduction #halal #shoot #contentmarketing #contentstrategy #contentcreator",
+    "This promotional content of Jilbab was entirely produced by Halal Shoot Studio, from filming to final edit.\n\nBook your session with Halal Shoot:\nEmail: shoothalal@gmail.com\nPhone: 01605956836 (WhatsApp) / 01816271003\nFacebook: facebook.com/halalshoot\n\n#ProductVideo #productvideography #videography #cinematography #videoproductioncompany #videoproduction #halal #shoot #contentmarketing #contentstrategy #contentcreator",
   "XJNtM-_DKhI":
-    "Want to promote your product or brand with professional and quality visuals?\nLet’s collaborate!\nEmail: shoothalal@gmail.com\nPhone: 01605958636 (WhatsApp) / 01816271003",
+    "Want to promote your product or brand with professional and quality visuals?\nLet’s collaborate!\nEmail: shoothalal@gmail.com\nPhone: 01605956836 (WhatsApp) / 01816271003",
   ChefME1fJhc:
-    "Our recent product promotional video production for Revel Man Glow X Face Bar.\n\nAt Halal Shoot, we create engaging product promo content that highlights product features, captures attention, and helps brands connect with their target audience.\n\nWant to promote your product or brand with professional and quality visuals?\n\nLet's shoot with Halal Shoot\nEmail: shoothalal@gmail.com\nPhone/WhatsApp: 01605958636\n\nHalal Shoot – Where Creativity Meets Halal.\n\n#halalshoot #videoproduction #contentstrategy",
+    "Our recent product promotional video production for Revel Man Glow X Face Bar.\n\nAt Halal Shoot, we create engaging product promo content that highlights product features, captures attention, and helps brands connect with their target audience.\n\nWant to promote your product or brand with professional and quality visuals?\n\nLet's shoot with Halal Shoot\nEmail: shoothalal@gmail.com\nPhone/WhatsApp: 01605956836\n\nHalal Shoot – Where Creativity Meets Halal.\n\n#halalshoot #videoproduction #contentstrategy",
   "9dPWf_4tCJA":
     "We crafted a sleek motion graphics video for our client, Adjustable Table Builder, showcasing their product with dynamic visuals and smooth animations to deliver a clear brand message that converts viewers into customers.",
   gDuyTiFI0OU:
@@ -182,9 +196,13 @@ const descriptionsById: Readonly<Record<string, string>> = {
   "qF374Acx-dU":
     "A motion graphics video production project for Taher Store, highlighting their mattress topper product through engaging visuals and creative animation.",
   "4uQKW8qK-nc":
-    "Let's shoot with Halal Shoot\n\n✉️Email: shoothalal@gmail.com\n☎️Phone/WhatsApp: 01605958636\n\n📍Location: 9th floor, Haji Siddique Square, Court Building Road, Feni, Bangladesh, 3900\n\n#podcast #studiorental #podcasting #creativestudio #halalshoot",
+    "Let's shoot with Halal Shoot\n\n✉️Email: shoothalal@gmail.com\n☎️Phone/WhatsApp: 01605956836\n\n📍Location: 9th floor, Haji Siddique Square, Court Building Road, Feni, Bangladesh, 3900\n\n#podcast #studiorental #podcasting #creativestudio #halalshoot",
   KUMHcYk8Qhk:
-    "আপনার স্লট বুক করতে আজই যোগাযোগ করুনঃ\n\n✉️Email: shoothalal@gmail.com\n☎️Phone/WhatsApp: 01605958636",
+    "আপনার স্লট বুক করতে আজই যোগাযোগ করুনঃ\n\n✉️Email: shoothalal@gmail.com\n☎️Phone/WhatsApp: 01605956836",
+  _1YZJAI94yo:
+    "This 2-minute 47-second documentary highlights MCC's organizational activities, Dawah initiatives, and future plans, offering a glimpse into its vision and ongoing efforts.\n\n🎬 Produced by Halal Shoot!\n\nNeed a professional documentary or promotional video for your organization? Let's collaborate!\n✉️Email: shoothalal@gmail.com\n☎️Phone/WhatsApp: 01605956836\n\n#dawah #documentary  #OrganizationalActivities #videoproduction #HalalShoot",
+  "n4D3-AP5dec":
+    "A simple mobile recording can become an engaging and professional promotional video with the right editing approach.\n\nFor Madrasatut Tawheed, we transformed client-provided raw mobile footage into an engaging institutional promotional video.\n\nHave raw footage? Let us turn it into something meaningful!\n\n\n#madrasah  #videoediting  #promotionalvideo  #CreativeEditing #HalalShoot",
 }
 
 const editingVideoIds = new Set([
@@ -205,6 +223,7 @@ const editingVideoIds = new Set([
   "UB5hKuGIPCU",
   "dNHEJojbkEs",
   "_6btQBGI5nE",
+  "n4D3-AP5dec",
 ])
 
 export const portfolioItems: readonly PortfolioItem[] = catalog.map(
@@ -221,6 +240,35 @@ export const portfolioItems: readonly PortfolioItem[] = catalog.map(
       : {}),
   })
 )
+
+/**
+ * Videos pinned to the front of each Projects-page tab. The homepage
+ * "Selected work" preview shows the first three of the production order,
+ * so both surfaces stay in sync through this single list.
+ */
+export const portfolioPriorityIds: Record<
+  PortfolioWorkType,
+  readonly string[]
+> = {
+  production: ["cVL4X8i3qw4", "FgP8eLlb3OA"],
+  editing: ["gzSUs4Kl1L4", "ocKq8ZwOdis"],
+}
+
+export function sortByPortfolioPriority<T extends { id: string }>(
+  items: readonly T[],
+  workType: PortfolioWorkType
+): T[] {
+  const priorityIds = portfolioPriorityIds[workType]
+
+  return [...items].sort((a, b) => {
+    const priorityA = priorityIds.indexOf(a.id)
+    const priorityB = priorityIds.indexOf(b.id)
+    if (priorityA === -1 && priorityB === -1) return 0
+    if (priorityA === -1) return 1
+    if (priorityB === -1) return -1
+    return priorityA - priorityB
+  })
+}
 
 export const portfolioPlaylists = {
   production:

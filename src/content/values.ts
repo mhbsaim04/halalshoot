@@ -5,7 +5,8 @@ export const values: readonly Value[] = [
   {
     id: "shariah-integrity",
     title: "Shariah-compliant integrity",
-    description: "Respectful production aligned with Halal Shoot values.",
+    description:
+      "Our production and editing processes fully align with Islamic shariah principles, creating content that is respectful and meaningful",
     visible: true,
   },
   {

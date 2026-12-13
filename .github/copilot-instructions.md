@@ -28,7 +28,7 @@
 ### Contact details
 
 - Email: `shoothalal@gmail.com`
-- WhatsApp: `01605958636`
+- WhatsApp: `01605956836`
 - Phone: `01816271003`
 - YouTube: `youtube.com/@HalalShoot`
 - Facebook: `facebook.com/halalsh00t`

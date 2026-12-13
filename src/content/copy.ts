@@ -172,6 +172,7 @@ export const copy = {
       Islamic: "Islamic",
       "Personal Branding": "Personal Branding",
       Institutional: "Institutional",
+      Documentary: "Documentary",
     },
     noProjects: "No projects are listed in this category yet.",
     loadMore: "Load more",

@@ -18,7 +18,7 @@ import { BrandMark } from "@/components/brand/brand-mark"
 import { StatCounter } from "@/components/content/stat-counter"
 import { Reveal } from "@/components/creative/reveal"
 import { copy } from "@/content/copy"
-import { portfolioItems } from "@/content/portfolio"
+import { portfolioItems, sortByPortfolioPriority } from "@/content/portfolio"
 import { services } from "@/content/services"
 import { stats } from "@/content/stats"
 import type { Service } from "@/lib/content-types"
@@ -185,9 +185,11 @@ export function HomeServices() {
 
 /** Compact project preview for the homepage. Full gallery lives on /portfolio. */
 export function HomeProjects() {
-  const featured = portfolioItems
-    .filter((item) => item.workType === "production")
-    .slice(0, 3)
+  // Mirror the Projects page: its first three production videos, in order.
+  const featured = sortByPortfolioPriority(
+    portfolioItems.filter((item) => item.workType === "production"),
+    "production"
+  ).slice(0, 3)
 
   return (
     <section

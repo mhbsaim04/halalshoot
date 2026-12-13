@@ -23,6 +23,7 @@ import {
 } from "@/components/ui/dialog"
 import { WhatsAppButton } from "@/components/integrations/whatsapp-button"
 import { copy } from "@/content/copy"
+import { sortByPortfolioPriority } from "@/content/portfolio"
 import { socialLinks } from "@/content/social"
 import {
   portfolioWorkTypes,
@@ -203,27 +204,17 @@ export function PortfolioGrid({
   )
   const filteredItems = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase()
-    const priorityIds =
-      workType === "production"
-        ? ["cVL4X8i3qw4", "FgP8eLlb3OA"]
-        : ["gzSUs4Kl1L4", "ocKq8ZwOdis"]
 
-    return items
-      .filter(
+    return sortByPortfolioPriority(
+      items.filter(
         (item) =>
           item.workType === workType &&
           (category === "All" || item.categories.includes(category)) &&
           (normalizedQuery === "" ||
             item.title.toLowerCase().includes(normalizedQuery))
-      )
-      .sort((a, b) => {
-        const priorityA = priorityIds.indexOf(a.id)
-        const priorityB = priorityIds.indexOf(b.id)
-        if (priorityA === -1 && priorityB === -1) return 0
-        if (priorityA === -1) return 1
-        if (priorityB === -1) return -1
-        return priorityA - priorityB
-      })
+      ),
+      workType
+    )
   }, [category, items, query, workType])
   const shownItems = filteredItems.slice(0, visibleCount)
   const selectedIndex = selectedItem

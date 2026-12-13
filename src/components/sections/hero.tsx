@@ -18,7 +18,7 @@ export function Hero() {
       showreel={siteConfig.showreel}
     >
       <div className="flex flex-col items-center lg:items-start">
-        <div className="mb-5 inline-flex items-center gap-2.5 rounded-full border border-brand-lime/30 bg-brand-teal/55 px-3.5 py-1.5 backdrop-blur-md">
+        <div className="mb-5 hidden items-center gap-2.5 rounded-full border border-brand-lime/30 bg-brand-teal/55 px-3.5 py-1.5 backdrop-blur-md lg:inline-flex">
           <span
             aria-hidden="true"
             className="rec-dot size-1.5 rounded-full bg-brand-lime"

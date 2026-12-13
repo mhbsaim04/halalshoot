@@ -7,6 +7,7 @@ export type PortfolioCategory =
   | "Islamic"
   | "Personal Branding"
   | "Institutional"
+  | "Documentary"
 
 export const portfolioCategories = [
   "All",
@@ -18,6 +19,7 @@ export const portfolioCategories = [
   "Islamic",
   "Personal Branding",
   "Institutional",
+  "Documentary",
 ] as const
 
 export type PortfolioCategoryFilter = (typeof portfolioCategories)[number]

@@ -32,7 +32,7 @@ behind individual calls, see `decisions.md`._
 
 ### Portfolio (`/portfolio`)
 
-- 57 YouTube projects (40 production, 17 editing) with category filters,
+- 59 YouTube projects (41 production, 18 editing) with category filters,
   production/editing toggle, search, load-more, and a video dialog player
   (thumbnail-first; the embed loads only on interaction).
 - Categories were assigned from supplied titles; see Known gaps.
@@ -90,7 +90,7 @@ behind individual calls, see `decisions.md`._
 - **Company facts** (`src/content/company.ts`): founded year (2025), company
   type ("Partnership"), and employee range (2–10) are published as-is in the
   profile card and JSON-LD; confirm these remain accurate.
-- **Portfolio descriptions**: only about 10 of 57 projects carry the supplied
+- **Portfolio descriptions**: only about 12 of 59 projects carry the supplied
   YouTube descriptions; the rest show title/categories only.
 - **Service detail**: only exact supplied details are shown. Most services have
   no price beyond studio rental; package notes are partial.
