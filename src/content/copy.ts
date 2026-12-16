@@ -37,6 +37,8 @@ export const copy = {
     viewDetails: "View details",
     hideDetails: "Hide details",
     included: "What's included",
+    pricing: "Studio pricing",
+    podcastPackages: "Podcast packages",
     packages: "Packages & pricing",
     process: "How it works",
     gallery: "Gallery",
@@ -117,7 +119,8 @@ export const copy = {
       },
       "podcast-production": {
         title: "Podcast Production",
-        description: "Full podcast production or shooting-only support.",
+        description:
+          "Two studio podcast packages — Basic (shooting only) and Pro (with full editing).",
         packageDetails: [],
         details: ["Full podcast production", "Shooting-only support"],
       },
@@ -135,7 +138,8 @@ export const copy = {
       },
       "facebook-ads": {
         title: "Facebook Ads and Boosting",
-        description: "Facebook ads and boosting support.",
+        description:
+          "Social media ads and boosting support to reach the right potential customers.",
         packageDetails: [],
         details: ["Facebook Ads support", "Boosting support"],
       },

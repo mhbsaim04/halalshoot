@@ -251,6 +251,9 @@ export function ServicesList({ groups }: { groups: readonly ServiceGroup[] }) {
                   const hasPanelContent =
                     (service.details && service.details.length > 0) ||
                     (service.process && service.process.length > 0) ||
+                    (service.story && service.story.length > 0) ||
+                    (service.pricing && service.pricing.length > 0) ||
+                    (service.packages && service.packages.length > 0) ||
                     (service.packageDetails &&
                       service.packageDetails.length > 0) ||
                     mediaItems.length > 0
@@ -362,6 +365,22 @@ export function ServicesList({ groups }: { groups: readonly ServiceGroup[] }) {
                               </p>
                             )}
 
+                            {service.story && service.story.length > 0 && (
+                              <ul className="grid gap-2">
+                                {service.story.map((point) => (
+                                  <li
+                                    className="rounded-xl border border-ivory/12 bg-ivory/[0.03] p-3.5 text-xs leading-5 text-ivory/70 sm:p-4"
+                                    key={point.body}
+                                  >
+                                    {highlightStoryBody(
+                                      point.body,
+                                      point.highlight
+                                    )}
+                                  </li>
+                                ))}
+                              </ul>
+                            )}
+
                             {service.details && service.details.length > 0 && (
                               <div>
                                 <p className="font-mono text-[10px] tracking-[0.16em] text-brand-lime/80 uppercase">
@@ -384,6 +403,68 @@ export function ServicesList({ groups }: { groups: readonly ServiceGroup[] }) {
                               </div>
                             )}
 
+                            {service.packages &&
+                              service.packages.length > 0 && (
+                                <div>
+                                  <p className="font-mono text-[10px] tracking-[0.16em] text-brand-lime/80 uppercase">
+                                    {text.podcastPackages}
+                                  </p>
+                                  <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
+                                    {service.packages.map((pkg) => (
+                                      <div
+                                        className={cn(
+                                          "rounded-xl border p-3.5 sm:p-4",
+                                          pkg.featured
+                                            ? "border-brand-lime/35 bg-brand-lime/[0.055]"
+                                            : "border-ivory/12 bg-ivory/[0.03]"
+                                        )}
+                                        key={pkg.name}
+                                      >
+                                        <h4 className="font-display text-lg leading-tight tracking-[-0.02em] text-ivory">
+                                          {pkg.name}
+                                        </h4>
+                                        {pkg.note && (
+                                          <p className="mt-1 font-mono text-[10px] tracking-[0.12em] text-brand-lime/80 uppercase">
+                                            {pkg.note}
+                                          </p>
+                                        )}
+                                        <ul className="mt-3 grid gap-2">
+                                          {pkg.items.map((item) => (
+                                            <li
+                                              className="flex items-start gap-2.5 text-xs leading-5 text-ivory/80"
+                                              key={item}
+                                            >
+                                              <Check
+                                                aria-hidden="true"
+                                                className="mt-0.5 size-3.5 shrink-0 text-brand-lime"
+                                              />
+                                              {item}
+                                            </li>
+                                          ))}
+                                          {pkg.excluded?.map((item) => (
+                                            <li
+                                              className="flex items-start gap-2.5 text-xs leading-5 text-ivory/50"
+                                              key={item}
+                                            >
+                                              <X
+                                                aria-hidden="true"
+                                                className="mt-0.5 size-3.5 shrink-0 text-ivory/40"
+                                              />
+                                              {item} not included
+                                            </li>
+                                          ))}
+                                        </ul>
+                                        {pkg.footnote && (
+                                          <p className="mt-3 text-[11px] leading-5 text-ivory/45">
+                                            {pkg.footnote}
+                                          </p>
+                                        )}
+                                      </div>
+                                    ))}
+                                  </div>
+                                </div>
+                              )}
+
                             {service.process && service.process.length > 0 && (
                               <div>
                                 <p className="font-mono text-[10px] tracking-[0.16em] text-brand-lime/80 uppercase">
@@ -402,6 +483,35 @@ export function ServicesList({ groups }: { groups: readonly ServiceGroup[] }) {
                                     </li>
                                   ))}
                                 </ol>
+                              </div>
+                            )}
+
+                            {service.pricing && service.pricing.length > 0 && (
+                              <div>
+                                <p className="font-mono text-[10px] tracking-[0.16em] text-brand-lime/80 uppercase">
+                                  {text.pricing}
+                                </p>
+                                <ul className="mt-3 grid gap-2">
+                                  {service.pricing.map((entry) => (
+                                    <li
+                                      className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-xl border border-ivory/12 bg-ivory/[0.03] px-3.5 py-3"
+                                      key={`${entry.location}-${entry.duration}`}
+                                    >
+                                      <span className="min-w-0">
+                                        <span className="block font-mono text-[10px] tracking-[0.12em] text-ivory/50 uppercase">
+                                          {entry.location}
+                                        </span>
+                                        <span className="mt-0.5 block text-xs leading-5 text-ivory/85">
+                                          {entry.duration}
+                                          {entry.note ? ` · ${entry.note}` : ""}
+                                        </span>
+                                      </span>
+                                      <span className="font-display text-lg leading-none tracking-[-0.02em] text-brand-lime tabular-nums">
+                                        {entry.price}
+                                      </span>
+                                    </li>
+                                  ))}
+                                </ul>
                               </div>
                             )}
 
@@ -590,6 +700,21 @@ export function ServicesList({ groups }: { groups: readonly ServiceGroup[] }) {
           )}
         </DialogContent>
       </Dialog>
+    </>
+  )
+}
+
+function highlightStoryBody(body: string, highlight?: string) {
+  if (!highlight) return body
+
+  const index = body.indexOf(highlight)
+  if (index === -1) return body
+
+  return (
+    <>
+      {body.slice(0, index)}
+      <strong className="font-semibold text-brand-lime">{highlight}</strong>
+      {body.slice(index + highlight.length)}
     </>
   )
 }

@@ -28,7 +28,12 @@ behind individual calls, see `decisions.md`._
 - 9 services in 5 groups (Studios, Production, Post-production, Podcast,
   Growth) with discipline filtering, expandable details, gallery lightbox for
   studio/equipment rental, package details, and per-service WhatsApp CTAs.
-- Studio rental shows the confirmed ৳1,999/hour price card.
+- Studio rental pricing shows Feni (1 hr, ৳1,999, Feni-only package) and Dhaka
+  (1.5 hr ৳3,000; 3 hr ৳5,000). Podcast Production card lists Podcast Basic
+  (up to 2 hours, shooting only — editing excluded) and Podcast Pro (up to
+  1 hour, includes full editing). Facebook Ads and Boosting card carries the
+  problem / root cause / solution / call-to-action narrative without headings,
+  with the key customer takeaway phrases highlighted in lime.
 
 ### Portfolio (`/portfolio`)
 

@@ -44,6 +44,28 @@ export interface ServiceMedia {
   title?: string
 }
 
+export interface ServicePrice {
+  location: string
+  duration: string
+  price: string
+  note?: string
+}
+
+export interface ServiceStoryPoint {
+  body: string
+  /** Substring of `body` emphasized as the key takeaway. */
+  highlight?: string
+}
+
+export interface ServicePackage {
+  name: string
+  note?: string
+  items: readonly string[]
+  excluded?: readonly string[]
+  footnote?: string
+  featured?: boolean
+}
+
 export interface Service {
   id: ServiceId
   title: string
@@ -51,6 +73,9 @@ export interface Service {
   image?: string
   gallery?: readonly ServiceMedia[]
   price?: string
+  pricing?: readonly ServicePrice[]
+  packages?: readonly ServicePackage[]
+  story?: readonly ServiceStoryPoint[]
   details?: readonly string[]
   process?: readonly string[]
   packageDetails?: readonly string[]

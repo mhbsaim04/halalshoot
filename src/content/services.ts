@@ -10,8 +10,8 @@ export const services: readonly Service[] = [
     gallery: [
       {
         src: "/assets/studio-rent-photocard/studio_rent_basic_pakage.png",
-        title: "1 Hour Basic Package — ৳1,999",
-        alt: "Halal Shoot Studio for Rent 1 Hour Basic package at ৳1,999 Taka with air-conditioned space, background choice, Sony ZV-E10 with Sigma 30mm f/1.4 or Viltrox 15mm f/1.7, two Godox SL60IID lights, Godox LC500R mini, operator support, wireless or dynamic microphone, and teleprompter",
+        title: "Feni Studio — 1 Hour Basic Package — ৳1,999",
+        alt: "Halal Shoot Feni Studio 1 Hour Basic package at ৳1,999 Taka with air-conditioned space, background choice, Sony ZV-E10 with Sigma 30mm f/1.4 or Viltrox 15mm f/1.7, two Godox SL60IID lights, Godox LC500R mini, operator support, wireless or dynamic microphone, and teleprompter",
       },
       {
         src: "/assets/studio-rent-photocard/studio-for-rent-pricing-photocard.jpg",
@@ -19,9 +19,27 @@ export const services: readonly Service[] = [
         alt: "Halal Shoot Studio for Rent packages cover graphic",
       },
     ],
-    price: "৳1,999 / 1 hour",
+    price: "Feni ৳1,999 / hr · Dhaka from ৳3,000",
+    pricing: [
+      {
+        location: "Feni Studio",
+        duration: "1 hour",
+        price: "৳1,999",
+        note: "1 Hour Basic Package",
+      },
+      {
+        location: "Dhaka Studio",
+        duration: "1.5 hours",
+        price: "৳3,000",
+      },
+      {
+        location: "Dhaka Studio",
+        duration: "3 hours",
+        price: "৳5,000",
+      },
+    ],
     packageDetails: [
-      "Air-conditioned studio space",
+      "Feni 1-hour package: air-conditioned studio space",
       "Choice of one professional background",
       "Sony ZV-E10 camera with Sigma 30mm f/1.4 or Viltrox 15mm f/1.7 lens",
       "Two Godox SL60IID lights with softboxes",
@@ -84,11 +102,44 @@ export const services: readonly Service[] = [
   {
     id: "podcast-production",
     title: "Podcast Production",
-    description: "Full podcast production or shooting-only support.",
+    description:
+      "Two studio podcast packages — Basic (shooting only) and Pro (with full editing).",
     icon: "podcast",
     details: ["Full podcast production", "Shooting-only support"],
+    packages: [
+      {
+        name: "Podcast Basic",
+        note: "Up to 2 hours recording",
+        items: [
+          "Air-conditioned studio",
+          "1x wide + 1x close-up camera angle",
+          "Sony ZV-E10 + Sigma 30mm f/1.4 lens",
+          "1x Godox SL60IID light with softbox and grid",
+          "2x RGB edge lights",
+          "1 studio operator for smooth podcasting",
+          "2x microphones",
+        ],
+        excluded: ["Editing service"],
+        footnote: "* Editing & additional gear will cost extra charges.",
+      },
+      {
+        name: "Podcast Pro",
+        note: "Up to 1 hour recording",
+        featured: true,
+        items: [
+          "Air-conditioned studio",
+          "1x wide + 1x close-up camera angle",
+          "Sony ZV-E10 + Sigma 30mm f/1.4 lens",
+          "1x Godox SL60IID light with softbox and grid",
+          "2x RGB edge lights",
+          "1 studio operator for smooth podcasting",
+          "2x high-quality microphones",
+          "Full podcast editing with 1-minute hook and basic cuts",
+        ],
+      },
+    ],
     whatsappMessage:
-      "Hello Halal Shoot, I am interested in Podcast Production.",
+      "Hello Halal Shoot, I am interested in a Podcast studio package (Basic or Pro).",
   },
   {
     id: "equipment-rental",
@@ -153,8 +204,28 @@ export const services: readonly Service[] = [
   {
     id: "facebook-ads",
     title: "Facebook Ads and Boosting",
-    description: "Facebook ads and boosting support.",
+    description:
+      "Social media ads and boosting support to reach the right potential customers.",
     icon: "ads",
+    story: [
+      {
+        body: "Business owners post regularly with good content and quality products, yet they don't see customer responses or sales.",
+        highlight: "don't see customer responses or sales",
+      },
+      {
+        body: "The issue isn't the quality of the posts—it's that the posts aren't reaching the right potential customers.",
+        highlight: "aren't reaching the right potential customers",
+      },
+      {
+        body: "Halal Shoot offers social media ads and boosting support to help businesses reach more potential customers.",
+        highlight: "social media ads and boosting support",
+      },
+      {
+        body: "Instead of making hundreds of unnecessary posts, use one quality post and boost it to reach a larger, targeted audience.",
+        highlight:
+          "one quality post and boost it to reach a larger, targeted audience",
+      },
+    ],
     details: ["Facebook Ads support", "Boosting support"],
     whatsappMessage:
       "Hello Halal Shoot, I am interested in Facebook Ads and Boosting.",
