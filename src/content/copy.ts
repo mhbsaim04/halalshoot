@@ -193,6 +193,9 @@ export const copy = {
     embedUnavailable:
       "The embedded video could not load. Watch it on YouTube instead.",
     watchOnYouTube: "Watch on YouTube",
+    watchOnFacebook: "Watch on Facebook",
+    embedUnavailableFacebook:
+      "The embedded video could not load. Watch it on Facebook instead.",
     eyebrow: "Selected work",
     projects: "Projects",
     searchPlaceholder: "Search projects…",

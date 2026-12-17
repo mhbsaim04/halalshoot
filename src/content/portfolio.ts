@@ -226,7 +226,7 @@ const editingVideoIds = new Set([
   "n4D3-AP5dec",
 ])
 
-export const portfolioItems: readonly PortfolioItem[] = catalog.map(
+const youtubePortfolioItems: readonly PortfolioItem[] = catalog.map(
   ([videoId, title, categories]) => ({
     id: videoId,
     title,
@@ -240,6 +240,32 @@ export const portfolioItems: readonly PortfolioItem[] = catalog.map(
       : {}),
   })
 )
+
+/**
+ * Facebook-hosted items (e.g. podcast reels) that have no YouTube
+ * equivalent. Thumbnail is downloaded locally because Facebook's
+ * signed cdn URLs expire.
+ */
+const facebookPortfolioItems: readonly PortfolioItem[] = [
+  {
+    id: "facebook-1925146028036218",
+    title:
+      "লোকাল বিজনেস GROWTH আদৌ সম্ভব? | Halal Shoot x PodBhai Podcast | EP: 11",
+    categories: ["Podcast"],
+    workType: "production",
+    videoSource: "facebook",
+    videoId: "1925146028036218",
+    link: "https://www.facebook.com/share/v/1FjaMQoamF/",
+    thumbnail: "/assets/podcast/podbh-ep11.jpg",
+    description:
+      "Guest: Nurun Nabi\nFounder, Grean Mart\nHost: Sayem Chowdhury",
+  },
+]
+
+export const portfolioItems: readonly PortfolioItem[] = [
+  ...youtubePortfolioItems,
+  ...facebookPortfolioItems,
+]
 
 /**
  * Videos pinned to the front of each Projects-page tab. The homepage

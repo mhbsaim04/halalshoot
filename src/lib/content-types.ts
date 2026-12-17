@@ -66,6 +66,13 @@ export interface ServicePackage {
   featured?: boolean
 }
 
+export interface ServiceCta {
+  label: string
+  href: string
+  /** Opens in a new tab (external playlists) when true. */
+  external?: boolean
+}
+
 export interface Service {
   id: ServiceId
   title: string
@@ -76,6 +83,7 @@ export interface Service {
   pricing?: readonly ServicePrice[]
   packages?: readonly ServicePackage[]
   story?: readonly ServiceStoryPoint[]
+  cta?: ServiceCta
   details?: readonly string[]
   process?: readonly string[]
   packageDetails?: readonly string[]
@@ -92,7 +100,7 @@ export interface Service {
   whatsappMessage: string
 }
 
-export type VideoSource = "youtube"
+export type VideoSource = "youtube" | "facebook"
 export const portfolioWorkTypes = ["production", "editing"] as const
 export type PortfolioWorkType = (typeof portfolioWorkTypes)[number]
 
@@ -103,6 +111,11 @@ export interface PortfolioItem {
   workType: PortfolioWorkType
   videoSource: VideoSource
   videoId: string
+  /**
+   * Canonical watch URL. Derived from `videoId` for YouTube items;
+   * set explicitly for Facebook where the share link is preferred.
+   */
+  link?: string
   thumbnail: string
   client?: string
   year?: number

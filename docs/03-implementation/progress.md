@@ -28,6 +28,10 @@ behind individual calls, see `decisions.md`._
 - 9 services in 5 groups (Studios, Production, Post-production, Podcast,
   Growth) with discipline filtering, expandable details, gallery lightbox for
   studio/equipment rental, package details, and per-service WhatsApp CTAs.
+  Five cards also carry a secondary CTA: Studio Rental and Shooting Services
+  link to YouTube playlists; Full Production, Post-production, and Podcast
+  deep-link to `/portfolio?workType=` (and `category=Podcast`), which the
+  Projects grid reads on load.
 - Studio rental pricing shows Feni (1 hr, ৳1,999, Feni-only package) and Dhaka
   (1.5 hr ৳3,000; 3 hr ৳5,000). Podcast Production card lists Podcast Basic
   (up to 2 hours, shooting only — editing excluded) and Podcast Pro (up to
@@ -37,7 +41,8 @@ behind individual calls, see `decisions.md`._
 
 ### Portfolio (`/portfolio`)
 
-- 59 YouTube projects (41 production, 18 editing) with category filters,
+- 60 projects (59 YouTube + 1 Facebook podcast reel; 42 production,
+  18 editing) with category filters,
   production/editing toggle, search, load-more, and a video dialog player
   (thumbnail-first; the embed loads only on interaction).
 - Categories were assigned from supplied titles; see Known gaps.
@@ -95,7 +100,7 @@ behind individual calls, see `decisions.md`._
 - **Company facts** (`src/content/company.ts`): founded year (2025), company
   type ("Partnership"), and employee range (2–10) are published as-is in the
   profile card and JSON-LD; confirm these remain accurate.
-- **Portfolio descriptions**: only about 12 of 59 projects carry the supplied
+- **Portfolio descriptions**: only about 13 of 60 projects carry the supplied
   YouTube descriptions; the rest show title/categories only.
 - **Service detail**: only exact supplied details are shown. Most services have
   no price beyond studio rental; package notes are partial.

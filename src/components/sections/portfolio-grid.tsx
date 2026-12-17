@@ -1,6 +1,7 @@
 "use client"
 
 import Image from "next/image"
+import { useSearchParams } from "next/navigation"
 import {
   useCallback,
   useEffect,
@@ -37,6 +38,26 @@ const LOAD_MORE_COUNT = 12
 
 function getTitleLang(text: string): "bn" | "en" {
   return /[\u0980-\u09FF]/.test(text) ? "bn" : "en"
+}
+
+function getEmbedSrc(item: PortfolioItem): string {
+  if (item.videoSource === "facebook") {
+    const href = encodeURIComponent(
+      `https://www.facebook.com/reel/${item.videoId}`
+    )
+    return `https://www.facebook.com/plugins/video.php?height=314&href=${href}&show_text=false&width=560&t=0`
+  }
+
+  return `https://www.youtube-nocookie.com/embed/${item.videoId}?rel=0&autoplay=1`
+}
+
+function getWatchUrl(item: PortfolioItem): string {
+  if (item.link) return item.link
+  if (item.videoSource === "facebook") {
+    return `https://www.facebook.com/reel/${item.videoId}`
+  }
+
+  return `https://www.youtube.com/watch?v=${item.videoId}`
 }
 
 function PortfolioCard({
@@ -183,8 +204,28 @@ export function PortfolioGrid({
   playlists: { production: string; editing: string }
 }) {
   const text = copy.portfolio
-  const [workType, setWorkType] = useState<PortfolioWorkType>("production")
-  const [category, setCategory] = useState<PortfolioCategoryFilter>("All")
+  const searchParams = useSearchParams()
+
+  const categories = useMemo(
+    (): PortfolioCategoryFilter[] => [
+      "All",
+      ...Array.from(new Set(items.flatMap((item) => [...item.categories]))),
+    ],
+    [items]
+  )
+
+  // Deep links from the Services cards preselect the work type / category,
+  // e.g. /portfolio?workType=editing or ?workType=production&category=Podcast.
+  const requestedCategory = searchParams.get("category")
+  const [workType, setWorkType] = useState<PortfolioWorkType>(() =>
+    searchParams.get("workType") === "editing" ? "editing" : "production"
+  )
+  const [category, setCategory] = useState<PortfolioCategoryFilter>(() =>
+    requestedCategory &&
+    categories.includes(requestedCategory as PortfolioCategoryFilter)
+      ? (requestedCategory as PortfolioCategoryFilter)
+      : "All"
+  )
   const [query, setQuery] = useState("")
   const [visibleCount, setVisibleCount] = useState(INITIAL_ITEM_COUNT)
   const [selectedItem, setSelectedItem] = useState<PortfolioItem | null>(null)
@@ -195,13 +236,6 @@ export function PortfolioGrid({
   const portfolioButtonRef = useRef<HTMLButtonElement>(null)
   const visibleObserverRef = useRef<IntersectionObserver | null>(null)
 
-  const categories = useMemo(
-    (): PortfolioCategoryFilter[] => [
-      "All",
-      ...Array.from(new Set(items.flatMap((item) => [...item.categories]))),
-    ],
-    [items]
-  )
   const filteredItems = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase()
 
@@ -659,13 +693,14 @@ export function PortfolioGrid({
                 </DialogDescription>
                 <div className="aspect-video max-h-[44svh] w-full overflow-hidden rounded-2xl bg-black">
                   <iframe
-                    allow="autoplay; accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allow="autoplay; accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowFullScreen
                     className="size-full border-0"
-                    key={selectedItem.videoId}
+                    key={`${selectedItem.videoSource}-${selectedItem.videoId}`}
                     loading="eager"
                     onError={() => setEmbedFailedVideoId(selectedItem.videoId)}
                     referrerPolicy="strict-origin-when-cross-origin"
-                    src={`https://www.youtube-nocookie.com/embed/${selectedItem.videoId}?rel=0&autoplay=1`}
+                    src={getEmbedSrc(selectedItem)}
                     title={`${selectedItem.title} video`}
                   />
                 </div>
@@ -685,15 +720,21 @@ export function PortfolioGrid({
                     className="text-xs text-ivory/60"
                     role={embedFailed ? "alert" : undefined}
                   >
-                    {embedFailed ? text.embedUnavailable : text.embedFallback}
+                    {embedFailed
+                      ? selectedItem.videoSource === "facebook"
+                        ? text.embedUnavailableFacebook
+                        : text.embedUnavailable
+                      : text.embedFallback}
                   </p>
                   <a
                     className="font-mono text-[10px] tracking-[0.1em] text-brand-lime uppercase underline decoration-brand-lime/40 underline-offset-4 hover:text-ivory focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-lime"
-                    href={`https://www.youtube.com/watch?v=${selectedItem.videoId}`}
+                    href={getWatchUrl(selectedItem)}
                     rel="noopener noreferrer"
                     target="_blank"
                   >
-                    {text.watchOnYouTube}
+                    {selectedItem.videoSource === "facebook"
+                      ? text.watchOnFacebook
+                      : text.watchOnYouTube}
                   </a>
                 </div>
                 <div className="flex items-center justify-between gap-4">

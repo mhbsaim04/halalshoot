@@ -1,6 +1,7 @@
 "use client"
 
 import Image from "next/image"
+import Link from "next/link"
 import { useEffect, useRef, useState, type MouseEvent } from "react"
 import {
   ArrowLeft,
@@ -15,6 +16,7 @@ import {
   Megaphone,
   Mic2,
   Minus,
+  Play,
   Plus,
   Scissors,
   Share2,
@@ -602,6 +604,50 @@ export function ServicesList({ groups }: { groups: readonly ServiceGroup[] }) {
                                 tabIndex={isExpanded ? undefined : -1}
                                 variant="primary"
                               />
+                              {service.cta &&
+                                (service.cta.external ? (
+                                  <a
+                                    className="brand-sweep-button inline-flex min-h-11 items-center justify-center rounded-sm border border-ivory/35 px-5 font-mono text-xs tracking-[0.08em] text-ivory uppercase transition-colors hover:border-brand-lime hover:text-brand-lime focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-lime"
+                                    href={service.cta.href}
+                                    rel="noopener noreferrer"
+                                    tabIndex={isExpanded ? undefined : -1}
+                                    target="_blank"
+                                  >
+                                    <span
+                                      aria-hidden="true"
+                                      className="brand-sweep-button__fill"
+                                    />
+                                    <span className="brand-sweep-button__content inline-flex items-center gap-2">
+                                      <Play
+                                        aria-hidden="true"
+                                        className="size-4"
+                                        fill="currentColor"
+                                      />
+                                      {service.cta.label}
+                                    </span>
+                                    <span className="sr-only">
+                                      (opens in a new tab)
+                                    </span>
+                                  </a>
+                                ) : (
+                                  <Link
+                                    className="brand-sweep-button inline-flex min-h-11 items-center justify-center rounded-sm border border-ivory/35 px-5 font-mono text-xs tracking-[0.08em] text-ivory uppercase transition-colors hover:border-brand-lime hover:text-brand-lime focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-lime"
+                                    href={service.cta.href}
+                                    tabIndex={isExpanded ? undefined : -1}
+                                  >
+                                    <span
+                                      aria-hidden="true"
+                                      className="brand-sweep-button__fill"
+                                    />
+                                    <span className="brand-sweep-button__content inline-flex items-center gap-2">
+                                      <ArrowRight
+                                        aria-hidden="true"
+                                        className="size-4"
+                                      />
+                                      {service.cta.label}
+                                    </span>
+                                  </Link>
+                                ))}
                             </div>
                           </div>
                         </div>

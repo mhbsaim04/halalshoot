@@ -50,6 +50,11 @@ export const services: readonly Service[] = [
       "Editing and additional gear cost extra",
     ],
     icon: "studio",
+    cta: {
+      label: "See our studio",
+      href: "https://www.youtube.com/playlist?list=PLVCgzAV3C_aOkjPDywJx96Uwb8ldQ2Ngt",
+      external: true,
+    },
     whatsappMessage: "Hello Halal Shoot, I am interested in Studio Rental.",
   },
   {
@@ -61,6 +66,11 @@ export const services: readonly Service[] = [
       "Indoor and outdoor promotional videos",
       "Islamic and commercial event highlights",
     ],
+    cta: {
+      label: "Watch shooting work",
+      href: "https://www.youtube.com/playlist?list=PLVCgzAV3C_aMkTEi2YnifYIB_Z7QCePIA",
+      external: true,
+    },
     whatsappMessage: "Hello Halal Shoot, I am interested in Shooting Services.",
   },
   {
@@ -69,6 +79,10 @@ export const services: readonly Service[] = [
     description:
       "Shooting and editing with voice-over, scriptwriting, and storytelling.",
     icon: "production",
+    cta: {
+      label: "See production work",
+      href: "/portfolio?workType=production",
+    },
     details: [
       "Shooting",
       "Editing",
@@ -90,6 +104,10 @@ export const services: readonly Service[] = [
     description:
       "Editing, voice-over, scriptwriting, and storytelling support.",
     icon: "editing",
+    cta: {
+      label: "See editing work",
+      href: "/portfolio?workType=editing",
+    },
     details: ["Editing", "Voice-over", "Scriptwriting", "Storytelling"],
     packageDetails: [
       "Monthly video editing package for recurring business or ongoing content needs",
@@ -105,6 +123,10 @@ export const services: readonly Service[] = [
     description:
       "Two studio podcast packages — Basic (shooting only) and Pro (with full editing).",
     icon: "podcast",
+    cta: {
+      label: "See podcast work",
+      href: "/portfolio?workType=production&category=Podcast",
+    },
     details: ["Full podcast production", "Shooting-only support"],
     packages: [
       {
